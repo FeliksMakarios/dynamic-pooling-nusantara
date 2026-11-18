@@ -1,0 +1,9 @@
+# Fase B ke atas. torch TIDAK dipatok: pakai versi bawaan Colab (A100, CUDA).
+# Versi yang dipakai saat menulis kode: torch 2.15.0.
+pyyaml
+numpy
+pandas
+pyarrow
+sentencepiece==0.2.3
+huggingface_hub
+pytest

@@ -1,0 +1,76 @@
+# Fase B: panduan menjalankan di Colab
+
+## Persiapan sekali saja
+
+1. Buka `notebooks/colab_train.ipynb` di Colab (File, Open notebook, GitHub,
+   `FeliksMakarios/dynamic-pooling-nusantara`).
+2. Runtime, Change runtime type, pilih **A100 GPU**. Bila tersedia, aktifkan
+   High-RAM (data latih wiki40b-id sekitar 300 MB, aman juga tanpa High-RAM).
+3. Catat sisa compute unit di panel Resources sebelum dan sesudah run pertama.
+   Angka ini menentukan berapa run yang realistis per bulan.
+4. Variabel `BRANCH` di sel Konfigurasi: pakai `main` setelah PR Fase B digabung.
+   Sebelum digabung, isi dengan `claude/peaceful-allen-nymemp`.
+
+## Urutan run
+
+Setiap baris adalah satu kali menjalankan notebook dengan `DATASET`, `VARIANT`,
+dan `SEED` yang tertulis. Hasil tersimpan di
+`MyDrive/dtp-nusantara/runs/<dataset>-<varian>-s<seed>/`.
+
+### Tahap 1: uji kewarasan text8 (sekitar 30 menit A100 total)
+
+| DATASET | VARIANT | Langkah | Yang diperiksa |
+|---|---|---:|---|
+| text8 | vanilla | 5.000 | `ms/langkah` dan `peak_mem_gb`. Ini angka kalibrasi anggaran. |
+| text8 | whitespace | 5.000 | SF harus sekitar 5,7 (ditentukan data, seperti makalah). |
+| text8 | gumbel | 5.000 | SF latih bergerak ke sekitar 5 (α = 0,2). Bandingkan `test_sf` dan `test_sf_sampled`. |
+
+Kriteria lulus:
+- Baris awal log berbunyi `uji autoregresif: selisih maksimum ...` dengan angka
+  di bawah 1e-4. Angkanya 0 atau sangat kecil (di CPU pernah tercatat 2,4e-7)
+  karena urutan operasi floating point bisa berbeda saat panjang urutan pendek berubah. Di atas 1e-4 pelatihan
+  otomatis dibatalkan.
+- BPC latih turun terus dan tidak ada `nan`.
+- Pada 5.000 langkah BPC belum mendekati angka makalah (1,13 sampai 1,14 di
+  200.000 langkah). Yang dicari adalah urutan relatif dan stabilitas, bukan angka
+  akhir.
+
+**Setelah tahap 1, kirimkan ke saya isi `final.json` ketiga run** (atau keluaran
+sel Ringkasan). Dari `ms/langkah` yang nyata saya akan menghitung ulang anggaran
+dan memutuskan bersama Anda apakah tahap 2 memakai 30.000 langkah dengan konteks
+2048, atau perlu dihemat (konteks 1024, atau `model.attn=rope`).
+
+### Tahap 2: eksplorasi wiki40b-id, 1 seed (perkiraan 4 sampai 6 jam A100)
+
+| VARIANT | Kenop | Nilai | Dasar pemilihan |
+|---|---|---|---|
+| vanilla | | | baseline |
+| fixed | `train.fixed_sf` | 2 | pembanding utama di Tabel 1 makalah |
+| whitespace | | SF 6,87 dari data | |
+| unigram | `train.unigram_gold` | unigram-5000 (SF 4,91) | sebanding dengan text8 di makalah |
+| entropy | `model.entropy_window` | 2 | nilai terbaik di makalah |
+| gumbel | `model.prior` | 0,2 | SF sekitar 5, setara Unigram |
+
+Satu run per sesi Colab lebih aman. Bila sesi terputus, jalankan ulang semua sel
+dan pelatihan lanjut otomatis.
+
+### Tahap 3: konfigurasi terbaik dan vanilla, seed 2 dan 3
+
+Dipilih dari BPC validasi tahap 2. Bersama seed 1 dari tahap 2, ini memberi
+3 seed per konfigurasi untuk uji-t berpasangan seperti makalah.
+
+## Bila terjadi masalah
+
+| Gejala | Tindakan |
+|---|---|
+| `CUDA out of memory` | Tambahkan `EXTRA = "train.grad_accum=2"` (hasil setara batch penuh, hanya lebih lambat). |
+| Sesi terputus | Jalankan ulang semua sel. Log akan berbunyi `lanjut dari langkah N`. |
+| Ingin mengubah config run yang sudah berjalan | Tidak bisa. Config dibaca dari checkpoint. Pakai `SEED` atau nama run lain. |
+| Gumbel tanpa batas saat evaluasi (`test_sf` sangat besar) | Wajar di awal pelatihan. Laporkan `test_bpc_sampled` juga. |
+
+## Apa yang dicatat setiap run (`final.json`)
+
+`valid_bpc`, `test_bpc`, `test_sf`, median `step_ms_median`, `peak_mem_gb`,
+jumlah parameter, dan untuk Gumbel juga `*_sampled`. Log per 100 langkah di
+`log.jsonl` memuat BPC latih, SF, presisi dan recall batas terhadap spasi
+(`ws_precision`, `ws_recall`, `ws_f1`), serta kecepatan.

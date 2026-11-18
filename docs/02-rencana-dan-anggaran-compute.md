@@ -107,10 +107,16 @@ detik per langkah yang nyata.
 
 ## Data Fase B (sudah dicek)
 
-- **wiki40b/id** tersedia di HuggingFace (`google/wiki40b`, config `id`) sebagai
-  parquet: train 174 MB, validation 9 MB, test 10 MB terkompresi. Kemungkinan
-  besar cukup untuk batas 400M karakter latih seperti makalah, akan diverifikasi
-  setelah diunduh. Ini pilihan utama karena dipakai langsung oleh makalah.
+- **wiki40b/id** (`google/wiki40b`, config `id`, parquet). Sudah diunduh dan
+  dibersihkan di sesi pengembangan: 156.255 artikel menjadi **295,4 juta karakter
+  latih** bersih (di bawah batas 400 juta makalah, jadi dipakai seluruhnya),
+  ditambah 2 juta karakter validasi dan 2 juta uji. Catatan teknis: kolom teks
+  versi parquet berisi literal bytes Python (`b'\n_START_ARTICLE_...'`) yang harus
+  didekode dulu. Tanpa itu, penanda struktur ikut menjadi kata `start article`.
+- **Angka acuan dari data:** SF whitespace bahasa Indonesia **6,87** (Inggris
+  text8 5,7, Finlandia 7,9 di makalah). Unigram: V=1000 SF 3,44, V=3000 SF 4,45,
+  **V=5000 SF 4,91** (dipilih, sebanding dengan text8 di makalah), V=10000 SF 5,49.
+  30.000 langkah x 16.384 karakter = 491 juta karakter, kira-kira 1,7 epoch.
 - **Wikipedia id** (`wikimedia/wikipedia`, snapshot `20231101.id`, CC-BY-SA 3.0
   dan GFDL) lebih besar (sekitar 580 MB parquet) dan menjadi cadangan.
 - Untuk Fase D: snapshot yang sama punya `jv`, `su`, `min`, juga `ace`, `ban`,

@@ -17,8 +17,8 @@ lisensinya jelas dan atribusinya dicantumkan.
 | Dataset | Lisensi | Dipakai di | Cara masuk repo |
 |---|---|---|---|
 | NusaX-MT (Winata et al., EACL 2023) | CC-BY-SA 4.0 | Fase A, C | `scripts/download_nusax.py`, commit `75b0be5`. Repo hanya memuat hitungan token dan dua kalimat contoh dengan atribusi (`results/fase_a/examples.md`). |
-| text8 (Mahoney, 2006) | Turunan Wikipedia Inggris, CC-BY-SA | Fase B uji kewarasan | Skrip unduh [menyusul] |
-| wiki40b `id` (Guo et al., 2020) | Turunan Wikipedia, CC-BY-SA | Fase B | Skrip unduh dari `google/wiki40b` [menyusul] |
+| text8 (Mahoney, 2006) | Turunan Wikipedia Inggris, CC-BY-SA | Fase B uji kewarasan | `scripts/prepare_text8.py` |
+| wiki40b `id` (Guo et al., 2020) | Turunan Wikipedia, CC-BY-SA | Fase B | `scripts/prepare_wiki40b_id.py`, revision `06bfe58` |
 | Wikipedia `20231101.id` dan bahasa daerah | CC-BY-SA 3.0 dan GFDL | Cadangan Fase B, Fase D | Skrip unduh [menyusul] |
 
 Catatan: angka agregat (jumlah token, BPC) bukan salinan data, jadi bebas

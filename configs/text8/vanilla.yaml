@@ -1,0 +1,10 @@
+# Dibuat oleh scripts/make_configs.sh. Nilai lain memakai DEFAULTS di src/dtp/train.py
+data_dir: data/text8
+model:
+  boundary_type: none
+  layers: [12, 0, 0]
+  attn: rel
+train:
+  max_step: 5000
+  warmup_step: 500
+  eval_every: 1000

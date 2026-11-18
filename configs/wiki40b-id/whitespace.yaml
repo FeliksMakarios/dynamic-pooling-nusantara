@@ -1,0 +1,10 @@
+# Dibuat oleh scripts/make_configs.sh. Nilai lain memakai DEFAULTS di src/dtp/train.py
+data_dir: data/wiki40b-id
+model:
+  boundary_type: whitespace
+  layers: [2, 8, 2]
+  attn: rel
+train:
+  max_step: 30000
+  warmup_step: 2000
+  eval_every: 5000
