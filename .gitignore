@@ -1,0 +1,9 @@
+# Data mentah tidak pernah di-commit (lihat docs/03-lisensi-data-dan-kode.md)
+data/
+checkpoints/
+*.pt
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/

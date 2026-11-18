@@ -1,0 +1,65 @@
+# Dynamic Token Pooling untuk bahasa Indonesia dan bahasa daerah
+
+Reproduksi *Efficient Transformers with Dynamic Token Pooling*
+(Nawrot, Chorowski, Łańcucki, Ponti, ACL 2023) untuk bahasa Indonesia, lalu
+analisis di mana batas segmen yang dipelajari model jatuh pada bahasa Indonesia
+dan Batak Toba. Proyek belajar tentang *latent tokenization* dengan anggaran
+satu GPU A100 di Google Colab.
+
+## Status
+
+| Fase | Isi | Status |
+|---|---|---|
+| A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai |
+| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Berikutnya |
+| C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan | Direncanakan |
+| D | Model campuran ind, jav, sun, min, bbc, shortening factor per bahasa | Opsional |
+
+## Hasil Fase A dalam satu paragraf
+
+Teks paralel NusaX-MT hampir sama panjangnya dalam byte di semua bahasa, tetapi
+jumlah tokennya tidak. Tokenizer generasi baru (Gemma 3/4, Qwen3.5, mmBERT,
+XLM-R) membuat bahasa Indonesia setara bahasa Inggris, sementara Batak Toba
+masih butuh 1,41 sampai 1,49 kali token bahasa Indonesia, dan Bugis 1,53 sampai
+1,66 kali. Kosakata yang diperbesar hampir seluruhnya menguntungkan bahasa
+Indonesia. Rincian: [docs/fase-a-audit-tokenisasi.md](docs/fase-a-audit-tokenisasi.md).
+
+![Parity terhadap bahasa Indonesia](results/fase_a/figures/parity_vs_ind.png)
+
+## Dokumen
+
+- [Ringkasan makalah dan kode resmi](docs/01-ringkasan-makalah.md)
+- [Rencana, struktur repo, dan anggaran compute](docs/02-rencana-dan-anggaran-compute.md)
+- [Audit lisensi data dan kode](docs/03-lisensi-data-dan-kode.md)
+- [Laporan Fase A](docs/fase-a-audit-tokenisasi.md)
+
+## Menjalankan Fase A
+
+Fase A berjalan di CPU dalam beberapa menit.
+
+```bash
+pip install -r requirements-audit.txt
+python scripts/download_nusax.py
+PYTHONPATH=src python -m tokaudit.audit
+PYTHONPATH=src python -m tokaudit.report
+PYTHONPATH=src python -m pytest tests -q
+```
+
+## Lisensi
+
+Kode di repo ini: Apache-2.0. Data tidak disimpan di repo. NusaX-MT berlisensi
+CC-BY-SA 4.0, dan dua kalimat contoh yang dikutip di `results/fase_a/examples.md`
+mengikuti lisensi tersebut. Kode resmi dynamic-pooling tidak disalin, lihat
+[audit lisensi](docs/03-lisensi-data-dan-kode.md).
+
+## Rujukan
+
+- Nawrot, P., Chorowski, J., Łańcucki, A., & Ponti, E. M. (2023). Efficient
+  Transformers with Dynamic Token Pooling. ACL 2023. arXiv:2211.09761.
+- Nawrot, P., Tworkowski, S., Tyrolski, M., Kaiser, Ł., Wu, Y., Szegedy, C., &
+  Michalewski, H. (2022). Hierarchical Transformers Are More Efficient Language
+  Models. Findings of NAACL 2022.
+- Winata, G. I., et al. (2023). NusaX: Multilingual Parallel Sentiment Dataset
+  for 10 Indonesian Local Languages. EACL 2023.
+- Petrov, A., La Malfa, E., Torr, P., & Bibi, A. (2023). Language Model
+  Tokenizers Introduce Unfairness Between Languages. NeurIPS 2023.
