@@ -11,7 +11,7 @@ satu GPU A100 di Google Colab.
 | Fase | Isi | Status |
 |---|---|---|
 | A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai |
-| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Berikutnya |
+| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Kode siap dan teruji di CPU, menunggu run A100 |
 | C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan | Direncanakan |
 | D | Model campuran ind, jav, sun, min, bbc, shortening factor per bahasa | Opsional |
 
@@ -32,6 +32,8 @@ Indonesia. Rincian: [docs/fase-a-audit-tokenisasi.md](docs/fase-a-audit-tokenisa
 - [Rencana, struktur repo, dan anggaran compute](docs/02-rencana-dan-anggaran-compute.md)
 - [Audit lisensi data dan kode](docs/03-lisensi-data-dan-kode.md)
 - [Laporan Fase A](docs/fase-a-audit-tokenisasi.md)
+- [Komponen inti DTP: penjelasan lalu kode](docs/04-komponen-inti.md)
+- [Panduan menjalankan Fase B di Colab](docs/fase-b-panduan-colab.md)
 
 ## Menjalankan Fase A
 
@@ -44,6 +46,12 @@ PYTHONPATH=src python -m tokaudit.audit
 PYTHONPATH=src python -m tokaudit.report
 PYTHONPATH=src python -m pytest tests -q
 ```
+
+## Menjalankan Fase B
+
+Buka [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb) di Colab dengan
+GPU A100, atur `DATASET`, `VARIANT`, dan `SEED`, lalu jalankan semua sel. Urutan run
+dan anggaran ada di [panduan Fase B](docs/fase-b-panduan-colab.md).
 
 ## Lisensi
 
