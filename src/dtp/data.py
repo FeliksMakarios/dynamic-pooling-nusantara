@@ -124,8 +124,10 @@ class TrainStream:
 
     def __init__(self, data: np.ndarray, batch_size: int, tgt_len: int, seed: int,
                  gold: np.ndarray | None = None):
-        self.data = torch.from_numpy(np.asarray(data, dtype=np.int64))
-        self.gold = None if gold is None else torch.from_numpy(np.asarray(gold, dtype=np.float32))
+        # Disimpan sebagai uint8 (1 byte per karakter, sekitar 300 MB untuk wiki40b-id)
+        # dan baru dikonversi per batch. int64 untuk seluruh aliran akan memakan 2,4 GB.
+        self.data = torch.from_numpy(np.array(data, dtype=np.uint8))
+        self.gold = None if gold is None else torch.from_numpy(np.array(gold, dtype=np.uint8))
         self.B, self.T, self.seed = batch_size, tgt_len, seed
 
     def epoch_plan(self, epoch: int):
@@ -146,8 +148,8 @@ class TrainStream:
         for i in range(start_batch, n):
             starts = torch.as_tensor(offset + perm[i * self.B:(i + 1) * self.B] * self.T)
             pos = starts[:, None] + idx[None, :]
-            x, y = self.data[pos], self.data[pos + 1]
-            g = None if self.gold is None else self.gold[pos]
+            x, y = self.data[pos].long(), self.data[pos + 1].long()
+            g = None if self.gold is None else self.gold[pos].float()
             yield i, x, y, g
 
 

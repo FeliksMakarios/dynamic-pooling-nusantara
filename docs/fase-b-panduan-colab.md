@@ -27,8 +27,8 @@ dan `SEED` yang tertulis. Hasil tersimpan di
 
 Kriteria lulus:
 - Baris awal log berbunyi `uji autoregresif: selisih maksimum ...` dengan angka
-  di bawah 1e-4. Di CPU angkanya tepat 0. Di GPU bisa muncul angka sangat kecil
-  seperti 1e-7 karena urutan operasi floating point. Di atas 1e-4 pelatihan
+  di bawah 1e-4. Angkanya 0 atau sangat kecil (di CPU pernah tercatat 2,4e-7)
+  karena urutan operasi floating point bisa berbeda saat panjang urutan pendek berubah. Di atas 1e-4 pelatihan
   otomatis dibatalkan.
 - BPC latih turun terus dan tidak ada `nan`.
 - Pada 5.000 langkah BPC belum mendekati angka makalah (1,13 sampai 1,14 di
