@@ -1,5 +1,7 @@
 # Dynamic Token Pooling untuk bahasa Indonesia dan bahasa daerah
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb)
+
 Reproduksi *Efficient Transformers with Dynamic Token Pooling*
 (Nawrot, Chorowski, Łańcucki, Ponti, ACL 2023) untuk bahasa Indonesia, lalu
 analisis di mana batas segmen yang dipelajari model jatuh pada bahasa Indonesia
@@ -49,10 +51,15 @@ PYTHONPATH=src python -m pytest tests -q
 
 ## Menjalankan Fase B
 
-Buka [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb) di Colab dengan
-GPU A100, isi daftar `RUNS` (format `"dataset:varian:seed"`), lalu Run all. Run
-dijalankan berurutan dan bisa dilanjutkan setelah sesi terputus. Urutan run dan
-anggaran ada di [panduan Fase B](docs/fase-b-panduan-colab.md).
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb)
+
+Klik badge di atas untuk membuka [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb)
+versi terbaru di Colab dengan GPU A100 atau L4. Isi daftar `RUNS` (format
+`"dataset:varian:seed"`), lalu Run all. Run dijalankan berurutan dan bisa dilanjutkan
+setelah sesi terputus. Kode di `src/` diperbarui otomatis oleh sel Kode setiap kali
+notebook dijalankan, jadi notebook hanya perlu dibuka ulang bila file notebook itu
+sendiri berubah. Urutan run dan anggaran ada di
+[panduan Fase B](docs/fase-b-panduan-colab.md).
 
 ## Lisensi
 

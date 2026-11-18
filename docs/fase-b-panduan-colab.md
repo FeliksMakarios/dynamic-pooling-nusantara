@@ -2,15 +2,19 @@
 
 ## Persiapan sekali saja
 
-1. Buka `notebooks/colab_train.ipynb` di Colab (File, Open notebook, GitHub,
-   `FeliksMakarios/dynamic-pooling-nusantara`).
+1. Buka notebook lewat badge Open in Colab di README, atau langsung lewat tautan ini
+   (simpan sebagai bookmark): https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb
+   Tautan ini selalu membuka versi terbaru di `main`, tanpa perlu mengunduh lalu
+   mengunggah ke Drive. Perubahan yang Anda buat di sel (misalnya `RUNS`) tidak
+   tersimpan kecuali lewat File, Save a copy in Drive.
 2. Runtime, Change runtime type, pilih **A100 GPU**. Bila tersedia, aktifkan
    High-RAM (data latih wiki40b-id sekitar 300 MB, aman juga tanpa High-RAM).
 3. Catat sisa compute unit di panel Resources sebelum dan sesudah run pertama.
    Angka ini menentukan berapa run yang realistis per bulan.
 4. Biarkan `BRANCH = "main"` di sel Konfigurasi.
-5. Notebook di Colab tidak ikut diperbarui otomatis saat repo berubah. Setelah ada
-   perubahan notebook di repo, buka ulang lewat File, Open notebook, GitHub.
+5. Perubahan kode di `src/`, `scripts/`, dan `configs/` terambil otomatis oleh sel
+   Kode (`git pull`) setiap kali Run all. Notebook hanya perlu dibuka ulang lewat
+   tautan di atas bila file notebook itu sendiri berubah.
 
 ## Urutan run
 
