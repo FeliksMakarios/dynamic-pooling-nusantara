@@ -169,3 +169,19 @@ def test_evaluate_runs_on_cpu():
     data = encode("horas bah amang " * 100)
     ev = evaluate(model, data, total_len=64, tgt_len=16, batch_size=4, amp_dtype=None)
     assert 0 < ev["bpc"] < 10 and ev["sf"] > 1
+
+
+# ------------------------------------------------------------------ antrean
+
+def test_parse_run_and_skip_finished(tmp_path):
+    from dtp.antrean import Run, parse_run, run_one
+
+    assert parse_run("text8:gumbel:2") == Run("text8", "gumbel", 2)
+    assert parse_run("wiki40b-id:unigram:1").name == "wiki40b-id-unigram-s1"
+    for bad in ("text8:gumbel", "text9:gumbel:1", "text8:bpe:1"):
+        with pytest.raises(ValueError):
+            parse_run(bad)
+    done = tmp_path / "runs" / "text8-vanilla-s1"
+    done.mkdir(parents=True)
+    (done / "final.json").write_text("{}")
+    assert run_one(parse_run("text8:vanilla:1"), tmp_path, tmp_path, tmp_path, []) == "dilewati"
