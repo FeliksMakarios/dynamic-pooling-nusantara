@@ -169,7 +169,9 @@ def main() -> None:
         assert gold is not None, "boundary_type unigram butuh train.unigram_gold"
     model = HourglassLM(mcfg).to(device)
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"[train] {mcfg.boundary_type} attn={mcfg.attn} params={n_params / 1e6:.1f}M device={device}")
+    gpu = torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu"
+    print(f"[train] {mcfg.boundary_type} attn={mcfg.attn} params={n_params / 1e6:.1f}M "
+          f"device={device} ({gpu})")
     opt = torch.optim.Adam(model.parameters(), lr=tc["lr"], betas=(tc["adam_b1"], tc["adam_b2"]),
                            eps=tc["adam_eps"], weight_decay=tc["weight_decay"])
     scaler = torch.amp.GradScaler(enabled=amp_dtype == torch.float16)
@@ -241,6 +243,7 @@ def main() -> None:
             if step % tc["log_every"] == 0:
                 n = window["n"]
                 rec = {"type": "train", "step": step, "epoch": epoch, "lr": lr_at(step, tc),
+                       "gpu": gpu,
                        **{k: v / n for k, v in window["stats"].items()},
                        "step_ms": 1000 * window["t"] / n,
                        "chars_per_s": n * x.numel() / window["t"]}
@@ -288,6 +291,12 @@ def main() -> None:
     tr = [r for r in recs if r["type"] == "train"]
     if tr:
         final["step_ms_median"] = float(np.median([r["step_ms"] for r in tr]))
+        # Run yang dilanjutkan setelah sesi putus bisa berpindah GPU (mis. L4 lalu A100).
+        by_gpu: dict[str, list[float]] = {}
+        for r in tr:
+            by_gpu.setdefault(r.get("gpu", "tidak tercatat"), []).append(r["step_ms"])
+        final["gpus"] = sorted(by_gpu)
+        final["step_ms_by_gpu"] = {g: float(np.median(v)) for g, v in by_gpu.items()}
         final["peak_mem_gb"] = max(r.get("peak_mem_gb", 0.0) for r in tr)
     (out / "final.json").write_text(json.dumps(final, indent=2))
     print(json.dumps(final, indent=2))

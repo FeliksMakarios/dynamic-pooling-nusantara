@@ -31,6 +31,7 @@ def collect(root: Path) -> pd.DataFrame:
             "val_bpc": f["valid_bpc"], "test_bpc": f["test_bpc"], "test_sf": f["test_sf"],
             "test_bpc_sampled": f.get("test_bpc_sampled"), "test_sf_sampled": f.get("test_sf_sampled"),
             "step_ms": f.get("step_ms_median"), "peak_mem_gb": f.get("peak_mem_gb"),
+            "gpu": " + ".join(f.get("gpus", ["tidak tercatat"])),
         })
     return pd.DataFrame(rows)
 
@@ -50,14 +51,17 @@ def main() -> None:
         n_seed=("seed", "count"), boundary=("boundary", "first"),
         test_bpc=("test_bpc", "mean"), test_bpc_sd=("test_bpc", "std"),
         test_sf=("test_sf", "mean"), step_ms=("step_ms", "mean"),
-        peak_mem_gb=("peak_mem_gb", "max")).sort_values("test_bpc")
+        peak_mem_gb=("peak_mem_gb", "max"),
+        gpu=("gpu", lambda g: " / ".join(sorted(set(g))))).sort_values("test_bpc")
     agg.to_csv(out / "summary.csv", float_format="%.4f")
-    lines = ["| run | seed | BPC uji | SF | ms/langkah | memori puncak (GB) |",
-             "|---|---:|---:|---:|---:|---:|"]
+    lines = ["| run | seed | BPC uji | SF | ms/langkah | memori puncak (GB) | GPU |",
+             "|---|---:|---:|---:|---:|---:|---|"]
     for g, r in agg.iterrows():
         sd = f" ± {r.test_bpc_sd:.3f}" if r.n_seed > 1 else ""
+        ms = "-" if pd.isna(r.step_ms) else f"{r.step_ms:.0f}"
+        mem = "-" if pd.isna(r.peak_mem_gb) else f"{r.peak_mem_gb:.1f}"
         lines.append(f"| {g} | {r.n_seed} | {r.test_bpc:.3f}{sd} | {r.test_sf:.2f}x | "
-                     f"{r.step_ms:.0f} | {r.peak_mem_gb:.1f} |")
+                     f"{ms} | {mem} | {r.gpu} |")
     (out / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
