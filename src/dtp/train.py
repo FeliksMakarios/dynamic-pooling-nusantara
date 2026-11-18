@@ -130,6 +130,9 @@ def main() -> None:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     ckpt_path = out / "ckpt.pt"
+    if (out / "final.json").exists():
+        print(f"[train] {out} sudah selesai (final.json ada). Tidak ada yang dijalankan.")
+        return
     resume = torch.load(ckpt_path, map_location="cpu", weights_only=False) if ckpt_path.exists() else None
 
     if resume:

@@ -50,8 +50,9 @@ PYTHONPATH=src python -m pytest tests -q
 ## Menjalankan Fase B
 
 Buka [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb) di Colab dengan
-GPU A100, atur `DATASET`, `VARIANT`, dan `SEED`, lalu jalankan semua sel. Urutan run
-dan anggaran ada di [panduan Fase B](docs/fase-b-panduan-colab.md).
+GPU A100, isi daftar `RUNS` (format `"dataset:varian:seed"`), lalu Run all. Run
+dijalankan berurutan dan bisa dilanjutkan setelah sesi terputus. Urutan run dan
+anggaran ada di [panduan Fase B](docs/fase-b-panduan-colab.md).
 
 ## Lisensi
 
