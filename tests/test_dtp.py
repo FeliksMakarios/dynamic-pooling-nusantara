@@ -185,3 +185,21 @@ def test_parse_run_and_skip_finished(tmp_path):
     done.mkdir(parents=True)
     (done / "final.json").write_text("{}")
     assert run_one(parse_run("text8:vanilla:1"), tmp_path, tmp_path, tmp_path, []) == "dilewati"
+
+
+def test_evaluate_shrinks_batch_on_oom():
+    model = tiny("whitespace")
+    data = encode("horas bah amang " * 100)
+    kw = dict(total_len=64, tgt_len=16, amp_dtype=None)
+    ref = evaluate(model, data, batch_size=2, **kw)
+    real_forward = model.forward
+
+    def flaky_forward(x, *a, **k):
+        if x.size(0) > 2:
+            raise torch.OutOfMemoryError("simulasi")
+        return real_forward(x, *a, **k)
+
+    model.forward = flaky_forward
+    got = evaluate(model, data, batch_size=8, **kw)
+    assert got["n_scored"] == ref["n_scored"]
+    assert abs(got["bpc"] - ref["bpc"]) < 1e-5

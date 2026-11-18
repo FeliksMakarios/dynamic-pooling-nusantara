@@ -36,11 +36,11 @@ def evaluate(model, data: np.ndarray, *, total_len: int = 2048, tgt_len: int = 5
         wins = wins[:max_windows]
     nll, n_scored, n_chars, n_groups = 0.0, 0, 0, 0
     use_amp = amp_dtype is not None and device.type == "cuda"
-    # Jendela pertama mungkin panjangnya berbeda, jadi diproses sendiri.
-    groups = [wins[:1]] + [wins[i:i + batch_size] for i in range(1, len(wins), batch_size)]
-    for grp in groups:
-        if not grp:
-            continue
+    if device.type == "cuda":
+        # Lepaskan cache sisa pelatihan agar matriks atensi evaluasi punya ruang.
+        torch.cuda.empty_cache()
+
+    def score(grp):
         x = torch.stack([torch.from_numpy(np.asarray(data[s:e], dtype=np.int64)) for s, e, _ in grp])
         y = torch.stack([torch.from_numpy(np.asarray(data[s + 1:e + 1], dtype=np.int64))
                          for s, e, _ in grp])
@@ -50,11 +50,30 @@ def evaluate(model, data: np.ndarray, *, total_len: int = 2048, tgt_len: int = 5
             out = model(x, gold_b=gold_for(model, x, fixed_sf))
         k = grp[0][2]
         logp = torch.log_softmax(out["logits"][:, -k:].float(), dim=-1)
-        nll -= logp.gather(-1, y[:, -k:, None]).sum().item()
-        n_scored += y[:, -k:].numel()
         b = out["boundaries"]
-        n_chars += x.numel()
-        n_groups += (x.size(0) * x.size(1)) if b is None else (b.sum().item() + x.size(0))
+        groups = (x.size(0) * x.size(1)) if b is None else (b.sum().item() + x.size(0))
+        return (-logp.gather(-1, y[:, -k:, None]).sum().item(), y[:, -k:].numel(),
+                x.numel(), groups)
+
+    # Jendela pertama menilai lebih banyak posisi, jadi diproses sendiri. Sisanya
+    # per batch. Bila GPU kehabisan memori, batch diperkecil lalu dicoba lagi.
+    i, bs = 0, batch_size
+    while i < len(wins):
+        grp = wins[:1] if i == 0 else wins[i:i + bs]
+        try:
+            r = score(grp)
+        except torch.OutOfMemoryError:
+            if bs == 1:
+                raise
+            bs = max(1, bs // 2)
+            if device.type == "cuda":
+                torch.cuda.empty_cache()
+            print(f"[eval] memori GPU tidak cukup, batch evaluasi diperkecil menjadi {bs}",
+                  flush=True)
+            continue
+        nll, n_scored = nll + r[0], n_scored + r[1]
+        n_chars, n_groups = n_chars + r[2], n_groups + r[3]
+        i += len(grp)
     if was_training:
         model.train()
     return {"bpc": nll / n_scored / math.log(2), "sf": n_chars / n_groups,
