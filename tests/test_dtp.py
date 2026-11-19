@@ -203,3 +203,12 @@ def test_evaluate_shrinks_batch_on_oom():
     got = evaluate(model, data, batch_size=8, **kw)
     assert got["n_scored"] == ref["n_scored"]
     assert abs(got["bpc"] - ref["bpc"]) < 1e-5
+
+
+def test_boundary_gradient_comes_only_from_downsample():
+    # Upsample tidak boleh mengirim gradien ke b (setara normalisasi per baris di kode resmi).
+    s = torch.randn(1, 3, 4, requires_grad=True)
+    b = torch.tensor([[0, 1, 0, 1, 0, 0]], dtype=torch.float, requires_grad=True)
+    upsample(s, b).pow(2).sum().backward()
+    assert b.grad is None or b.grad.abs().sum() == 0
+    assert s.grad.abs().sum() > 0

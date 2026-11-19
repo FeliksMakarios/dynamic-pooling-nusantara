@@ -8,6 +8,7 @@ Konvensi di seluruh paket dtp:
   setelah karakter t, jadi karakter t adalah anggota terakhir segmennya.
 - Untuk Gumbel, b bisa membawa gradien straight-through. Nilainya tetap tepat
   0 atau 1, tetapi turunannya terhadap logit boundary predictor tidak nol.
+  Gradien itu masuk lewat downsample saja, sama seperti kode resmi (lihat upsample).
 
 Ditulis ulang dari Bagian 3.2 makalah (Nawrot et al., 2023). Trik "1 - selisih"
 untuk meloloskan gradien ke b mengikuti ide yang sama dengan kode resmi,
@@ -82,7 +83,13 @@ def upsample(s: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
         (B, L, D)
     """
     b = b.to(s.dtype)
-    idx = b.cumsum(dim=1)                                        # (B, L), nilai 0..S
+    # idx dilepas dari graf gradien. Kode resmi menormalkan matriks upsample per
+    # baris (v / v), yang secara numerik 1 dan gradiennya terhadap b praktis nol.
+    # Tanpa ini, gradien ke b_i menjadi jumlah atas SEMUA posisi t >= i, sehingga
+    # membesar seiring panjang urutan dan mengalahkan prior Binomial. Pada L = 2048
+    # itu membuat jumlah batas Gumbel melonjak antara "semua posisi" dan "tidak ada".
+    # Gradien ke b tetap mengalir lewat downsample (rata-rata per segmen).
+    idx = b.detach().cumsum(dim=1)                               # (B, L), nilai 0..S
     m = _membership(idx, s.size(1))                              # (B, L, S + 1)
     return torch.einsum("bls,bsd->bld", m, s)
 
