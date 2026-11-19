@@ -49,61 +49,41 @@ Prinsip yang dipegang:
    boleh mengubah prediksi untuk posisi sebelum t. Ini menangkap kebocoran di
    upsampling, kesalahan paling umum pada arsitektur ini.
 
-## Perkiraan waktu per run di satu A100
+## Biaya nyata (diukur di Tahap 1)
 
-Perkiraan ini dihitung dari jumlah FLOP dan perlu dikalibrasi. Angka sebenarnya
-akan diukur pada uji kewarasan text8 pertama, lalu tabel ini diperbarui.
+Perkiraan awal di dokumen ini dihitung dari FLOP dan meleset jauh. Saya lupa
+bahwa atensi relatif dengan matriks atensi eksplisit dibatasi bandwidth memori,
+bukan oleh FLOP. Angka di bawah ini hasil pengukuran sebenarnya (model makalah:
+d 512, 12 lapisan, konteks 2048, batch 8).
 
-Dasar hitungan untuk model makalah (d 512, 12 lapisan, konteks 2048, batch 8,
-jadi 16.384 karakter per langkah):
+| GPU | Hourglass, SF sekitar 5 | Vanilla | Tarif Colab Pro | Unit per 1.000 langkah (hourglass) |
+|---|---:|---:|---:|---:|
+| L4 (22,5 GB) | 816 sampai 828 ms/langkah | 2.262 ms/langkah | 1,94 per jam | 0,44 |
+| A100 40 GB | 216 ms/langkah | sekitar 590 ms/langkah (perkiraan dari rasio L4) | 6,73 per jam | 0,40 |
 
-- Satu lapisan pada panjang penuh memerlukan sekitar 39 MFLOP per karakter untuk
-  maju dan mundur (sekitar 20 dari bobot, 19 dari atensi relatif pada L = 2048).
-- Vanilla 12 lapisan: sekitar 470 MFLOP per karakter, 7,7 TFLOP per langkah.
-- Hourglass SF = 4: 4 lapisan penuh plus 8 lapisan pada 1/4 panjang, sekitar
-  205 MFLOP per karakter, 3,4 TFLOP per langkah.
-- A100 bf16 puncaknya 312 TFLOPS. Kode atensi relatif dengan `einsum` dan
-  matriks atensi eksplisit realistisnya mencapai 25 sampai 35% dari puncak.
+Perkiraan awal saya untuk A100 adalah 60 sampai 120 ms per langkah. Angka
+nyatanya 216 ms. A100 3,8 kali lebih cepat dari L4 dan sedikit lebih murah per
+langkah, jadi A100 adalah pilihan utama bila tersedia.
 
-| Run | Langkah | Vanilla | Dinamis (SF sekitar 4) |
-|---|---:|---:|---:|
-| Uji kewarasan text8 | 5.000 | 10 sampai 15 menit | 5 sampai 10 menit |
-| Eksplorasi (Fase B) | 30.000 | 50 sampai 90 menit | 25 sampai 50 menit |
-| Penuh seperti makalah | 200.000 | 5 sampai 10 jam | 2,5 sampai 5 jam |
+## Anggaran yang dipakai
 
-Pembanding: makalah butuh 12 sampai 30 jam di 2x RTX 3080. Satu A100 kira-kira
-2 sampai 3 kali lebih cepat dari pasangan itu, yang konsisten dengan baris
-terakhir tabel.
+Kuota saat Tahap 2 dimulai: sekitar 210 compute unit.
 
-## Kendala yang perlu Anda cek: kuota compute unit Colab
+| Tahap | Run | Waktu A100 | Biaya |
+|---|---|---:|---:|
+| 1. Uji kewarasan text8 (selesai) | 3 x 5.000 langkah | | sekitar 10 unit (sebagian di L4) |
+| 2. Eksplorasi wiki40b-id, 1 seed | 6 x 15.000 langkah | sekitar 7,5 jam | sekitar 50 unit |
+| 3. Terbaik + vanilla, seed 2 dan 3 | 4 x 15.000 langkah | sekitar 7,5 jam | sekitar 50 unit |
+| Sisa untuk Fase D atau ablasi | | | sekitar 110 unit |
 
-Ini batas yang lebih ketat daripada waktu per run. Colab Pro memberi kuota
-compute unit bulanan, dan A100 menghabiskan unit paling cepat. Angka pastinya
-berubah dari waktu ke waktu, jadi mohon cek di panel Resources Colab Anda.
-Sebagai gambaran kasar, kuota Pro biasanya cukup untuk sekitar 7 sampai 9 jam
-A100 per bulan.
+Dengan 30.000 langkah, Tahap 2 dan 3 butuh sekitar 190 unit, hampir seluruh
+kuota tanpa cadangan. Karena itu semua run wiki40b-id memakai **15.000 langkah,
+warmup 1.000, grad_accum 2** (sudah tertulis di `configs/wiki40b-id/`).
+15.000 langkah x 16.384 karakter = 246 juta karakter, kira-kira 0,8 epoch.
 
-Konsekuensinya, enam konfigurasi dengan 200.000 langkah (sekitar 25 sampai 45 jam
-A100) tidak realistis. Usulan anggaran:
-
-| Tahap | Run | Perkiraan jam A100 |
-|---|---|---:|
-| Uji kewarasan text8 (vanilla, whitespace, Gumbel) | 3 x 5k langkah | 0,5 |
-| Eksplorasi wiki40b-id, 6 konfigurasi, 1 seed | 6 x 30k langkah | 4 sampai 6 |
-| Konfigurasi terbaik + vanilla, 3 seed | 6 x 30k langkah | 4 sampai 6 |
-| Cadangan untuk run gagal atau terputus | | 1 sampai 2 |
-| **Total** | | **sekitar 10 sampai 15** |
-
-Total ini kira-kira 1,5 sampai 2 bulan kuota Pro. Ada dua pengungkit bila perlu
-dihemat lagi:
-
-1. Konteks 1024 alih-alih 2048. Atensi menjadi 4 kali lebih murah, tetapi BPC
-   tidak lagi sebanding langsung dengan makalah.
-2. Model lebih kecil, misalnya d 384. Reproduksi menjadi "kualitatif" (urutan
-   peringkat metode), bukan angka absolut.
-
-Keputusan ini sebaiknya diambil setelah uji kewarasan text8 memberi angka
-detik per langkah yang nyata.
+Pengungkit penghematan lain bila diperlukan: konteks 1024 (atensi 4 kali lebih
+murah, BPC tidak sebanding langsung dengan makalah), atau `model.attn=rope`
+(flash attention, bukan reproduksi persis).
 
 ## Data Fase B (sudah dicek)
 
@@ -116,7 +96,6 @@ detik per langkah yang nyata.
 - **Angka acuan dari data:** SF whitespace bahasa Indonesia **6,87** (Inggris
   text8 5,7, Finlandia 7,9 di makalah). Unigram: V=1000 SF 3,44, V=3000 SF 4,45,
   **V=5000 SF 4,91** (dipilih, sebanding dengan text8 di makalah), V=10000 SF 5,49.
-  30.000 langkah x 16.384 karakter = 491 juta karakter, kira-kira 1,7 epoch.
 - **Wikipedia id** (`wikimedia/wikipedia`, snapshot `20231101.id`, CC-BY-SA 3.0
   dan GFDL) lebih besar (sekitar 580 MB parquet) dan menjadi cadangan.
 - Untuk Fase D: snapshot yang sama punya `jv`, `su`, `min`, juga `ace`, `ban`,

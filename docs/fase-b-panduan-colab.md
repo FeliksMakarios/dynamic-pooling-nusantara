@@ -53,23 +53,28 @@ Kriteria lulus:
   200.000 langkah). Yang dicari adalah urutan relatif dan stabilitas, bukan angka
   akhir.
 
-**Setelah tahap 1, kirimkan ke saya isi `final.json` ketiga run** (atau keluaran
-sel Ringkasan). Dari `ms/langkah` yang nyata saya akan menghitung ulang anggaran
-dan memutuskan bersama Anda apakah tahap 2 memakai 30.000 langkah dengan konteks
-2048, atau perlu dihemat (konteks 1024, atau `model.attn=rope`).
+**Status: selesai.** Hasil dan biaya nyata ada di
+[`results/fase_b/tahap1-text8.md`](../results/fase_b/tahap1-text8.md).
 
 ### Tahap 2: eksplorasi wiki40b-id, 1 seed
 
-Anggaran waktu tahap ini dihitung ulang setelah tahap 1.
+Hasil Tahap 1 ada di [`results/fase_b/tahap1-text8.md`](../results/fase_b/tahap1-text8.md).
+Berdasarkan biaya nyata, semua run wiki40b-id memakai 15.000 langkah, warmup 1.000,
+dan grad_accum 2. Nilai ini sudah tertulis di `configs/wiki40b-id/`, jadi `EXTRA`
+bisa dikosongkan. Perkiraan di A100: sekitar 55 menit per varian dinamis dan
+sekitar 2,5 jam untuk vanilla, total sekitar 7,5 jam atau 50 compute unit.
+
+Urutan di bawah mendahulukan Gumbel dan entropy karena keduanya dipakai untuk
+analisis batas segmen di Fase C.
 
 ```python
 RUNS = [
+    "wiki40b-id:gumbel:1",
+    "wiki40b-id:entropy:1",
     "wiki40b-id:vanilla:1",
-    "wiki40b-id:fixed:1",
     "wiki40b-id:whitespace:1",
     "wiki40b-id:unigram:1",
-    "wiki40b-id:entropy:1",
-    "wiki40b-id:gumbel:1",
+    "wiki40b-id:fixed:1",
 ]
 ```
 
@@ -88,7 +93,11 @@ kali sesi berakhir, sambungkan lagi dan Run all.
 ### Tahap 3: konfigurasi terbaik dan vanilla, seed 2 dan 3
 
 Dipilih dari BPC validasi tahap 2. Bersama seed 1 dari tahap 2, ini memberi
-3 seed per konfigurasi untuk uji-t berpasangan seperti makalah.
+3 seed per konfigurasi untuk uji-t berpasangan seperti makalah. Run seed 2 dan 3
+harus memakai config yang sama persis dengan seed 1 (15.000 langkah, warmup 1.000,
+grad_accum 2). Karena nilai itu sudah ada di `configs/wiki40b-id/`, cukup ubah
+`RUNS`, misalnya `"wiki40b-id:gumbel:2"`, `"wiki40b-id:gumbel:3"`,
+`"wiki40b-id:vanilla:2"`, `"wiki40b-id:vanilla:3"`.
 
 ## Bila terjadi masalah
 
