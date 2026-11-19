@@ -102,3 +102,45 @@ murah, BPC tidak sebanding langsung dengan makalah), atau `model.attn=rope`
   `bjn`, `bug`, `mad`, `nia`. **Batak Toba (`bbc`) tidak ada** di snapshot itu,
   jadi korpus Batak Toba harus dari sumber lain, misalnya korpus Anda sendiri,
   dengan lisensi yang jelas.
+
+## Rencana Fase C dan D (disepakati setelah Tahap 2 dimulai)
+
+Prinsip: ikuti desain makalah sedekat mungkin. Di makalah, keragaman bahasa
+(Finlandia aglutinatif, Ibrani introfleksif, Vietnam isolatif) datang dari
+**melatih model terpisah per bahasa**, bukan dari menganalisis satu model pada
+banyak bahasa. Batak Toba ditunda dulu.
+
+| Fase | Isi | Biaya | Kapan |
+|---|---|---|---|
+| C inti | Batas Gumbel dan entropy (model wiki40b-id) vs batas kata dan batas imbuhan bahasa Indonesia | CPU | Setelah Tahap 2 dan 3 |
+| C tambahan | Model bahasa Indonesia yang sama pada kalimat paralel NusaX bahasa daerah (zero-shot): SF dan kecocokan batas dengan batas kata per bahasa, disandingkan dengan premi tokenizer Fase A | CPU | Bersama C inti |
+| D | Model terpisah per bahasa daerah, seperti makalah, dengan varian inti (vanilla, whitespace, unigram, gumbel) | GPU | Setelah Fase C, sesuai sisa kuota |
+
+### Ukuran korpus Wikipedia bahasa daerah (diukur)
+
+Snapshot `wikimedia/wikipedia` `20231101`, revision `b04c8d1`, setelah cleaner text8.
+
+| Bahasa | Artikel | Karakter bersih | Catatan |
+|---|---:|---:|---|
+| Jawa (jv) | 73.380 | 67,3 juta | Kandidat utama |
+| Sunda (su) | 61.555 | 42,8 juta | Kandidat utama, 9% artikel berpola desa |
+| Minang (min) | 227.143 | 101,2 juta | 24% artikel hasil bot berpola sama ("adolah langau dari famili ..."), perlu disaring dulu |
+| Bali (ban) | 20.986 | 15,4 juta | Kecil |
+| Banjar (bjn) | 10.519 | 5,8 juta | Kecil, 22% hasil bot |
+| Aceh (ace) | 13.003 | 3,7 juta | Terlalu kecil |
+
+Makalah memakai 400 juta karakter per bahasa. Korpus bahasa daerah jauh lebih
+kecil, jadi Fase D memakai langkah lebih sedikit agar tidak berulang terlalu
+banyak epoch. Contohnya 5.000 langkah = 82 juta karakter, sekitar 1,2 epoch untuk
+Jawa dan 1,9 epoch untuk Sunda. Perkiraan biaya di A100 per bahasa untuk empat
+varian inti: sekitar 12 sampai 15 compute unit (sekitar 2 jam).
+
+### Yang harus dibereskan sebelum Fase D
+
+- **Cleaner membuang diakritik** (`é` menjadi `e`) lewat normalisasi NFKD. Untuk
+  bahasa Indonesia ini aman. Untuk Sunda tidak: `é` dan `e` adalah fonem berbeda,
+  dan `eu` juga khas. Bali dan Aceh juga memakai `é`, `è`, `ö`. Makalah
+  mempertahankan huruf khas setiap bahasa (misalnya å, ä, ö untuk Finlandia).
+  Fase D butuh alfabet per bahasa, dan kosakata karakter model ikut berubah.
+- **Penyaringan artikel bot** untuk Minang (dan Banjar bila dipakai), misalnya
+  membuang artikel yang kalimat pembukanya berulang lebih dari ambang tertentu.
