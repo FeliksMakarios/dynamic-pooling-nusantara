@@ -54,6 +54,23 @@ Triknya: nomor segmen dihitung dengan `cumsum(b)`, yang terdiferensiasi. Matriks
 keanggotaan diisi `1 - (j - nomor_segmen)` di sel yang tepat. Nilainya tetap
 persis 1, tetapi turunannya terhadap nomor segmen tidak nol.
 
+**Gradien hanya boleh masuk lewat downsample, tidak lewat upsample.** Di
+downsample, matriks dinormalisasi per segmen (dibagi jumlah anggota), sehingga
+gradien ke b berbentuk `(h_t - rata-rata segmen) / ukuran segmen`. Gradien ini
+kecil dan berpusat di nol. Di upsample, kode resmi juga menormalisasi per baris.
+Karena setiap baris hanya punya satu sel bernilai 1, normalisasi itu berbentuk
+`v / v` dan gradiennya terhadap b praktis nol.
+
+Versi pertama kode ini lupa normalisasi itu. Akibatnya gradien ke b_i menjadi
+jumlah atas semua posisi t ≥ i, sehingga membesar seiring panjang urutan. Pada
+L = 1024 gradien palsu ini sudah sama besar dengan gradien prior Binomial, dan
+pada L = 2048 lebih besar lagi. Di run text8 pertama di L4, jumlah batas Gumbel
+melonjak antara "hampir semua posisi" (SF 1,3) dan "tidak ada batas" (SF 2048),
+dan tidak pernah menetap di sekitar α = 0,2. Perbaikannya: indeks upsample
+dilepas dari graf gradien (`b.detach()`). Gradiennya kini identik dengan versi
+resmi. Pelajaran pentingnya: dua implementasi bisa memberi keluaran maju yang sama
+persis tetapi gradien yang sangat berbeda.
+
 ### Kodenya
 
 ```python
@@ -73,7 +90,7 @@ def downsample(h, b, null_group):
     return torch.cat([null, pooled], dim=1)
 
 def upsample(s, b):
-    idx = b.cumsum(dim=1)                                        # m_t
+    idx = b.detach().cumsum(dim=1)                               # m_t, tanpa gradien ke b
     m = _membership(idx, s.size(1))
     return torch.einsum("bls,bsd->bld", m, s)
 ```
