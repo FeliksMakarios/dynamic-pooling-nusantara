@@ -28,13 +28,18 @@ mk configs/text8/whitespace.yaml $T whitespace "[2, 8, 2]"  5000 500 1000
 mk configs/text8/gumbel.yaml     $T gumbel     "[2, 8, 2]"  5000 500 1000 "  prior: 0.2
   temperature: 0.5"
 
-# Eksplorasi wiki40b-id: 30.000 langkah, 1 seed.
+# Eksplorasi wiki40b-id: 15.000 langkah, 1 seed. Dipangkas dari 30.000 setelah
+# Tahap 1 mengukur biaya nyata (lihat docs/02-rencana-dan-anggaran-compute.md).
+# grad_accum 2 agar run yang dilanjutkan di L4 (22,5 GB) tidak kehabisan memori.
 W=data/wiki40b-id
-mk configs/wiki40b-id/vanilla.yaml    $W none       "[12, 0, 0]" 30000 2000 5000
-mk configs/wiki40b-id/fixed.yaml      $W fixed      "[2, 8, 2]"  30000 2000 5000 "" "  fixed_sf: 2"
-mk configs/wiki40b-id/whitespace.yaml $W whitespace "[2, 8, 2]"  30000 2000 5000
-mk configs/wiki40b-id/unigram.yaml    $W unigram    "[2, 8, 2]"  30000 2000 5000 "" "  unigram_gold: unigram-5000"
-mk configs/wiki40b-id/entropy.yaml    $W entropy    "[2, 8, 2]"  30000 2000 5000 "  entropy_window: 2"
-mk configs/wiki40b-id/gumbel.yaml     $W gumbel     "[2, 8, 2]"  30000 2000 5000 "  prior: 0.2
-  temperature: 0.5"
+GA="  grad_accum: 2"
+mk configs/wiki40b-id/vanilla.yaml    $W none       "[12, 0, 0]" 15000 1000 5000 "" "$GA"
+mk configs/wiki40b-id/fixed.yaml      $W fixed      "[2, 8, 2]"  15000 1000 5000 "" "  fixed_sf: 2
+$GA"
+mk configs/wiki40b-id/whitespace.yaml $W whitespace "[2, 8, 2]"  15000 1000 5000 "" "$GA"
+mk configs/wiki40b-id/unigram.yaml    $W unigram    "[2, 8, 2]"  15000 1000 5000 "" "  unigram_gold: unigram-5000
+$GA"
+mk configs/wiki40b-id/entropy.yaml    $W entropy    "[2, 8, 2]"  15000 1000 5000 "  entropy_window: 2" "$GA"
+mk configs/wiki40b-id/gumbel.yaml     $W gumbel     "[2, 8, 2]"  15000 1000 5000 "  prior: 0.2
+  temperature: 0.5" "$GA"
 echo "configs dibuat"

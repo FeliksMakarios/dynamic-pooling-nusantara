@@ -6,6 +6,7 @@ model:
   attn: rel
   entropy_window: 2
 train:
-  max_step: 30000
-  warmup_step: 2000
+  max_step: 15000
+  warmup_step: 1000
   eval_every: 5000
+  grad_accum: 2

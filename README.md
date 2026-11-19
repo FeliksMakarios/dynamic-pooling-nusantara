@@ -13,9 +13,9 @@ satu GPU A100 di Google Colab.
 | Fase | Isi | Status |
 |---|---|---|
 | A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai |
-| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Kode siap dan teruji di CPU, menunggu run A100 |
-| C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan | Direncanakan |
-| D | Model campuran ind, jav, sun, min, bbc, shortening factor per bahasa | Opsional |
+| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Tahap 1 text8 selesai ([hasil](results/fase_b/tahap1-text8.md)), Tahap 2 wiki40b-id berjalan |
+| C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan bahasa Indonesia, ditambah uji zero-shot pada bahasa daerah NusaX | Setelah Fase B |
+| D | Model terpisah per bahasa daerah seperti desain makalah (kandidat: Jawa, Sunda), shortening factor dan BPC per bahasa | Setelah Fase C, sesuai sisa kuota |
 
 ## Hasil Fase A dalam satu paragraf
 
