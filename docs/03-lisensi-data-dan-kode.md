@@ -11,6 +11,7 @@ lisensinya jelas dan atribusinya dicantumkan.
 | PiotrNawrot/dynamic-pooling | Tidak ada file LICENSE. Header Apache-2.0 NVIDIA di file turunan Transformer-XL. Makalah (Lampiran A.4) menyatakan Apache-2.0. File karya penulis tanpa header. | Tidak disalin. Ditulis ulang dari makalah, kode resmi hanya dibaca sebagai rujukan. |
 | NVIDIA DeepLearningExamples (Transformer-XL) | Apache-2.0 | Tidak disalin. Atensi relatif ditulis ulang dari Dai et al. (2019). |
 | IndoNLP/nusax (kode) | Apache-2.0 | Tidak disalin. |
+| Sastrawi (stemmer bahasa Indonesia) | MIT | Dipakai sebagai pustaka (`pip install Sastrawi`) untuk acuan batas imbuhan Fase C. Tidak disalin. |
 
 ## Data
 
