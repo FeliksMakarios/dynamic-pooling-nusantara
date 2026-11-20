@@ -2,7 +2,7 @@
 
 Rata-rata ± simpangan baku antar seed. Kolom 'vs' berisi selisih BPC uji rata-rata (negatif = lebih baik) dan p uji-t berpasangan per seed. Tanda ⋆ berarti lebih baik dengan p < 0,05.
 
-| Varian | Seed | BPC uji | BPC validasi | SF | ms/langkah | Memori (GB) | vs vanilla | vs fixed |
+| Varian | Seed | BPC uji | BPC validasi | SF | ms/langkah | Memori (GB) | vs Vanilla | vs Fixed (SF 2) |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | Vanilla | 3 | 1,1793 ± 0,0025 | 1,1868 ± 0,0021 | 1,00x | 460 | 14,5 |  | 0,0102, p = 0,025 |
 | Fixed (SF 2) | 3 | 1,1691 ± 0,0004 | 1,1759 ± 0,0004 | 2,00x | 274 | 8,6 | -0,0102, p = 0,025 ⋆ |  |

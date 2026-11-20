@@ -20,8 +20,8 @@ import pandas as pd
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1] / "results" / "fase_b"
-ORDER = ["vanilla", "fixed", "whitespace", "unigram", "entropy", "gumbel"]
-LABEL = {"vanilla": "Vanilla", "fixed": "Fixed (SF 2)", "whitespace": "Whitespace",
+ORDER = ["vanilla", "fixed", "fixed5", "whitespace", "unigram", "entropy", "gumbel"]
+LABEL = {"vanilla": "Vanilla", "fixed": "Fixed (SF 2)", "fixed5": "Fixed (SF 5)", "whitespace": "Whitespace",
          "unigram": "Unigram", "entropy": "Entropy", "gumbel": "Gumbel"}
 DYNAMIC = {"whitespace", "unigram", "entropy", "gumbel"}
 
@@ -41,8 +41,11 @@ def paired(df: pd.DataFrame, a: str, b: str, col: str = "test_bpc"):
 
 
 def table(df: pd.DataFrame) -> str:
-    rows = ["| Varian | Seed | BPC uji | BPC validasi | SF | ms/langkah | Memori (GB) | vs vanilla | vs fixed |",
-            "|---|---:|---:|---:|---:|---:|---:|---|---|"]
+    # Kolom pembanding: vanilla, fixed SF 2, dan fixed SF 5 bila sudah ada datanya.
+    refs = [r for r in ("vanilla", "fixed", "fixed5") if (df.variant == r).any()]
+    head = " | ".join(f"vs {LABEL[r]}" for r in refs)
+    rows = [f"| Varian | Seed | BPC uji | BPC validasi | SF | ms/langkah | Memori (GB) | {head} |",
+            "|---|---:|---:|---:|---:|---:|---:|" + "---|" * len(refs)]
     for v in ORDER:
         g = df[df.variant == v]
         if g.empty:
@@ -53,7 +56,7 @@ def table(df: pd.DataFrame) -> str:
             return fmt(g[col].mean(), d) + (f" ± {fmt(g[col].std(ddof=1), d)}" if n > 1 else "")
 
         cmp = []
-        for ref in ("vanilla", "fixed"):
+        for ref in refs:
             if v == ref:
                 cmp.append("")
                 continue
@@ -62,7 +65,7 @@ def table(df: pd.DataFrame) -> str:
                        f"{fmt(r[0], 4)}, p = {fmt(r[1], 3)}{' ⋆' if r[1] < 0.05 and r[0] < 0 else ''}")
         rows.append(f"| {LABEL[v]} | {n} | {ms('test_bpc')} | {ms('valid_bpc')} | "
                     f"{fmt(g.test_sf.mean(), 2)}x | {g.step_ms.mean():.0f} | "
-                    f"{fmt(g.peak_mem_gb.mean(), 1)} | {cmp[0]} | {cmp[1]} |")
+                    f"{fmt(g.peak_mem_gb.mean(), 1)} | " + " | ".join(cmp) + " |")
     return "\n".join(rows)
 
 
@@ -83,7 +86,8 @@ def plot(df: pd.DataFrame, path: Path) -> None:
     vanilla_ms = agg.loc["vanilla", "ms"] if "vanilla" in agg.index else np.nan
     # Posisi label diatur per varian agar tidak bertumpuk.
     # Label di samping titik, bukan di atas atau bawah, karena batang galat 3 seed tinggi.
-    offset = {"vanilla": (9, -10, "left"), "fixed": (0, -30, "center"), "entropy": (-10, -8, "right"),
+    offset = {"vanilla": (9, -10, "left"), "fixed": (0, -30, "center"),
+              "fixed5": (10, -8, "left"), "entropy": (-10, -8, "right"),
               "whitespace": (10, -8, "left"), "unigram": (0, -52, "center"), "gumbel": (-10, -8, "right")}
     fig, ax = plt.subplots(figsize=(8.5, 4.8), dpi=200)
     for v, r in agg.iterrows():

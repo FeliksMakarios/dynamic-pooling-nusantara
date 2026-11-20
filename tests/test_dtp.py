@@ -1,4 +1,5 @@
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -178,6 +179,13 @@ def test_parse_run_and_skip_finished(tmp_path):
 
     assert parse_run("text8:gumbel:2") == Run("text8", "gumbel", 2)
     assert parse_run("wiki40b-id:unigram:1").name == "wiki40b-id-unigram-s1"
+    # fixed5 (fixed SF 5) hanya ada untuk wiki40b-id, dan configs-nya harus memakai SF 5.
+    assert parse_run("wiki40b-id:fixed5:2").name == "wiki40b-id-fixed5-s2"
+    with pytest.raises(ValueError):
+        parse_run("text8:fixed5:1")
+    import yaml
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "configs/wiki40b-id/fixed5.yaml").read_text())
+    assert cfg["model"]["boundary_type"] == "fixed" and cfg["train"]["fixed_sf"] == 5
     for bad in ("text8:gumbel", "text9:gumbel:1", "text8:bpe:1"):
         with pytest.raises(ValueError):
             parse_run(bad)
