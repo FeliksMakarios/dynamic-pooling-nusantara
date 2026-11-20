@@ -1,0 +1,13 @@
+# Dibuat oleh scripts/make_configs.sh. Nilai lain memakai DEFAULTS di src/dtp/train.py
+data_dir: data/wiki-su
+model:
+  boundary_type: gumbel
+  layers: [2, 8, 2]
+  attn: rel
+  prior: 0.2
+  temperature: 0.5
+train:
+  max_step: 5000
+  warmup_step: 500
+  eval_every: 2500
+  grad_accum: 2

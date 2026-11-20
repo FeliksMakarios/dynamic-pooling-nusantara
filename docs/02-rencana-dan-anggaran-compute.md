@@ -135,12 +135,15 @@ banyak epoch. Contohnya 5.000 langkah = 82 juta karakter, sekitar 1,2 epoch untu
 Jawa dan 1,9 epoch untuk Sunda. Perkiraan biaya di A100 per bahasa untuk empat
 varian inti: sekitar 12 sampai 15 compute unit (sekitar 2 jam).
 
-### Yang harus dibereskan sebelum Fase D
+### Status persiapan Fase D
 
-- **Cleaner membuang diakritik** (`é` menjadi `e`) lewat normalisasi NFKD. Untuk
-  bahasa Indonesia ini aman. Untuk Sunda tidak: `é` dan `e` adalah fonem berbeda,
-  dan `eu` juga khas. Bali dan Aceh juga memakai `é`, `è`, `ö`. Makalah
-  mempertahankan huruf khas setiap bahasa (misalnya å, ä, ö untuk Finlandia).
-  Fase D butuh alfabet per bahasa, dan kosakata karakter model ikut berubah.
-- **Penyaringan artikel bot** untuk Minang (dan Banjar bila dipakai), misalnya
-  membuang artikel yang kalimat pembukanya berulang lebih dari ambang tertentu.
+Sudah dibereskan (lihat [panduan Fase D](fase-d-panduan.md)):
+
+- **Alfabet per bahasa.** Cleaner kini mempertahankan huruf khas yang dipilih dari
+  frekuensi korpus: Jawa `é`, `è`, Sunda `é`. Huruf tambahan diletakkan setelah baris
+  baru, sehingga id karakter bahasa Indonesia tidak berubah. Ukuran kosakata model
+  mengikuti `alphabet.txt` di folder data.
+- **Pembagian latih, validasi, dan uji per artikel** dengan seed tetap, karena
+  Wikipedia tidak punya pembagian resmi.
+- **Minang dan Banjar tidak dipakai dulu** karena banyak artikel bot. Penyaringannya
+  belum dibuat.

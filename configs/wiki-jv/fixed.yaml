@@ -1,0 +1,12 @@
+# Dibuat oleh scripts/make_configs.sh. Nilai lain memakai DEFAULTS di src/dtp/train.py
+data_dir: data/wiki-jv
+model:
+  boundary_type: fixed
+  layers: [2, 8, 2]
+  attn: rel
+train:
+  max_step: 5000
+  warmup_step: 500
+  eval_every: 2500
+  fixed_sf: 2
+  grad_accum: 2

@@ -30,7 +30,8 @@ import numpy as np
 import torch
 import yaml
 
-from dtp.data import SPACE_ID, TrainStream, fixed_boundaries, load_split, whitespace_boundaries
+from dtp.data import (SPACE_ID, TrainStream, fixed_boundaries, load_alphabet, load_split,
+                      whitespace_boundaries)
 from dtp.evaluate import autoregressive_leak, evaluate
 from dtp.model import HourglassLM, ModelConfig
 
@@ -164,7 +165,12 @@ def main() -> None:
     stream = TrainStream(train, tc["batch_size"], tc["tgt_len"], seed, gold)
 
     # ---- model
-    mcfg = ModelConfig(**{**cfg["model"], "space_id": SPACE_ID})
+    # Ukuran kosakata mengikuti alfabet data (28 untuk text8 dan wiki40b-id,
+    # lebih besar untuk bahasa dengan huruf khas seperti é dan è).
+    alphabet = load_alphabet(cfg["data_dir"])
+    mcfg = ModelConfig(**{"vocab_size": len(alphabet), **cfg["model"], "space_id": SPACE_ID})
+    if mcfg.vocab_size < len(alphabet):
+        raise SystemExit(f"model.vocab_size {mcfg.vocab_size} lebih kecil dari alfabet data ({len(alphabet)})")
     if mcfg.boundary_type == "unigram":
         assert gold is not None, "boundary_type unigram butuh train.unigram_gold"
     model = HourglassLM(mcfg).to(device)

@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from dtp.data import ALPHABET, unigram_boundaries  # noqa: E402
+from dtp.data import decode, load_alphabet, unigram_boundaries  # noqa: E402
 
 
 def main() -> None:
@@ -33,10 +33,9 @@ def main() -> None:
     d = Path(args.data)
     prefix = d / f"unigram-{args.vocab}"
     if (d / "train.txt").exists():
-        text = (d / "train.txt").read_text()
+        text = (d / "train.txt").read_text(encoding="utf-8")
     else:  # hanya .npy yang disimpan di Drive: bangun ulang teks dari id karakter
-        lut = np.frombuffer(ALPHABET.encode("ascii"), dtype=np.uint8)
-        text = lut[np.load(d / "train.npy")].tobytes().decode("ascii")
+        text = decode(np.load(d / "train.npy"), load_alphabet(d))
     if not prefix.with_suffix(".model").exists():
         sample = text[:args.train_chars].replace("\n", " ").split(" ")
         lines = (" ".join(sample[i:i + 200]) for i in range(0, len(sample), 200))

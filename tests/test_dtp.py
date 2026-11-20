@@ -212,3 +212,37 @@ def test_boundary_gradient_comes_only_from_downsample():
     upsample(s, b).pow(2).sum().backward()
     assert b.grad is None or b.grad.abs().sum() == 0
     assert s.grad.abs().sum() > 0
+
+
+# ------------------------------------------------------------------ Fase D: alfabet per bahasa
+
+def test_cleaner_keeps_language_specific_letters():
+    from dtp.data import clean_text8_style
+    raw = "Désa Kéwan akèh Sangsêkrêta 12 ꦗꦮ Hokkaidō"
+    jv = clean_text8_style(raw, {"1": "siji", "2": "loro"}, keep="éè")
+    assert jv == "désa kéwan akèh sangsekreta siji loro hokkaido"
+    # Tanpa keep, perilaku lama (bahasa Indonesia) tidak berubah.
+    assert clean_text8_style("Désa akèh", DIGITS_ID) == "desa akeh"
+
+
+def test_alphabet_extension_keeps_space_and_newline_ids():
+    from dtp.data import NEWLINE_ID, SPACE_ID, decode, make_alphabet
+    a = make_alphabet("éè")
+    assert a.index(" ") == SPACE_ID and a.index("\n") == NEWLINE_ID
+    ids = encode("désa akèh\nx", a)
+    assert ids.max() == len(a) - 1 and decode(ids, a) == "désa akèh\nx"
+    assert encode("abc").tolist() == [1, 2, 3]          # id lama tidak bergeser
+    with pytest.raises(ValueError):
+        encode("désa")                                  # é tidak ada di alfabet dasar
+
+
+def test_load_alphabet_and_unigram_vocab(tmp_path):
+    from pathlib import Path
+    from dtp.antrean import parse_run, unigram_vocab
+    from dtp.data import load_alphabet, make_alphabet
+    assert load_alphabet(tmp_path) == ALPHABET
+    (tmp_path / "alphabet.txt").write_text(make_alphabet("é"), encoding="utf-8")
+    assert load_alphabet(tmp_path).endswith("é")
+    repo = Path(__file__).resolve().parents[1]
+    assert unigram_vocab(repo, "wiki-jv") == 5000
+    assert parse_run("wiki-su:gumbel:1").name == "wiki-su-gumbel-s1"

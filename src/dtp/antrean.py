@@ -24,9 +24,22 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-PREP_SCRIPT = {"text8": "scripts/prepare_text8.py", "wiki40b-id": "scripts/prepare_wiki40b_id.py"}
+PREP_SCRIPT = {
+    "text8": ["scripts/prepare_text8.py"],
+    "wiki40b-id": ["scripts/prepare_wiki40b_id.py"],
+    "wiki-jv": ["scripts/prepare_wikipedia.py", "--lang", "jv"],   # Fase D
+    "wiki-su": ["scripts/prepare_wikipedia.py", "--lang", "su"],   # Fase D
+}
 VARIANTS = ("vanilla", "fixed", "whitespace", "unigram", "entropy", "gumbel")
-UNIGRAM_VOCAB = 5000
+DATA_FILES = ("*.npy", "*.model", "alphabet.txt")
+
+
+def unigram_vocab(repo: Path, dataset: str) -> int:
+    """Ukuran kosakata Unigram dibaca dari configs/<dataset>/unigram.yaml (train.unigram_gold)."""
+    import yaml
+
+    cfg = yaml.safe_load((repo / "configs" / dataset / "unigram.yaml").read_text())
+    return int(cfg["train"]["unigram_gold"].split("-")[1])
 
 
 @dataclass(frozen=True)
@@ -68,13 +81,15 @@ def _sync(src: Path, dst: Path, patterns: tuple[str, ...]) -> None:
 
 def prepare_data(run: Run, repo: Path, data_local: Path, data_drive: Path) -> None:
     """Data hanya diunduh sekali. Sesi berikutnya cukup menyalin .npy dari Drive."""
-    _sync(data_drive, data_local, ("*.npy", "*.model"))
+    _sync(data_drive, data_local, DATA_FILES)
     if not (data_local / "test.npy").exists():
-        _sh([sys.executable, PREP_SCRIPT[run.dataset], "--out", str(data_local)], repo)
-    if run.variant == "unigram" and not (data_local / f"unigram-{UNIGRAM_VOCAB}.train.npy").exists():
-        _sh([sys.executable, "scripts/train_unigram.py", "--data", str(data_local),
-             "--vocab", str(UNIGRAM_VOCAB)], repo)
-    _sync(data_local, data_drive, ("*.npy", "*.model"))
+        _sh([sys.executable, *PREP_SCRIPT[run.dataset], "--out", str(data_local)], repo)
+    if run.variant == "unigram":
+        vocab = unigram_vocab(repo, run.dataset)
+        if not (data_local / f"unigram-{vocab}.train.npy").exists():
+            _sh([sys.executable, "scripts/train_unigram.py", "--data", str(data_local),
+                 "--vocab", str(vocab)], repo)
+    _sync(data_local, data_drive, DATA_FILES)
 
 
 def run_one(run: Run, repo: Path, drive_root: Path, local_root: Path, extra: list[str]) -> str:
