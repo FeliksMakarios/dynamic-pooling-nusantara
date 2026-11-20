@@ -60,6 +60,16 @@ ada di batas **di dalam** kata.
    berakhir dengan `r`, dan `n` sebagian oleh bentuk `men-` dan `pen-`. Rinciannya di bagian 4
    [`tabel-fase-c.md`](tabel-fase-c.md).
 
+   **Kapan aturan ini terbentuk?** Log pelatihan menunjukkan SF Gumbel sudah 4,99 dan
+   presisi spasinya 0,70 di langkah 500, lalu nyaris tidak berubah sampai langkah 15.000.
+   Saat itu laju belajar masih dalam pemanasan dan BPC model masih sekitar 2,6. Jadi
+   segmentasi Gumbel ditetapkan sebelum model mengenal bahasanya, dan setelah itu loss
+   prior sudah nol (0,002) sehingga tidak ada tekanan untuk mengubahnya. Sebaliknya, SF
+   entropy terus turun dari 5,0 ke 4,1 seiring model belajar, sehingga batasnya ikut
+   berkembang bersama pengetahuan model. Ini penjelasan yang masuk akal mengapa batas
+   entropy morfologis dan batas Gumbel tidak. Rincian di
+   [`../kurva-latih/ringkasan-kurva-latih.md`](../kurva-latih/ringkasan-kurva-latih.md).
+
 3. **Predictor Unigram runtuh ke segmentasi spasi.** 88% batasnya di spasi, dan batas
    dalam katanya tidak lebih dekat ke imbuhan daripada acak (lift 1,1). Batas dalam
    katanya hampir hanya muncul di nama dan kata asing (`gulfstre|am`, `aero|s|pa|ce`,
@@ -84,7 +94,12 @@ ada di batas **di dalam** kata.
    Pada kalimat paralel, model bahasa Indonesia dengan predictor Unigram memecah bahasa
    daerah 8 sampai 30% lebih banyak dari bahasa Indonesia. Urutan bahasanya hampir sama
    persis dengan premi tokenizer Gemma 3/4 dari Fase A (Spearman ρ = 0,97, p < 0,001,
-   9 bahasa daerah). Bugis, Madura, dan Aceh paling mahal, Banjar paling murah. Gumbel
+   9 bahasa daerah). Bugis, Madura, dan Aceh paling mahal, Banjar paling murah.
+   Hubungan ini bertahan setelah panjang teks dikendalikan, yaitu segmen per karakter
+   dibanding *excess premium* Fase A: ρ = 0,78 (p = 0,013) untuk Gemma 3/4, 0,72 untuk
+   XLM-R, dan 0,73 untuk Llama 3. Untuk Gumbel dan entropy korelasinya nol (|ρ| ≤ 0,18).
+   Korelasi entropy dengan XLM-R pada jumlah segmen mentah (ρ = 0,82) ternyata hanya
+   efek panjang kalimat, karena hilang setelah dikendalikan. Gumbel
    memberi jumlah segmen yang hampir sama untuk semua bahasa (0,92 sampai 0,97, tanpa
    korelasi dengan premi), karena aturan hurufnya berlaku untuk teks Latin apa pun.
    Entropy justru memberi segmen 9 sampai 15% **lebih sedikit**. Pada bahasa yang asing,

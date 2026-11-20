@@ -50,7 +50,7 @@ Imbuhan dengan n < 50 tidak ditampilkan.
 | mad | 1,25 | 0,97 | 0,91 | 1,04 | 1,39 | 1,48 |
 | bug | 1,30 | 0,96 | 0,91 | 1,09 | 1,53 | 1,63 |
 
-Korelasi Spearman dengan premi tokenizer, atas 9 bahasa daerah:
+Korelasi Spearman dengan premi tokenizer (jumlah token), atas 9 bahasa daerah:
 
 | Segmentasi | vs Gemma 3/4 | vs XLM-R |
 |---|---|---|
@@ -58,6 +58,16 @@ Korelasi Spearman dengan premi tokenizer, atas 9 bahasa daerah:
 | Gumbel | ρ = 0,42, p = 0,265 | ρ = 0,22, p = 0,576 |
 | Entropy | ρ = 0,62, p = 0,077 | ρ = 0,82, p = 0,007 |
 | Jumlah kata | ρ = 0,47, p = 0,205 | ρ = 0,67, p = 0,050 |
+
+### Uji ketahanan: segmen per karakter vs excess premium Fase A
+
+Mengendalikan panjang teks. Excess premium = parity token dibagi parity byte (Fase A).
+
+| Segmentasi | vs excess premium Gemma 3/4 | vs excess premium XLM-R | vs excess premium Llama 3 |
+|---|---|---|---|
+| Predictor Unigram | ρ = 0,78, p = 0,013 | ρ = 0,72, p = 0,030 | ρ = 0,73, p = 0,025 |
+| Gumbel | ρ = -0,05, p = 0,898 | ρ = -0,18, p = 0,637 | ρ = -0,17, p = 0,668 |
+| Entropy | ρ = -0,02, p = 0,966 | ρ = 0,12, p = 0,765 | ρ = -0,13, p = 0,732 |
 
 ## 4. Huruf sebelum batas dalam kata
 
