@@ -169,6 +169,20 @@ def analyse(text: str, b: np.ndarray, gold=None) -> dict:
     }
 
 
+def huruf_sebelum(text: str, b: np.ndarray) -> Counter:
+    """Huruf terakhir sebelum setiap batas DI DALAM kata (tidak termasuk spasi dan akhir kata).
+
+    Dipakai untuk menguji dugaan bahwa Gumbel memotong setelah huruf tertentu (mis. 's'
+    atau 't'), bukan di batas morfem. Dengan b = 1 di semua posisi, hasilnya adalah
+    sebaran huruf di posisi dalam kata, yaitu pembanding acaknya.
+    """
+    c = Counter()
+    for i, ch in enumerate(text[:-1]):
+        if b[i] and ch not in " \n" and text[i + 1] not in " \n":
+            c[ch] += 1
+    return c
+
+
 def render(text: str, b: np.ndarray) -> str:
     """Tampilkan batas di dalam kata dengan '|'. Batas di spasi atau akhir kata tidak ditandai."""
     out = []
@@ -228,7 +242,7 @@ def main() -> None:
     print(f"[fase c] {len(text):,} karakter, {n_kata:,} kata, {n_seg / n_kata:.1%} tersegmen, "
           f"{len(gold):,} batas imbuhan", flush=True)
 
-    rows, jenis_rows, zero_rows, examples = [], [], [], {}
+    rows, jenis_rows, zero_rows, huruf_rows, examples = [], [], [], [], {}
     refs = {"acuan: whitespace": whitespace_boundaries(torch.from_numpy(ids.astype(np.int64))[None])[0]
             .numpy().astype(np.uint8)}
     if args.unigram_model:
@@ -249,6 +263,11 @@ def main() -> None:
         for j, v in per.items():
             jenis_rows.append({"model": name, "imbuhan": j, **v})
         examples[name] = b
+    # Huruf sebelum batas dalam kata, plus pembanding: semua posisi dalam kata.
+    for name, b in [("semua posisi dalam kata", np.ones(len(text), dtype=np.uint8)), *seqs.items()]:
+        c = huruf_sebelum(text, b)
+        tot = max(sum(c.values()), 1)
+        huruf_rows += [{"model": name, "huruf": h, "n": k, "porsi": k / tot} for h, k in c.most_common()]
 
     # Zero-shot pada kalimat paralel NusaX (hanya model, bukan acuan).
     if args.nusax:
@@ -270,6 +289,7 @@ def main() -> None:
     df = pd.DataFrame(rows)
     df.to_csv(out / "ringkasan.csv", index=False, float_format="%.4f")
     pd.DataFrame(jenis_rows).to_csv(out / "per-imbuhan.csv", index=False, float_format="%.4f")
+    pd.DataFrame(huruf_rows).to_csv(out / "huruf-sebelum-batas.csv", index=False, float_format="%.4f")
     if zero_rows:
         pd.DataFrame(zero_rows).to_csv(out / "zero-shot.csv", index=False, float_format="%.4f")
 

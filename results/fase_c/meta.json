@@ -1,0 +1,25 @@
+{
+  "karakter": 300000,
+  "kata": 43182,
+  "kata_tersegmen": 43014,
+  "batas_imbuhan": 13733,
+  "runs": [
+    "wiki40b-id-entropy-s1",
+    "wiki40b-id-entropy-s2",
+    "wiki40b-id-entropy-s3",
+    "wiki40b-id-gumbel-s1",
+    "wiki40b-id-gumbel-s2",
+    "wiki40b-id-gumbel-s3",
+    "wiki40b-id-unigram-s1",
+    "wiki40b-id-unigram-s2",
+    "wiki40b-id-unigram-s3"
+  ],
+  "zero_shot": {
+    "sumber": "NusaX-MT test, 200 kalimat per bahasa",
+    "runs": [
+      "wiki40b-id-entropy-s1",
+      "wiki40b-id-gumbel-s1",
+      "wiki40b-id-unigram-s1"
+    ]
+  }
+}

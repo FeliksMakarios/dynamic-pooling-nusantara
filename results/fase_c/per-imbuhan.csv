@@ -1,0 +1,199 @@
+model,imbuhan,hit,n,recall
+acuan: whitespace,meN-,0,2187,0.0000
+acuan: whitespace,se-,0,981,0.0000
+acuan: whitespace,ke-,0,856,0.0000
+acuan: whitespace,-an,0,2584,0.0000
+acuan: whitespace,ber-,0,922,0.0000
+acuan: whitespace,peN-,0,817,0.0000
+acuan: whitespace,di-,0,1127,0.0000
+acuan: whitespace,per-,0,491,0.0000
+acuan: whitespace,-i,0,554,0.0000
+acuan: whitespace,-nya,0,968,0.0000
+acuan: whitespace,-kan,0,1485,0.0000
+acuan: whitespace,ter-,0,662,0.0000
+acuan: whitespace,-pun,0,50,0.0000
+acuan: whitespace,-lah,0,29,0.0000
+acuan: whitespace,-kah,0,11,0.0000
+acuan: whitespace,-ku,0,6,0.0000
+acuan: whitespace,-mu,0,2,0.0000
+acuan: whitespace,-tah,0,1,0.0000
+acuan: Unigram (tokenizer),meN-,163,2187,0.0745
+acuan: Unigram (tokenizer),se-,37,981,0.0377
+acuan: Unigram (tokenizer),ke-,148,856,0.1729
+acuan: Unigram (tokenizer),-an,373,2584,0.1443
+acuan: Unigram (tokenizer),ber-,177,922,0.1920
+acuan: Unigram (tokenizer),peN-,91,817,0.1114
+acuan: Unigram (tokenizer),di-,247,1127,0.2192
+acuan: Unigram (tokenizer),per-,79,491,0.1609
+acuan: Unigram (tokenizer),-i,63,554,0.1137
+acuan: Unigram (tokenizer),-nya,593,968,0.6126
+acuan: Unigram (tokenizer),-kan,265,1485,0.1785
+acuan: Unigram (tokenizer),ter-,82,662,0.1239
+acuan: Unigram (tokenizer),-pun,4,50,0.0800
+acuan: Unigram (tokenizer),-lah,19,29,0.6552
+acuan: Unigram (tokenizer),-kah,5,11,0.4545
+acuan: Unigram (tokenizer),-ku,4,6,0.6667
+acuan: Unigram (tokenizer),-mu,2,2,1.0000
+acuan: Unigram (tokenizer),-tah,1,1,1.0000
+wiki40b-id-entropy-s1,meN-,1002,2187,0.4582
+wiki40b-id-entropy-s1,se-,56,981,0.0571
+wiki40b-id-entropy-s1,ke-,82,856,0.0958
+wiki40b-id-entropy-s1,-an,743,2584,0.2875
+wiki40b-id-entropy-s1,ber-,859,922,0.9317
+wiki40b-id-entropy-s1,peN-,254,817,0.3109
+wiki40b-id-entropy-s1,di-,797,1127,0.7072
+wiki40b-id-entropy-s1,per-,489,491,0.9959
+wiki40b-id-entropy-s1,-i,171,554,0.3087
+wiki40b-id-entropy-s1,-nya,615,968,0.6353
+wiki40b-id-entropy-s1,-kan,477,1485,0.3212
+wiki40b-id-entropy-s1,ter-,660,662,0.9970
+wiki40b-id-entropy-s1,-pun,38,50,0.7600
+wiki40b-id-entropy-s1,-lah,11,29,0.3793
+wiki40b-id-entropy-s1,-kah,0,11,0.0000
+wiki40b-id-entropy-s1,-ku,3,6,0.5000
+wiki40b-id-entropy-s1,-mu,2,2,1.0000
+wiki40b-id-entropy-s1,-tah,0,1,0.0000
+wiki40b-id-entropy-s2,meN-,1025,2187,0.4687
+wiki40b-id-entropy-s2,se-,62,981,0.0632
+wiki40b-id-entropy-s2,ke-,59,856,0.0689
+wiki40b-id-entropy-s2,-an,734,2584,0.2841
+wiki40b-id-entropy-s2,ber-,847,922,0.9187
+wiki40b-id-entropy-s2,peN-,250,817,0.3060
+wiki40b-id-entropy-s2,di-,787,1127,0.6983
+wiki40b-id-entropy-s2,per-,489,491,0.9959
+wiki40b-id-entropy-s2,-i,177,554,0.3195
+wiki40b-id-entropy-s2,-nya,612,968,0.6322
+wiki40b-id-entropy-s2,-kan,508,1485,0.3421
+wiki40b-id-entropy-s2,ter-,660,662,0.9970
+wiki40b-id-entropy-s2,-pun,37,50,0.7400
+wiki40b-id-entropy-s2,-lah,11,29,0.3793
+wiki40b-id-entropy-s2,-kah,0,11,0.0000
+wiki40b-id-entropy-s2,-ku,3,6,0.5000
+wiki40b-id-entropy-s2,-mu,2,2,1.0000
+wiki40b-id-entropy-s2,-tah,0,1,0.0000
+wiki40b-id-entropy-s3,meN-,977,2187,0.4467
+wiki40b-id-entropy-s3,se-,69,981,0.0703
+wiki40b-id-entropy-s3,ke-,55,856,0.0643
+wiki40b-id-entropy-s3,-an,744,2584,0.2879
+wiki40b-id-entropy-s3,ber-,847,922,0.9187
+wiki40b-id-entropy-s3,peN-,259,817,0.3170
+wiki40b-id-entropy-s3,di-,781,1127,0.6930
+wiki40b-id-entropy-s3,per-,489,491,0.9959
+wiki40b-id-entropy-s3,-i,167,554,0.3014
+wiki40b-id-entropy-s3,-nya,610,968,0.6302
+wiki40b-id-entropy-s3,-kan,481,1485,0.3239
+wiki40b-id-entropy-s3,ter-,660,662,0.9970
+wiki40b-id-entropy-s3,-pun,36,50,0.7200
+wiki40b-id-entropy-s3,-lah,11,29,0.3793
+wiki40b-id-entropy-s3,-kah,0,11,0.0000
+wiki40b-id-entropy-s3,-ku,3,6,0.5000
+wiki40b-id-entropy-s3,-mu,2,2,1.0000
+wiki40b-id-entropy-s3,-tah,0,1,0.0000
+wiki40b-id-gumbel-s1,meN-,591,2187,0.2702
+wiki40b-id-gumbel-s1,se-,0,981,0.0000
+wiki40b-id-gumbel-s1,ke-,0,856,0.0000
+wiki40b-id-gumbel-s1,-an,172,2584,0.0666
+wiki40b-id-gumbel-s1,ber-,893,922,0.9685
+wiki40b-id-gumbel-s1,peN-,230,817,0.2815
+wiki40b-id-gumbel-s1,di-,0,1127,0.0000
+wiki40b-id-gumbel-s1,per-,491,491,1.0000
+wiki40b-id-gumbel-s1,-i,27,554,0.0487
+wiki40b-id-gumbel-s1,-nya,29,968,0.0300
+wiki40b-id-gumbel-s1,-kan,59,1485,0.0397
+wiki40b-id-gumbel-s1,ter-,662,662,1.0000
+wiki40b-id-gumbel-s1,-pun,0,50,0.0000
+wiki40b-id-gumbel-s1,-lah,0,29,0.0000
+wiki40b-id-gumbel-s1,-kah,0,11,0.0000
+wiki40b-id-gumbel-s1,-ku,0,6,0.0000
+wiki40b-id-gumbel-s1,-mu,0,2,0.0000
+wiki40b-id-gumbel-s1,-tah,0,1,0.0000
+wiki40b-id-gumbel-s2,meN-,125,2187,0.0572
+wiki40b-id-gumbel-s2,se-,0,981,0.0000
+wiki40b-id-gumbel-s2,ke-,0,856,0.0000
+wiki40b-id-gumbel-s2,-an,97,2584,0.0375
+wiki40b-id-gumbel-s2,ber-,893,922,0.9685
+wiki40b-id-gumbel-s2,peN-,38,817,0.0465
+wiki40b-id-gumbel-s2,di-,0,1127,0.0000
+wiki40b-id-gumbel-s2,per-,490,491,0.9980
+wiki40b-id-gumbel-s2,-i,26,554,0.0469
+wiki40b-id-gumbel-s2,-nya,14,968,0.0145
+wiki40b-id-gumbel-s2,-kan,66,1485,0.0444
+wiki40b-id-gumbel-s2,ter-,662,662,1.0000
+wiki40b-id-gumbel-s2,-pun,0,50,0.0000
+wiki40b-id-gumbel-s2,-lah,0,29,0.0000
+wiki40b-id-gumbel-s2,-kah,6,11,0.5455
+wiki40b-id-gumbel-s2,-ku,0,6,0.0000
+wiki40b-id-gumbel-s2,-mu,0,2,0.0000
+wiki40b-id-gumbel-s2,-tah,0,1,0.0000
+wiki40b-id-gumbel-s3,meN-,0,2187,0.0000
+wiki40b-id-gumbel-s3,se-,0,981,0.0000
+wiki40b-id-gumbel-s3,ke-,0,856,0.0000
+wiki40b-id-gumbel-s3,-an,239,2584,0.0925
+wiki40b-id-gumbel-s3,ber-,22,922,0.0239
+wiki40b-id-gumbel-s3,peN-,0,817,0.0000
+wiki40b-id-gumbel-s3,di-,0,1127,0.0000
+wiki40b-id-gumbel-s3,per-,490,491,0.9980
+wiki40b-id-gumbel-s3,-i,53,554,0.0957
+wiki40b-id-gumbel-s3,-nya,68,968,0.0702
+wiki40b-id-gumbel-s3,-kan,107,1485,0.0721
+wiki40b-id-gumbel-s3,ter-,0,662,0.0000
+wiki40b-id-gumbel-s3,-pun,0,50,0.0000
+wiki40b-id-gumbel-s3,-lah,5,29,0.1724
+wiki40b-id-gumbel-s3,-kah,0,11,0.0000
+wiki40b-id-gumbel-s3,-ku,1,6,0.1667
+wiki40b-id-gumbel-s3,-mu,0,2,0.0000
+wiki40b-id-gumbel-s3,-tah,0,1,0.0000
+wiki40b-id-unigram-s1,meN-,0,2187,0.0000
+wiki40b-id-unigram-s1,se-,0,981,0.0000
+wiki40b-id-unigram-s1,ke-,0,856,0.0000
+wiki40b-id-unigram-s1,-an,179,2584,0.0693
+wiki40b-id-unigram-s1,ber-,0,922,0.0000
+wiki40b-id-unigram-s1,peN-,0,817,0.0000
+wiki40b-id-unigram-s1,di-,0,1127,0.0000
+wiki40b-id-unigram-s1,per-,0,491,0.0000
+wiki40b-id-unigram-s1,-i,29,554,0.0523
+wiki40b-id-unigram-s1,-nya,23,968,0.0238
+wiki40b-id-unigram-s1,-kan,156,1485,0.1051
+wiki40b-id-unigram-s1,ter-,5,662,0.0076
+wiki40b-id-unigram-s1,-pun,0,50,0.0000
+wiki40b-id-unigram-s1,-lah,0,29,0.0000
+wiki40b-id-unigram-s1,-kah,1,11,0.0909
+wiki40b-id-unigram-s1,-ku,0,6,0.0000
+wiki40b-id-unigram-s1,-mu,0,2,0.0000
+wiki40b-id-unigram-s1,-tah,0,1,0.0000
+wiki40b-id-unigram-s2,meN-,0,2187,0.0000
+wiki40b-id-unigram-s2,se-,0,981,0.0000
+wiki40b-id-unigram-s2,ke-,0,856,0.0000
+wiki40b-id-unigram-s2,-an,188,2584,0.0728
+wiki40b-id-unigram-s2,ber-,0,922,0.0000
+wiki40b-id-unigram-s2,peN-,0,817,0.0000
+wiki40b-id-unigram-s2,di-,0,1127,0.0000
+wiki40b-id-unigram-s2,per-,0,491,0.0000
+wiki40b-id-unigram-s2,-i,27,554,0.0487
+wiki40b-id-unigram-s2,-nya,24,968,0.0248
+wiki40b-id-unigram-s2,-kan,152,1485,0.1024
+wiki40b-id-unigram-s2,ter-,5,662,0.0076
+wiki40b-id-unigram-s2,-pun,0,50,0.0000
+wiki40b-id-unigram-s2,-lah,1,29,0.0345
+wiki40b-id-unigram-s2,-kah,2,11,0.1818
+wiki40b-id-unigram-s2,-ku,0,6,0.0000
+wiki40b-id-unigram-s2,-mu,0,2,0.0000
+wiki40b-id-unigram-s2,-tah,0,1,0.0000
+wiki40b-id-unigram-s3,meN-,0,2187,0.0000
+wiki40b-id-unigram-s3,se-,0,981,0.0000
+wiki40b-id-unigram-s3,ke-,0,856,0.0000
+wiki40b-id-unigram-s3,-an,196,2584,0.0759
+wiki40b-id-unigram-s3,ber-,0,922,0.0000
+wiki40b-id-unigram-s3,peN-,0,817,0.0000
+wiki40b-id-unigram-s3,di-,0,1127,0.0000
+wiki40b-id-unigram-s3,per-,0,491,0.0000
+wiki40b-id-unigram-s3,-i,28,554,0.0505
+wiki40b-id-unigram-s3,-nya,26,968,0.0269
+wiki40b-id-unigram-s3,-kan,155,1485,0.1044
+wiki40b-id-unigram-s3,ter-,5,662,0.0076
+wiki40b-id-unigram-s3,-pun,0,50,0.0000
+wiki40b-id-unigram-s3,-lah,1,29,0.0345
+wiki40b-id-unigram-s3,-kah,2,11,0.1818
+wiki40b-id-unigram-s3,-ku,0,6,0.0000
+wiki40b-id-unigram-s3,-mu,0,2,0.0000
+wiki40b-id-unigram-s3,-tah,0,1,0.0000
