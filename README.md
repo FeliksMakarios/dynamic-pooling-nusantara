@@ -13,7 +13,7 @@ satu GPU A100 di Google Colab.
 | Fase | Isi | Status |
 |---|---|---|
 | A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai |
-| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Tahap 1 text8 selesai ([hasil](results/fase_b/tahap1-text8.md)), Tahap 2 wiki40b-id berjalan |
+| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Tahap 1 sampai 3 selesai ([ringkasan](results/fase_b/ringkasan-fase-b.md)), seed tambahan berjalan |
 | C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan bahasa Indonesia, ditambah uji zero-shot pada bahasa daerah NusaX | Setelah Fase B |
 | D | Model terpisah per bahasa daerah seperti desain makalah (Jawa, Sunda), shortening factor dan BPC per bahasa | Kode dan data siap ([panduan](docs/fase-d-panduan.md)) |
 
@@ -27,6 +27,16 @@ masih butuh 1,41 sampai 1,49 kali token bahasa Indonesia, dan Bugis 1,53 sampai
 Indonesia. Rincian: [docs/fase-a-audit-tokenisasi.md](docs/fase-a-audit-tokenisasi.md).
 
 ![Parity terhadap bahasa Indonesia](results/fase_a/figures/parity_vs_ind.png)
+
+## Hasil Fase B dalam satu paragraf
+
+Di wiki40b bahasa Indonesia (15.000 langkah, 3 seed), pooling dinamis berbasis
+Unigram dan Gumbel mengungguli Transformer vanilla sekitar 0,012 BPC (uji-t
+berpasangan, p < 0,05), sambil 2,1 sampai 2,2 kali lebih cepat dan memakai memori
+sekitar 40% lebih sedikit. Gumbel, yang belajar segmentasi tanpa tokenizer, tidak
+berbeda nyata dari Unigram. Rincian: [results/fase_b/ringkasan-fase-b.md](results/fase_b/ringkasan-fase-b.md).
+
+![Kualitas vs efisiensi](results/fase_b/figures/kualitas-vs-efisiensi.png)
 
 ## Dokumen
 
