@@ -1,57 +1,136 @@
-# Dynamic Token Pooling untuk bahasa Indonesia dan bahasa daerah
+# Dynamic Token Pooling for Indonesian and regional languages of Indonesia
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb)
 
-Reproduksi *Efficient Transformers with Dynamic Token Pooling*
-(Nawrot, Chorowski, Łańcucki, Ponti, ACL 2023) untuk bahasa Indonesia, lalu
-analisis di mana batas segmen yang dipelajari model jatuh pada bahasa Indonesia
-dan Batak Toba. Proyek belajar tentang *latent tokenization* dengan anggaran
-satu GPU A100 di Google Colab.
+*Versi bahasa Indonesia: [README.id.md](README.id.md)*
+
+A from-scratch reproduction of *Efficient Transformers with Dynamic Token Pooling*
+(Nawrot, Chorowski, Łańcucki, Ponti, ACL 2023) on Indonesian, followed by an
+analysis of where learned segment boundaries fall in Indonesian and Toba Batak.
+The goal is to learn latent tokenization hands-on on a budget of one A100 GPU in
+Google Colab.
+
+## Summary
+
+- **The paper's core claim holds for Indonesian.** On wiki40b-id, dynamic pooling
+  with Unigram or Gumbel boundaries beats a vanilla Transformer by about 0.012 bits
+  per character in every seed pair (paired t-test, p < 0.05), while training 2.1 to
+  2.2 times faster and using about 40% less memory.
+- **Segmentation learned end-to-end matches tokenizer supervision.** Gumbel, which
+  uses no tokenizer at all, is not significantly different from the
+  Unigram-supervised predictor (difference 0.0007 BPC, p = 0.79).
+- **Causal boundary prediction has a measurable cost.** The autoregressive predictor
+  trained to imitate Unigram misses about 18% of Unigram boundaries (shortening factor
+  5.99 instead of 4.91), because a split such as `pen·ukar·an` is only decidable
+  after seeing later characters.
+- **Subword tokenizers are not neutral across Indonesian languages.** Parallel
+  NusaX-MT sentences are almost equally long in UTF-8 bytes across 12 languages, yet
+  recent tokenizers need 1.41 to 1.49 times as many tokens for Toba Batak as for
+  Indonesian, and 1.53 to 1.66 times for Buginese.
 
 ## Status
 
-| Fase | Isi | Status |
+| Phase | Content | Status |
 |---|---|---|
-| A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai |
-| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Tahap 1 sampai 3 selesai ([ringkasan](results/fase_b/ringkasan-fase-b.md)), seed tambahan berjalan |
-| C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan bahasa Indonesia, ditambah uji zero-shot pada bahasa daerah NusaX | Kode siap ([penjelasan](docs/05-fase-c-analisis-batas.md)), menunggu run CPU |
-| D | Model terpisah per bahasa daerah seperti desain makalah (Jawa, Sunda), shortening factor dan BPC per bahasa | Kode dan data siap ([panduan](docs/fase-d-panduan.md)) |
+| A | Tokenization cost audit on NusaX-MT (12 languages, 8 tokenizers plus raw bytes) | Done |
+| B | DTP reproduction: text8 (sanity check), then wiki40b-id with 6 configurations | Stages 1 to 3 done ([summary, in Indonesian](results/fase_b/ringkasan-fase-b.md)); extra seeds running |
+| C | Learned Gumbel and entropy boundaries vs. Indonesian word and affix boundaries, plus zero-shot tests on NusaX regional languages | Code ready ([explanation, in Indonesian](docs/05-fase-c-analisis-batas.md)); waiting for the CPU run |
+| D | Separate models per regional language as in the paper's design (Javanese, Sundanese): shortening factor and BPC per language | Code and data ready ([guide, in Indonesian](docs/fase-d-panduan.md)) |
 
-## Hasil Fase A dalam satu paragraf
+## Phase A: tokenization cost across 12 languages
 
-Teks paralel NusaX-MT hampir sama panjangnya dalam byte di semua bahasa, tetapi
-jumlah tokennya tidak. Tokenizer generasi baru (Gemma 3/4, Qwen3.5, mmBERT,
-XLM-R) membuat bahasa Indonesia setara bahasa Inggris, sementara Batak Toba
-masih butuh 1,41 sampai 1,49 kali token bahasa Indonesia, dan Bugis 1,53 sampai
-1,66 kali. Kosakata yang diperbesar hampir seluruhnya menguntungkan bahasa
-Indonesia. Rincian: [docs/fase-a-audit-tokenisasi.md](docs/fase-a-audit-tokenisasi.md).
+1,000 parallel sentences per language from NusaX-MT, whitespace normalized, special
+tokens not counted. "Parity" is the token count relative to Indonesian.
 
-![Parity terhadap bahasa Indonesia](results/fase_a/figures/parity_vs_ind.png)
+| Tokenizer | Indonesian | Javanese | Sundanese | Toba Batak | Buginese |
+|---|---:|---:|---:|---:|---:|
+| GPT-2 | 1.00 | 0.99 | 1.02 | 0.99 | 1.11 |
+| Llama 3 | 1.00 | 1.09 | 1.17 | 1.17 | 1.28 |
+| Qwen3 | 1.00 | 1.10 | 1.17 | 1.16 | 1.28 |
+| Qwen3.5 | 1.00 | 1.33 | 1.44 | 1.49 | 1.66 |
+| Gemma 3/4 | 1.00 | 1.25 | 1.31 | 1.41 | 1.53 |
+| mmBERT | 1.00 | 1.29 | 1.38 | 1.45 | 1.60 |
+| XLM-R | 1.00 | 1.24 | 1.34 | 1.49 | 1.63 |
 
-## Hasil Fase B dalam satu paragraf
+Newer tokenizers bring Indonesian to parity with English (0.92 to 0.97 times the
+English token count for Qwen3.5, Gemma 3/4 and mmBERT), but the larger vocabularies
+benefit Indonesian almost exclusively: the gap to the regional languages widens.
+In UTF-8 bytes the same sentences differ by at most 5% from Indonesian (Toba Batak:
+1.02), which is one argument for byte-level models with learned segmentation. Full tables:
+[`results/fase_a/tables.md`](results/fase_a/tables.md).
 
-Di wiki40b bahasa Indonesia (15.000 langkah, 3 seed), pooling dinamis berbasis
-Unigram dan Gumbel mengungguli Transformer vanilla sekitar 0,012 BPC (uji-t
-berpasangan, p < 0,05), sambil 2,1 sampai 2,2 kali lebih cepat dan memakai memori
-sekitar 40% lebih sedikit. Gumbel, yang belajar segmentasi tanpa tokenizer, tidak
-berbeda nyata dari Unigram. Rincian: [results/fase_b/ringkasan-fase-b.md](results/fase_b/ringkasan-fase-b.md).
+![Token parity relative to Indonesian](results/fase_a/figures/parity_vs_ind.png)
 
-![Kualitas vs efisiensi](results/fase_b/figures/kualitas-vs-efisiensi.png)
+## Phase B: reproducing DTP on wiki40b-id
 
-## Dokumen
+Character-level Hourglass Transformer `[2, (8,), 2]`, d = 512, about 41M parameters,
+Transformer-XL relative attention, 15,000 steps. All code was rewritten from the
+paper (explained step by step in [`docs/04-komponen-inti.md`](docs/04-komponen-inti.md)).
 
-- [Ringkasan makalah dan kode resmi](docs/01-ringkasan-makalah.md)
-- [Rencana, struktur repo, dan anggaran compute](docs/02-rencana-dan-anggaran-compute.md)
-- [Audit lisensi data dan kode](docs/03-lisensi-data-dan-kode.md)
-- [Laporan Fase A](docs/fase-a-audit-tokenisasi.md)
-- [Komponen inti DTP: penjelasan lalu kode](docs/04-komponen-inti.md)
-- [Fase C: analisis batas segmen](docs/05-fase-c-analisis-batas.md)
-- [Panduan menjalankan Fase B di Colab](docs/fase-b-panduan-colab.md)
-- [Panduan Fase D: bahasa Jawa dan Sunda](docs/fase-d-panduan.md)
+| Boundaries | Seeds | Test BPC | Shortening factor | ms/step (A100) | Memory | vs. vanilla (paired t-test) |
+|---|---:|---:|---:|---:|---:|---|
+| Unigram (V = 5000) | 3 | **1.1672 ± 0.0007** | 5.99x | 211 | 8.3 GB | −0.0121, p = 0.023 |
+| Gumbel (α = 0.2) | 3 | 1.1679 ± 0.0031 | 4.95x | 217 | 8.8 GB | −0.0114, p = 0.007 |
+| Fixed (SF 2) | 1 | 1.1695 | 2.00x | 274 | 8.6 GB | seeds 2 and 3 pending |
+| Entropy spikes | 1 | 1.1697 | 3.99x | 220 | 8.1 GB | seeds 2 and 3 pending |
+| Whitespace | 1 | 1.1699 | 6.85x | **202** | 8.0 GB | seeds 2 and 3 pending |
+| Vanilla | 3 | 1.1793 ± 0.0025 | 1.00x | 460 | 14.5 GB | |
 
-## Menjalankan Fase A
+![Quality vs. efficiency](results/fase_b/figures/kualitas-vs-efisiensi.png)
 
-Fase A berjalan di CPU dalam beberapa menit.
+What carries over from the paper is the **pattern**, not the absolute numbers: the
+language differs and training is 13 times shorter.
+
+| Pattern | Paper | This reproduction |
+|---|---|---|
+| Dynamic pooling beats vanilla | Yes, for the best method on every dataset | Yes (Unigram, Gumbel, p < 0.05) |
+| Dynamic beats fixed pooling at a comparable shortening factor | Yes | Yes |
+| Best methods | Unigram and whitespace on English; varies by language | Unigram and Gumbel |
+| Gumbel is less stable across seeds | Yes | Yes (std 0.0031 vs. 0.0007) |
+| Speed-up at shortening factor above 4 | About 2.5x | 2.1 to 2.3x |
+
+Two further observations:
+
+- **Whitespace does not hurt Indonesian.** Its shortening factor is 6.85x, between
+  English (5.7x) and Finnish (7.9x) in the paper, where whitespace hurt Finnish.
+- **Differences from the paper's setup:** 15,000 instead of 200,000 steps (Colab
+  budget), bf16 instead of fp16, and binary cross-entropy on logits for the boundary
+  predictor, as described in the paper (the official code applies the sigmoid twice).
+
+### Bugs found during the reproduction
+
+1. **Upsampling gradient.** The first Gumbel run had a shortening factor jumping
+   between 1.3 and 2048. My upsampling sent gradient to the boundaries, summed over
+   every later position, which overpowered the Binomial prior; the official code
+   cancels it through per-row normalization. Identical forward outputs do not
+   guarantee identical gradients, and the leakage test only checks the forward pass.
+2. **wiki40b text format on Hugging Face** is stored as literal Python bytes. Without
+   decoding, structural markers became the words `start article`.
+3. **Evaluation memory on L4** and **int64 training data (2.4 GB)**, both fixed before
+   they affected results.
+
+### Cost and limitations
+
+About 20 GPU hours in total (roughly 110 Colab compute units). Training is about 0.8
+epochs and BPC was still falling when the learning rate schedule ended, so the
+ranking of methods could change with paper-length training. Three seeds give a
+t-test with 2 degrees of freedom; the paper uses the same design. Comparisons
+against fixed pooling wait for seeds 2 and 3.
+
+## Phase C: where do learned boundaries fall?
+
+When the model chooses its own segments (Gumbel) or follows its own uncertainty
+(entropy spikes), do the boundaries land on word and affix boundaries? The affix
+reference comes from the Sastrawi stemmer plus rules for prefix and suffix
+stacking (`dikembalikan` → `di | kembali | kan`). A native speaker validated 120
+words: 115 were correct (error rate 4.2%, Wilson 95% interval 1.8% to 9.4%), and
+all 15 nasal-assimilation cases were correct. The key metric is **lift**: how much
+more often a word-internal boundary falls on an affix boundary than chance would
+predict.
+
+## Running the code
+
+Phase A runs on a CPU in a few minutes:
 
 ```bash
 pip install -r requirements-audit.txt
@@ -61,26 +140,39 @@ PYTHONPATH=src python -m tokaudit.report
 PYTHONPATH=src python -m pytest tests -q
 ```
 
-## Menjalankan Fase B
+Phase B runs in Colab with an A100 or L4 GPU: open
+[`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb) with the badge at the
+top, fill in the `RUNS` list (format `"dataset:variant:seed"`), and run all cells.
+Runs execute in order and resume after a disconnected session.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb)
+## Repository layout
 
-Klik badge di atas untuk membuka [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb)
-versi terbaru di Colab dengan GPU A100 atau L4. Isi daftar `RUNS` (format
-`"dataset:varian:seed"`), lalu Run all. Run dijalankan berurutan dan bisa dilanjutkan
-setelah sesi terputus. Kode di `src/` diperbarui otomatis oleh sel Kode setiap kali
-notebook dijalankan, jadi notebook hanya perlu dibuka ulang bila file notebook itu
-sendiri berubah. Urutan run dan anggaran ada di
-[panduan Fase B](docs/fase-b-panduan-colab.md).
+```
+src/tokaudit/   Phase A: tokenizer audit
+src/dtp/        Phases B to D: model, boundary predictors, training, evaluation, boundary analysis
+scripts/        data download and analysis scripts
+notebooks/      Colab notebooks for training (Phase B) and boundary analysis (Phase C)
+results/        tables, figures and summaries per phase
+docs/           paper summary, plan and compute budget, license audit, component walkthroughs
+tests/          unit tests, including an autoregressive leakage test
+```
 
-## Lisensi
+Most documents in `docs/` and the phase summaries are written in Indonesian.
 
-Kode di repo ini: Apache-2.0. Data tidak disimpan di repo. NusaX-MT berlisensi
-CC-BY-SA 4.0, dan dua kalimat contoh yang dikutip di `results/fase_a/examples.md`
-mengikuti lisensi tersebut. Kode resmi dynamic-pooling tidak disalin, lihat
-[audit lisensi](docs/03-lisensi-data-dan-kode.md).
+## Related project
 
-## Rujukan
+[bolmo-nusantara](https://github.com/FeliksMakarios/bolmo-nusantara) takes the same
+question to scale: it evaluates byteified models (Bolmo) on Indonesian character
+understanding.
+
+## License
+
+Code in this repository: Apache-2.0. No data is stored in the repository. NusaX-MT
+is licensed CC-BY-SA 4.0, and the two example sentences quoted in
+`results/fase_a/examples.md` follow that license. The official dynamic-pooling code
+was not copied; see the [license audit](docs/03-lisensi-data-dan-kode.md).
+
+## References
 
 - Nawrot, P., Chorowski, J., Łańcucki, A., & Ponti, E. M. (2023). Efficient
   Transformers with Dynamic Token Pooling. ACL 2023. arXiv:2211.09761.
