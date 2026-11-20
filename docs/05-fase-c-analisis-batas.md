@@ -121,6 +121,9 @@ memilih menutup sebelum spasi.
   di spasi sesudahnya).
 - **Recall imbuhan**: berapa persen batas imbuhan acuan yang ditandai model,
   keseluruhan dan per jenis imbuhan (`meN-`, `di-`, `-kan`, `-nya`, dan seterusnya).
+- **Huruf sebelum batas** (`huruf-sebelum-batas.csv`): huruf terakhir sebelum setiap batas
+  di dalam kata, dibanding sebaran huruf di semua posisi dalam kata. Ditambahkan setelah
+  hasil pertama menunjukkan Gumbel cenderung memotong setelah huruf tertentu.
 - **Lift imbuhan**: pertanyaan kuncinya adalah apakah batas di dalam kata lebih sering
   jatuh di batas imbuhan **daripada kebetulan**. Kalau model menaruh batas secara acak
   di dalam kata, peluang jatuh di posisi imbuhan sama dengan proporsi posisi imbuhan
@@ -153,3 +156,7 @@ Buka `notebooks/colab_fase_c.ipynb` dengan **runtime CPU** (bisa bersamaan denga
 sesi A100), lalu Run all. Notebook otomatis memilih semua run Gumbel, Unigram, dan
 entropy wiki40b-id yang sudah selesai. Perkiraannya sekitar 10 menit per model di CPU,
 ditambah sekitar 35 menit zero-shot. Hasil ada di `MyDrive/dtp-nusantara/fase_c/`.
+
+Setelah CSV disalin ke `results/fase_c/`, tabel dan grafik dibuat dengan
+`python scripts/analyze_fase_c.py`. Hasil dan pembahasannya ada di
+[`results/fase_c/ringkasan-fase-c.md`](../results/fase_c/ringkasan-fase-c.md).

@@ -291,3 +291,11 @@ def test_model_boundaries_cover_every_position():
     b = model_boundaries(model, ids, total_len=64, stride=48, batch_size=3)
     expected = ((ids == 0) | (ids == len(ALPHABET) - 1)).astype(np.uint8)
     assert np.array_equal(b, expected)
+
+
+def test_huruf_sebelum_hanya_batas_dalam_kata():
+    from dtp.analisis_batas import huruf_sebelum
+    text = "satu tiga"
+    b = np.zeros(len(text), dtype=np.uint8)
+    b[[0, 2, 3, 4, 5]] = 1        # s|at|u| |t|iga: posisi 3 (akhir kata) dan 4 (spasi) tidak dihitung
+    assert huruf_sebelum(text, b) == {"s": 1, "t": 2}
