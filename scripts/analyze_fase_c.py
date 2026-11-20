@@ -118,12 +118,37 @@ def table_zero(par: pd.DataFrame) -> str:
             "|---|" + "---:|" * len(cols)]
     for lang, g in par.iterrows():
         rows.append(f"| {lang} | " + " | ".join(fmt(g[c], 2) for c in cols) + " |")
-    rows += ["", "Korelasi Spearman dengan premi tokenizer, atas 9 bahasa daerah:", "",
+    rows += ["", "Korelasi Spearman dengan premi tokenizer (jumlah token), atas 9 bahasa daerah:", "",
              "| Segmentasi | vs Gemma 3/4 | vs XLM-R |", "|---|---|---|"]
     for c in ("unigram", "gumbel", "entropy", "kata"):
         cells = []
         for t in ("tokenizer Gemma 3/4", "tokenizer XLM-R"):
             s = stats.spearmanr(par.loc[REGIONAL, c], par.loc[REGIONAL, t])
+            pv = "p < 0,001" if s.pvalue < 0.001 else f"p = {fmt(s.pvalue, 3)}"
+            cells.append(f"ρ = {fmt(s.statistic, 2)}, {pv}")
+        rows.append(f"| {label[c]} | " + " | ".join(cells) + " |")
+    return "\n".join(rows)
+
+
+def table_zero_norm(z: pd.DataFrame) -> str:
+    """Uji ketahanan: kendalikan panjang teks.
+
+    Jumlah segmen dan jumlah token sama-sama naik bila kalimatnya lebih panjang. Di sini
+    yang dibandingkan adalah segmen per karakter (relatif terhadap bahasa Indonesia) dengan
+    excess premium Fase A (parity token dibagi parity byte).
+    """
+    z = z.assign(method=z.model.map(method_of), rate=1 / z.sf)
+    r = z.pivot(index="bahasa", columns="method", values="rate")
+    r = r / r.loc["ind"]
+    ex = pd.read_csv(ROOT / "fase_a" / "table_excess_ind.csv", index_col=0).T
+    label = {"unigram": "Predictor Unigram", "gumbel": "Gumbel", "entropy": "Entropy"}
+    toks = ["Gemma 3/4", "XLM-R", "Llama 3"]
+    rows = ["| Segmentasi | " + " | ".join(f"vs excess premium {t}" for t in toks) + " |",
+            "|---|" + "---|" * len(toks)]
+    for c in ("unigram", "gumbel", "entropy"):
+        cells = []
+        for tk in toks:
+            s = stats.spearmanr(r.loc[REGIONAL, c], ex.loc[REGIONAL, tk])
             pv = "p < 0,001" if s.pvalue < 0.001 else f"p = {fmt(s.pvalue, 3)}"
             cells.append(f"ρ = {fmt(s.statistic, 2)}, {pv}")
         rows.append(f"| {label[c]} | " + " | ".join(cells) + " |")
@@ -240,7 +265,10 @@ def main() -> None:
           f"({fmt(r.peluang_acak.iloc[0], 3)}). Lift 1 berarti tidak lebih baik dari acak.", "",
           table_main(r), "", "## 2. Recall per jenis imbuhan", "",
           "Imbuhan dengan n < 50 tidak ditampilkan.", "", table_affix(m), "",
-          "## 3. Zero-shot: jumlah segmen dibanding bahasa Indonesia", "", table_zero(par), ""]
+          "## 3. Zero-shot: jumlah segmen dibanding bahasa Indonesia", "", table_zero(par), "",
+          "### Uji ketahanan: segmen per karakter vs excess premium Fase A", "",
+          "Mengendalikan panjang teks. Excess premium = parity token dibagi parity byte (Fase A).", "",
+          table_zero_norm(pd.read_csv(OUT / "zero-shot.csv")), ""]
     if (OUT / "huruf-sebelum-batas.csv").exists():
         md += ["## 4. Huruf sebelum batas dalam kata", "",
                table_letters(pd.read_csv(OUT / "huruf-sebelum-batas.csv")), ""]

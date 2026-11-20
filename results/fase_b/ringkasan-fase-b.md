@@ -83,7 +83,12 @@ Entropy paling lemah di antara keempatnya, tetapi juga tidak berbeda nyata
    sampai 3,4 kali lebih pendek (SF 4,95 sampai 6,85 vs 2), sehingga 1,3 kali lebih
    cepat dari fixed. Makalah (Gambar 3) membandingkan pada SF yang sama. Kami belum
    melatih fixed pada SF sekitar 5, jadi klaim "dinamis lebih baik dari fixed pada SF
-   yang sama" belum diuji langsung di sini.
+   yang sama" belum diuji langsung di sini. Kurva latih menunjukkan selisihnya **makin
+   lebar seiring pelatihan**: di langkah 5.000 semua varian dinamis masih sedikit di
+   bawah fixed, di langkah 10.000 sudah menyusul, dan di langkah 15.000 unggul 0,003
+   sampai 0,005 BPC (validasi tengah latih). Dengan pelatihan sepanjang makalah,
+   keunggulan atas fixed kemungkinan lebih besar. Rincian di
+   [`../kurva-latih/ringkasan-kurva-latih.md`](../kurva-latih/ringkasan-kurva-latih.md).
 
 4. **Gumbel, tanpa tokenizer sama sekali, menyamai Unigram yang diawasi tokenizer**
    (selisih 0,0007, p = 0,79). Ini temuan yang paling relevan untuk *latent
@@ -100,7 +105,9 @@ Entropy paling lemah di antara keempatnya, tetapi juga tidak berbeda nyata
    batas terlewat. Predictor bersifat autoregresif dan tidak bisa melihat sisa kata,
    padahal segmentasi Unigram ditentukan dari kata utuh. Contoh: apakah ada batas
    setelah `pen` di `pen·ukar·an` baru pasti setelah melihat `ukar`. Fase C memeriksa
-   batas jenis apa yang terlewat.
+   batas jenis apa yang terlewat. Sebagian selisih ini juga karena pelatihan pendek:
+   SF predictor masih turun dari 6,84 (langkah 500) ke 6,09 (langkah 15.000), dan loss
+   BCE-nya baru mendatar ketika laju belajar mendekati nol.
 
 7. **Whitespace tidak dirugikan di bahasa Indonesia.** SF-nya 6,85x, di antara
    Inggris (5,7x) dan Finlandia (7,9x), dan BPC-nya setara Unigram. Di makalah,
