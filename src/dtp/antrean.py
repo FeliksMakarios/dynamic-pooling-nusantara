@@ -29,7 +29,16 @@ PREP_SCRIPT = {
     "wiki40b-id": ["scripts/prepare_wiki40b_id.py"],
     "wiki-jv": ["scripts/prepare_wikipedia.py", "--lang", "jv"],   # Fase D
     "wiki-su": ["scripts/prepare_wikipedia.py", "--lang", "su"],   # Fase D
+    "wiki40b-id-5k": ["scripts/prepare_wiki40b_id.py"],              # kontrol Fase D
 }
+# Dataset yang memakai data dataset lain. wiki40b-id-5k adalah run kontrol bahasa Indonesia
+# dengan jadwal 5.000 langkah seperti Fase D: datanya sama dengan wiki40b-id (tidak diunduh
+# ulang), hanya config dan folder run-nya yang berbeda.
+DATA_ALIAS = {"wiki40b-id-5k": "wiki40b-id"}
+
+
+def data_name(dataset: str) -> str:
+    return DATA_ALIAS.get(dataset, dataset)
 VARIANTS = ("vanilla", "fixed", "whitespace", "unigram", "entropy", "gumbel")
 # Varian tambahan yang hanya ada untuk dataset tertentu: fixed SF 5 (wiki40b-id).
 EXTRA_VARIANTS = {"wiki40b-id": ("fixed5",)}
@@ -101,8 +110,8 @@ def run_one(run: Run, repo: Path, drive_root: Path, local_root: Path, extra: lis
         print(f"\n=== {run.name}: sudah selesai, dilewati", flush=True)
         return "dilewati"
     print(f"\n=== {run.name}: mulai", flush=True)
-    data_local = local_root / run.dataset
-    prepare_data(run, repo, data_local, drive_root / "data" / run.dataset)
+    data_local = local_root / data_name(run.dataset)
+    prepare_data(run, repo, data_local, drive_root / "data" / data_name(run.dataset))
     _sh([sys.executable, "-u", "-m", "dtp.train",
          "--config", f"configs/{run.dataset}/{run.variant}.yaml",
          "--out", str(run_dir), "--seed", str(run.seed),

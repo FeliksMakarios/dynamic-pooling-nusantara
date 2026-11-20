@@ -186,6 +186,13 @@ def test_parse_run_and_skip_finished(tmp_path):
     import yaml
     cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "configs/wiki40b-id/fixed5.yaml").read_text())
     assert cfg["model"]["boundary_type"] == "fixed" and cfg["train"]["fixed_sf"] == 5
+    # Run kontrol 5.000 langkah: folder run sendiri, data dipakai ulang dari wiki40b-id.
+    from dtp.antrean import data_name
+    assert parse_run("wiki40b-id-5k:gumbel:1").name == "wiki40b-id-5k-gumbel-s1"
+    assert data_name("wiki40b-id-5k") == "wiki40b-id" and data_name("wiki-jv") == "wiki-jv"
+    k = yaml.safe_load((Path(__file__).resolve().parents[1] / "configs/wiki40b-id-5k/gumbel.yaml").read_text())
+    jv = yaml.safe_load((Path(__file__).resolve().parents[1] / "configs/wiki-jv/gumbel.yaml").read_text())
+    assert k["train"] == jv["train"] and k["model"] == jv["model"]
     for bad in ("text8:gumbel", "text9:gumbel:1", "text8:bpe:1"):
         with pytest.raises(ValueError):
             parse_run(bad)

@@ -63,4 +63,18 @@ $GA"
   mk configs/wiki-$L/gumbel.yaml     $D gumbel     "[2, 8, 2]"  5000 500 2500 "  prior: 0.2
   temperature: 0.5" "$GA"
 done
+# Kontrol Fase D: bahasa Indonesia dengan jadwal yang sama persis dengan wiki-jv dan wiki-su
+# (5.000 langkah, warmup 500), untuk memisahkan efek bahasa dari efek panjang latih.
+# Datanya memakai data/wiki40b-id (lihat DATA_ALIAS di src/dtp/antrean.py).
+K=data/wiki40b-id
+mkdir -p configs/wiki40b-id-5k
+mk configs/wiki40b-id-5k/vanilla.yaml    $K none       "[12, 0, 0]" 5000 500 2500 "" "$GA"
+mk configs/wiki40b-id-5k/fixed.yaml      $K fixed      "[2, 8, 2]"  5000 500 2500 "" "  fixed_sf: 2
+$GA"
+mk configs/wiki40b-id-5k/whitespace.yaml $K whitespace "[2, 8, 2]"  5000 500 2500 "" "$GA"
+mk configs/wiki40b-id-5k/unigram.yaml    $K unigram    "[2, 8, 2]"  5000 500 2500 "" "  unigram_gold: unigram-5000
+$GA"
+mk configs/wiki40b-id-5k/entropy.yaml    $K entropy    "[2, 8, 2]"  5000 500 2500 "  entropy_window: 2" "$GA"
+mk configs/wiki40b-id-5k/gumbel.yaml     $K gumbel     "[2, 8, 2]"  5000 500 2500 "  prior: 0.2
+  temperature: 0.5" "$GA"
 echo "configs dibuat"
