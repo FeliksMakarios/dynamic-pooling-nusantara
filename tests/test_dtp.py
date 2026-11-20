@@ -246,3 +246,40 @@ def test_load_alphabet_and_unigram_vocab(tmp_path):
     repo = Path(__file__).resolve().parents[1]
     assert unigram_vocab(repo, "wiki-jv") == 5000
     assert parse_run("wiki-su:gumbel:1").name == "wiki-su-gumbel-s1"
+
+
+# ------------------------------------------------------------------ Fase C: analisis batas
+
+def test_segmentasi_imbuhan():
+    pytest.importorskip("Sastrawi")
+    from dtp.morfologi import segmentasi
+    s = segmentasi("dikembalikan")
+    assert s.morfem == ["di", "kembali", "kan"] and [sorted(b) for b in s.batas] == [[1], [8]]
+    assert s.jenis == ["di-", "-kan"] and not s.peluluhan
+    s = segmentasi("memukul")                       # peluluhan: me|mukul atau mem|ukul
+    assert s.peluluhan and [sorted(b) for b in s.batas] == [[1, 2]] and s.jenis == ["meN-"]
+    assert segmentasi("ke").morfem == ["ke"]        # kata dasar tanpa imbuhan
+
+
+def test_analyse_categories():
+    from dtp.analisis_batas import analyse
+    text = "dikembalikan uang"
+    gold = [(frozenset({1}), "di-", False), (frozenset({8}), "-kan", False)]
+    b = np.zeros(len(text), dtype=np.uint8)
+    b[1] = 1      # di|           -> imbuhan
+    b[4] = 1      # dikem|        -> dalam kata
+    b[11] = 1     # ...kan|       -> akhir kata
+    b[12] = 1     # spasi         -> spasi
+    m = analyse(text, b, gold)
+    assert m["pct_imbuhan"] == m["pct_dalam kata"] == m["pct_akhir kata"] == m["pct_spasi"] == 0.25
+    assert m["recall_imbuhan"] == 0.5
+    assert m["per_jenis"]["di-"]["recall"] == 1.0 and m["per_jenis"]["-kan"]["recall"] == 0.0
+
+
+def test_model_boundaries_cover_every_position():
+    from dtp.analisis_batas import model_boundaries
+    model = tiny("whitespace")
+    ids = encode(("horas bah amang di kembalikan " * 40).strip())
+    b = model_boundaries(model, ids, total_len=64, stride=48, batch_size=3)
+    expected = ((ids == 0) | (ids == len(ALPHABET) - 1)).astype(np.uint8)
+    assert np.array_equal(b, expected)

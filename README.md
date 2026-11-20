@@ -14,7 +14,7 @@ satu GPU A100 di Google Colab.
 |---|---|---|
 | A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai |
 | B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Tahap 1 sampai 3 selesai ([ringkasan](results/fase_b/ringkasan-fase-b.md)), seed tambahan berjalan |
-| C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan bahasa Indonesia, ditambah uji zero-shot pada bahasa daerah NusaX | Setelah Fase B |
+| C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan bahasa Indonesia, ditambah uji zero-shot pada bahasa daerah NusaX | Kode siap ([penjelasan](docs/05-fase-c-analisis-batas.md)), menunggu run CPU |
 | D | Model terpisah per bahasa daerah seperti desain makalah (Jawa, Sunda), shortening factor dan BPC per bahasa | Kode dan data siap ([panduan](docs/fase-d-panduan.md)) |
 
 ## Hasil Fase A dalam satu paragraf
@@ -45,6 +45,7 @@ berbeda nyata dari Unigram. Rincian: [results/fase_b/ringkasan-fase-b.md](result
 - [Audit lisensi data dan kode](docs/03-lisensi-data-dan-kode.md)
 - [Laporan Fase A](docs/fase-a-audit-tokenisasi.md)
 - [Komponen inti DTP: penjelasan lalu kode](docs/04-komponen-inti.md)
+- [Fase C: analisis batas segmen](docs/05-fase-c-analisis-batas.md)
 - [Panduan menjalankan Fase B di Colab](docs/fase-b-panduan-colab.md)
 - [Panduan Fase D: bahasa Jawa dan Sunda](docs/fase-d-panduan.md)
 
