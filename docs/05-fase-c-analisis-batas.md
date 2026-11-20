@@ -86,9 +86,11 @@ if luluh and k == len(pre) - 1:
 
 Stemmer berbasis aturan pasti salah pada sebagian kata. Contohnya nama diri
 (`persia` dipotong `per·sia`) dan istilah asing (`sosiobiologi`). Sampel 120 kata
-untuk divalidasi manual ada di
-[`results/fase_c/validasi-imbuhan.md`](../results/fase_c/validasi-imbuhan.md).
-Tingkat kesalahannya akan dilaporkan bersama hasil.
+sudah divalidasi manual oleh penutur asli di
+[`results/fase_c/validasi-imbuhan.md`](../results/fase_c/validasi-imbuhan.md):
+115 dari 120 benar, jadi tingkat kesalahan acuan 4,2% (interval Wilson 95%: 1,8% sampai
+9,4%). Kelima kesalahan berupa imbuhan palsu pada nama diri, kata asing, atau salah ketik.
+Tidak ada batas imbuhan yang terlewat, dan 15 kasus peluluhan semuanya benar.
 
 ---
 
