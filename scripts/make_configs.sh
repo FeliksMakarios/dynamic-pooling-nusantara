@@ -42,4 +42,21 @@ $GA"
 mk configs/wiki40b-id/entropy.yaml    $W entropy    "[2, 8, 2]"  15000 1000 5000 "  entropy_window: 2" "$GA"
 mk configs/wiki40b-id/gumbel.yaml     $W gumbel     "[2, 8, 2]"  15000 1000 5000 "  prior: 0.2
   temperature: 0.5" "$GA"
+# Fase D: Wikipedia bahasa daerah, model terpisah per bahasa seperti desain makalah.
+# Korpus jauh lebih kecil dari wiki40b-id (Jawa 62,6 juta, Sunda 38,7 juta karakter),
+# jadi 5.000 langkah (82 juta karakter: 1,3 epoch Jawa, 2,1 epoch Sunda).
+# V Unigram dan alpha Gumbel sama dengan bahasa Indonesia agar SF antarbahasa sebanding.
+for L in jv su; do
+  D=data/wiki-$L
+  mkdir -p configs/wiki-$L
+  mk configs/wiki-$L/vanilla.yaml    $D none       "[12, 0, 0]" 5000 500 2500 "" "$GA"
+  mk configs/wiki-$L/fixed.yaml      $D fixed      "[2, 8, 2]"  5000 500 2500 "" "  fixed_sf: 2
+$GA"
+  mk configs/wiki-$L/whitespace.yaml $D whitespace "[2, 8, 2]"  5000 500 2500 "" "$GA"
+  mk configs/wiki-$L/unigram.yaml    $D unigram    "[2, 8, 2]"  5000 500 2500 "" "  unigram_gold: unigram-5000
+$GA"
+  mk configs/wiki-$L/entropy.yaml    $D entropy    "[2, 8, 2]"  5000 500 2500 "  entropy_window: 2" "$GA"
+  mk configs/wiki-$L/gumbel.yaml     $D gumbel     "[2, 8, 2]"  5000 500 2500 "  prior: 0.2
+  temperature: 0.5" "$GA"
+done
 echo "configs dibuat"
