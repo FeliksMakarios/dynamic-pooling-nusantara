@@ -36,6 +36,10 @@ GA="  grad_accum: 2"
 mk configs/wiki40b-id/vanilla.yaml    $W none       "[12, 0, 0]" 15000 1000 5000 "" "$GA"
 mk configs/wiki40b-id/fixed.yaml      $W fixed      "[2, 8, 2]"  15000 1000 5000 "" "  fixed_sf: 2
 $GA"
+# Fixed dengan SF 5, setara SF Gumbel (4,95), untuk membandingkan pada SF yang sama
+# seperti Gambar 3 makalah. Nama varian "fixed5" agar folder run terpisah dari fixed SF 2.
+mk configs/wiki40b-id/fixed5.yaml     $W fixed      "[2, 8, 2]"  15000 1000 5000 "" "  fixed_sf: 5
+$GA"
 mk configs/wiki40b-id/whitespace.yaml $W whitespace "[2, 8, 2]"  15000 1000 5000 "" "$GA"
 mk configs/wiki40b-id/unigram.yaml    $W unigram    "[2, 8, 2]"  15000 1000 5000 "" "  unigram_gold: unigram-5000
 $GA"

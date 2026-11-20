@@ -31,6 +31,8 @@ PREP_SCRIPT = {
     "wiki-su": ["scripts/prepare_wikipedia.py", "--lang", "su"],   # Fase D
 }
 VARIANTS = ("vanilla", "fixed", "whitespace", "unigram", "entropy", "gumbel")
+# Varian tambahan yang hanya ada untuk dataset tertentu: fixed SF 5 (wiki40b-id).
+EXTRA_VARIANTS = {"wiki40b-id": ("fixed5",)}
 DATA_FILES = ("*.npy", "*.model", "alphabet.txt")
 
 
@@ -60,8 +62,9 @@ def parse_run(spec: str) -> Run:
     dataset, variant, seed = parts
     if dataset not in PREP_SCRIPT:
         raise ValueError(f"dataset '{dataset}' tidak dikenal. Pilihan: {list(PREP_SCRIPT)}")
-    if variant not in VARIANTS:
-        raise ValueError(f"varian '{variant}' tidak dikenal. Pilihan: {list(VARIANTS)}")
+    allowed = VARIANTS + EXTRA_VARIANTS.get(dataset, ())
+    if variant not in allowed:
+        raise ValueError(f"varian '{variant}' tidak dikenal untuk {dataset}. Pilihan: {list(allowed)}")
     return Run(dataset, variant, int(seed))
 
 
