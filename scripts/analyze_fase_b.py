@@ -82,8 +82,9 @@ def plot(df: pd.DataFrame, path: Path) -> None:
                                     n=("seed", "count")).reindex(ORDER).dropna(subset=["bpc"])
     vanilla_ms = agg.loc["vanilla", "ms"] if "vanilla" in agg.index else np.nan
     # Posisi label diatur per varian agar tidak bertumpuk.
-    offset = {"vanilla": (9, -10, "left"), "fixed": (0, -30, "center"), "entropy": (0, 10, "center"),
-              "whitespace": (4, 10, "right"), "unigram": (9, -24, "left"), "gumbel": (-9, -24, "right")}
+    # Label di samping titik, bukan di atas atau bawah, karena batang galat 3 seed tinggi.
+    offset = {"vanilla": (9, -10, "left"), "fixed": (0, -30, "center"), "entropy": (-10, -8, "right"),
+              "whitespace": (10, -8, "left"), "unigram": (0, -52, "center"), "gumbel": (-10, -8, "right")}
     fig, ax = plt.subplots(figsize=(8.5, 4.8), dpi=200)
     for v, r in agg.iterrows():
         color = blue if v in DYNAMIC else orange
@@ -100,7 +101,9 @@ def plot(df: pd.DataFrame, path: Path) -> None:
     ax.grid(axis="y", color=grid, linewidth=0.8)
     ax.set_xlabel("Shortening factor (lebih besar = urutan di blok tengah lebih pendek)", fontsize=9)
     ax.set_ylabel("BPC uji (lebih kecil = lebih baik)")
-    ax.set_xlim(0.5, 7.8)
+    ax.set_xlim(0.5, 8.7)
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo - 0.0015, hi)
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color=blue, label="pooling dinamis"),
                        Line2D([], [], marker="o", ls="", color=orange, label="pembanding")],

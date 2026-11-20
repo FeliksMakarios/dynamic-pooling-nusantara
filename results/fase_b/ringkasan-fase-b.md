@@ -1,8 +1,7 @@
 # Ringkasan Fase B: reproduksi Dynamic Token Pooling untuk bahasa Indonesia
 
-Status: Tahap 1 sampai 3 selesai. Seed 2 dan 3 untuk entropy, whitespace, dan fixed
-sedang dilatih. Bila sudah selesai, tabel di bawah diperbarui dengan
-`python scripts/analyze_fase_b.py`.
+Status: **selesai**. Keenam varian wiki40b-id sudah dilatih dengan 3 seed. Tabel dan
+grafik dibuat ulang dengan `python scripts/analyze_fase_b.py`.
 
 ## 1. Apa yang direproduksi
 
@@ -30,7 +29,7 @@ Semua kode ditulis ulang dari makalah (lihat `docs/04-komponen-inti.md`).
 | Karakter latih | 400 juta | 295 juta (seluruh wiki40b-id) | korpus Indonesia lebih kecil |
 | Presisi | fp16 | bf16 | A100 mendukung bf16 |
 | BCE predictor | sigmoid dua kali (kuirk kode resmi) | BCE pada logit | sesuai deskripsi makalah |
-| Batch | 8 | 8, dipecah 2 (grad_accum) | memori L4; hasil setara |
+| Batch | 8 | 8, dipecah 2 (grad_accum) | memori L4, hasil setara |
 
 ## 3. Tahap 1: uji kewarasan text8 (5.000 langkah)
 
@@ -46,50 +45,67 @@ ketiganya praktis setara.
 
 ![Kualitas vs efisiensi](figures/kualitas-vs-efisiensi.png)
 
-| Varian | Seed | BPC uji | SF | ms/langkah (A100) | Memori | vs vanilla (uji-t berpasangan) |
-|---|---:|---:|---:|---:|---:|---|
-| Unigram | 3 | **1,1672 ± 0,0007** | 5,99x | 211 | 8,3 GB | −0,0121, p = 0,023 ⋆ |
-| Gumbel | 3 | 1,1679 ± 0,0031 | 4,95x | 217 | 8,8 GB | −0,0114, p = 0,007 ⋆ |
-| Fixed (SF 2) | 1 | 1,1695 | 2,00x | 274 | 8,6 GB | menunggu seed 2 dan 3 |
-| Entropy | 1 | 1,1697 | 3,99x | 220 | 8,1 GB | menunggu seed 2 dan 3 |
-| Whitespace | 1 | 1,1699 | 6,85x | **202** | 8,0 GB | menunggu seed 2 dan 3 |
-| Vanilla | 3 | 1,1793 ± 0,0025 | 1,00x | 460 | 14,5 GB | |
+Semua baris 3 seed. Kolom "vs" berisi selisih BPC uji rata-rata (negatif = lebih baik)
+dan p uji-t berpasangan per seed. ⋆ berarti lebih baik dengan p < 0,05.
+
+| Varian | BPC uji | SF | ms/langkah (A100) | Memori | vs vanilla | vs fixed |
+|---|---:|---:|---:|---:|---|---|
+| Unigram | **1,1672 ± 0,0007** | 5,99x | 211 | 8,3 GB | −0,0121, p = 0,023 ⋆ | −0,0018, p = 0,037 ⋆ |
+| Whitespace | 1,1676 ± 0,0028 | 6,85x | **203** | 8,0 GB | −0,0117, p = 0,033 ⋆ | −0,0015, p = 0,41 |
+| Gumbel | 1,1679 ± 0,0031 | 4,95x | 217 | 8,8 GB | −0,0114, p = 0,007 ⋆ | −0,0012, p = 0,59 |
+| Fixed (SF 2) | 1,1691 ± 0,0004 | 2,00x | 274 | 8,6 GB | −0,0102, p = 0,025 ⋆ | |
+| Entropy | 1,1705 ± 0,0010 | 3,98x | 221 | 8,3 GB | −0,0088, p = 0,010 ⋆ | +0,0014, p = 0,20 |
+| Vanilla | 1,1793 ± 0,0025 | 1,00x | 460 | 14,5 GB | | |
 
 Tabel lengkap dengan BPC validasi dan perbandingan terhadap fixed:
 [`tabel-wiki40b-id.md`](tabel-wiki40b-id.md). Data per run:
 [`runs-wiki40b-id.csv`](runs-wiki40b-id.csv).
 
-Unigram dan Gumbel tidak berbeda nyata satu sama lain (selisih −0,0007, p = 0,79).
+Antar varian dinamis tidak ada beda nyata: Unigram vs Gumbel −0,0007 (p = 0,79),
+Unigram vs whitespace −0,0003 (p = 0,87), Gumbel vs whitespace +0,0003 (p = 0,86).
+Entropy paling lemah di antara keempatnya, tetapi juga tidak berbeda nyata
+(vs Unigram +0,0033, p = 0,08).
 
 ## 5. Temuan utama
 
-1. **Pooling dinamis lebih baik dan lebih cepat dari vanilla.** Unigram dan Gumbel
-   unggul sekitar 0,012 BPC di setiap pasangan seed (p < 0,05), sambil 2,1 sampai
-   2,2 kali lebih cepat dan memakai memori sekitar 40% lebih sedikit. Ini klaim inti
-   makalah, dan berlaku untuk bahasa Indonesia.
+1. **Semua varian dengan pemendekan lebih baik dan lebih cepat dari vanilla.** Kelima
+   varian unggul 0,009 sampai 0,012 BPC di setiap pasangan seed (p < 0,05), sambil
+   1,7 sampai 2,3 kali lebih cepat dan memakai memori 39 sampai 45% lebih sedikit. Ini
+   klaim inti makalah, dan berlaku untuk bahasa Indonesia.
 
-2. **Pada efisiensi yang sama, segmentasi dinamis jauh lebih baik dari segmentasi
-   tetap.** Fixed SF 2 memberi BPC setara entropy dan whitespace, tetapi memendekkan
-   urutan 2 sampai 3,4 kali lebih sedikit dan lebih lambat. Ini padanan Gambar 3
-   makalah: pooling dinamis menggeser kurva efisiensi terhadap kualitas.
+2. **Hanya Unigram yang memenuhi kriteria bintang makalah**, yaitu unggul nyata atas
+   vanilla **dan** fixed. Whitespace dan Gumbel juga lebih baik dari fixed, tetapi
+   selisihnya kecil (0,0012 sampai 0,0015 BPC) dan tidak nyata dengan 3 seed.
 
-3. **Gumbel, tanpa tokenizer sama sekali, menyamai Unigram yang diawasi tokenizer.**
-   Ini temuan yang paling relevan untuk *latent tokenization*: segmentasi yang
-   dipelajari dari loss bahasa saja sudah setara dengan segmentasi berbasis subword.
+3. **Fixed SF 2 adalah pembanding yang kuat pada pelatihan sependek ini.** Kualitasnya
+   hanya 0,0018 BPC di bawah varian terbaik. Keunggulan pooling dinamis ada di
+   efisiensi: kualitas yang sama atau sedikit lebih baik dicapai dengan urutan 2,5
+   sampai 3,4 kali lebih pendek (SF 4,95 sampai 6,85 vs 2), sehingga 1,3 kali lebih
+   cepat dari fixed. Makalah (Gambar 3) membandingkan pada SF yang sama. Kami belum
+   melatih fixed pada SF sekitar 5, jadi klaim "dinamis lebih baik dari fixed pada SF
+   yang sama" belum diuji langsung di sini.
 
-4. **Gumbel lebih tidak stabil antar seed** (simpangan baku 0,0031 vs 0,0007 untuk
-   Unigram). Makalah juga mencatat hal ini.
+4. **Gumbel, tanpa tokenizer sama sekali, menyamai Unigram yang diawasi tokenizer**
+   (selisih 0,0007, p = 0,79). Ini temuan yang paling relevan untuk *latent
+   tokenization*: segmentasi yang dipelajari dari loss bahasa saja sudah setara dengan
+   segmentasi berbasis subword.
 
-5. **Predictor Unigram tidak bisa meniru tokenizer sepenuhnya.** Batas Unigram di
+5. **Belum ada bukti Gumbel kurang stabil.** Simpangan baku Gumbel (0,0031) memang
+   paling besar, tetapi whitespace (0,0028) dan vanilla (0,0025) hampir sama, padahal
+   batas keduanya tidak dipelajari. Unigram, entropy, dan fixed jauh lebih stabil
+   (0,0004 sampai 0,0010). Dengan 3 seed, simpangan baku sendiri masih sangat kasar.
+
+6. **Predictor Unigram tidak bisa meniru tokenizer sepenuhnya.** Batas Unigram di
    data memberi SF 4,91, tetapi predictor menghasilkan 5,99, artinya sekitar 18%
    batas terlewat. Predictor bersifat autoregresif dan tidak bisa melihat sisa kata,
    padahal segmentasi Unigram ditentukan dari kata utuh. Contoh: apakah ada batas
-   setelah `pen` di `pen·ukar·an` baru pasti setelah melihat `ukar`. Fase C akan
-   memeriksa batas jenis apa yang terlewat.
+   setelah `pen` di `pen·ukar·an` baru pasti setelah melihat `ukar`. Fase C memeriksa
+   batas jenis apa yang terlewat.
 
-6. **Whitespace tidak dirugikan di bahasa Indonesia.** SF-nya 6,85x, di antara
-   Inggris (5,7x) dan Finlandia (7,9x). Di makalah, whitespace merugikan Finlandia.
-   Kata bahasa Indonesia rupanya belum cukup panjang untuk memicu masalah itu.
+7. **Whitespace tidak dirugikan di bahasa Indonesia.** SF-nya 6,85x, di antara
+   Inggris (5,7x) dan Finlandia (7,9x), dan BPC-nya setara Unigram. Di makalah,
+   whitespace merugikan Finlandia. Kata bahasa Indonesia rupanya belum cukup panjang
+   untuk memicu masalah itu.
 
 ## 6. Perbandingan dengan makalah
 
@@ -100,11 +116,11 @@ dan BPC bergantung pada bahasa. Yang bisa dibandingkan adalah **polanya**.
 |---|---|---|
 | Dinamis mengungguli vanilla | Ya, di semua dataset untuk metode terbaik | Ya (Unigram, Gumbel, p < 0,05) |
 | Dinamis mengungguli fixed pada SF sebanding | Ya | Ya |
-| Metode terbaik | Unigram dan whitespace di Inggris, bervariasi per bahasa | Unigram dan Gumbel |
-| Gumbel kurang stabil | Ya | Ya |
-| Fixed SF 2 vs vanilla | Lebih baik di wiki40b en dan vi, lebih buruk di text8, fi, he | Lebih baik (1 seed) |
+| Metode terbaik | Unigram dan whitespace di Inggris, bervariasi per bahasa | Unigram, whitespace, dan Gumbel setara |
+| Gumbel kurang stabil | Ya | Belum terlihat (simpangan baku setara whitespace dan vanilla) |
+| Fixed SF 2 vs vanilla | Lebih baik di wiki40b en dan vi, lebih buruk di text8, fi, he | Lebih baik (p = 0,025), seperti wiki40b en dan vi |
 | Percepatan pada SF di atas 4 | Sekitar 2,5x | 2,1 sampai 2,3x |
-| Memori pada SF di atas 4 | Turun 50 sampai 60% | Turun sekitar 40 sampai 45% |
+| Memori pada SF di atas 4 | Turun 50 sampai 60% | Turun 39 sampai 45% |
 
 ## 7. Bug yang ditemukan selama reproduksi
 
@@ -127,6 +143,7 @@ Bagian ini sengaja dicatat karena prosesnya sama pentingnya dengan hasilnya.
 |---|---:|---:|
 | Tahap 1 (text8, sebagian di L4) | sekitar 6 jam | sekitar 12 |
 | Tahap 2 dan 3 (wiki40b-id, A100) | sekitar 14,5 jam | sekitar 98 |
+| Seed 2 dan 3 entropy, whitespace, fixed (A100) | sekitar 6 jam | sekitar 41 |
 
 Dengan tarif A100 6,73 unit per jam, satu langkah hourglass makan 0,40 unit per 1.000
 langkah. Di L4 angkanya 0,44, lebih lambat dan sedikit lebih mahal per langkah.
@@ -138,5 +155,5 @@ langkah. Di L4 angkanya 0,44, lebih lambat dan sedikit lebih mahal per langkah.
 - Uji-t dengan 3 seed hanya punya 2 derajat kebebasan, jadi kekuatan ujinya rendah.
   Makalah memakai desain yang sama.
 - Satu ukuran model, satu α, dan satu V. Makalah menyapu V dan α untuk Gambar 3.
-- Kriteria bintang di makalah mensyaratkan unggul atas vanilla **dan** fixed.
-  Perbandingan terhadap fixed menunggu seed 2 dan 3.
+- Fixed hanya dilatih pada SF 2. Perbandingan dengan fixed pada SF yang sama dengan
+  varian dinamis (sekitar 5) belum dilakukan.
