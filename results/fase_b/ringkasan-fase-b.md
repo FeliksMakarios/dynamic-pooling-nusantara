@@ -29,7 +29,7 @@ Semua kode ditulis ulang dari makalah (lihat `docs/04-komponen-inti.md`).
 | Karakter latih | 400 juta | 295 juta (seluruh wiki40b-id) | korpus Indonesia lebih kecil |
 | Presisi | fp16 | bf16 | A100 mendukung bf16 |
 | BCE predictor | sigmoid dua kali (kuirk kode resmi) | BCE pada logit | sesuai deskripsi makalah |
-| Batch | 8 | 8, dipecah 2 (grad_accum) | memori L4; hasil setara |
+| Batch | 8 | 8, dipecah 2 (grad_accum) | memori L4, hasil setara |
 
 ## 3. Tahap 1: uji kewarasan text8 (5.000 langkah)
 
