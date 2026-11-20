@@ -12,6 +12,7 @@ dibuat oleh `python scripts/analyze_fase_c.py` di [`tabel-fase-c.md`](tabel-fase
 | Acuan imbuhan | Sastrawi, 13.733 batas imbuhan. Divalidasi manual: 115 dari 120 benar, kesalahan 4,2% ([`validasi-imbuhan.md`](validasi-imbuhan.md)) |
 | Model | Entropy, Gumbel, predictor Unigram, masing-masing 3 seed dari Fase B |
 | Zero-shot | 200 kalimat paralel NusaX-MT untuk 11 bahasa, model seed 1 |
+| Reproduktibilitas | Analisis dijalankan dua kali di runtime CPU terpisah. Semua CSV dan contoh identik byte per byte |
 
 Pembanding acak: 6,8% posisi di dalam kata adalah batas imbuhan. Model yang menaruh batas
 dalam kata secara acak akan mengenai imbuhan 6,8% dari waktu itu, yaitu **lift 1**.
@@ -44,17 +45,20 @@ ada di batas **di dalam** kata.
    dan `kepada` sangat sering muncul, sehingga kelanjutannya mudah ditebak.
 
 2. **Gumbel menemukan aturan huruf yang berbeda di setiap seed, bukan morfologi.** Pada
-   contoh kualitatif, 76% batas dalam kata Gumbel seed 1 jatuh setelah huruf `s`
-   (`s|eribu`, `mas|ing`, `bis|nis`), dan 83% batas seed 3 jatuh setelah huruf `t`
-   (`sat|u`, `mat|ahari`, `t|erbentuk`). Prior Binomial meminta sekitar 20% posisi
-   menjadi batas, sedangkan spasi hanya menyumbang sekitar 14%. Sisanya diisi batas
-   "murah" yang bisa diputuskan dari huruf saat ini saja. Batas imbuhan yang tertangkap
-   hanyalah efek samping. Seed 1 dan 2 juga memotong setelah `r` di awal kata, jadi `ber-`,
-   `ter-`, dan `per-` tertangkap hampir sempurna, tetapi `di-`, `ke-`, dan `se-` sama
-   sekali tidak (0%). Seed 3 memotong setelah `t`, sehingga lift-nya turun ke 1,0, sama
-   dengan acak. Angka huruf ini berasal dari sekitar 40 batas per model di
-   [`contoh.md`](contoh.md). Angka lengkapnya dihitung `analisis_batas.py` versi baru
-   (`huruf-sebelum-batas.csv`) bila notebook Fase C dijalankan ulang.
+   seluruh teks, 65% batas dalam kata Gumbel seed 1 jatuh setelah huruf `s` (12,8 kali
+   lebih sering dari sebaran huruf di dalam kata), dan 77% batas seed 3 jatuh setelah
+   huruf `t` (14,6 kali). Contohnya `s|eribu`, `mas|ing`, `bis|nis` untuk seed 1 dan
+   `sat|u`, `mat|ahari`, `t|erbentuk` untuk seed 3. Seed 2 lebih campuran: `r` 28%,
+   `t` 20%, `s` 19%. Prior Binomial meminta sekitar 20% posisi menjadi batas, sedangkan
+   spasi hanya menyumbang sekitar 14%. Sisanya diisi batas "murah" yang bisa diputuskan
+   dari huruf saat ini saja. Batas imbuhan yang tertangkap hanyalah efek samping. Seed 1
+   dan 2 juga sering memotong setelah `r` (24 dan 28%), jadi `ber-`, `ter-`, dan `per-`
+   tertangkap hampir sempurna, tetapi `di-`, `ke-`, dan `se-` sama sekali tidak (0%).
+   Seed 3 memotong setelah `t`, sehingga lift-nya turun ke 1,0, sama dengan acak.
+   Sebagai pembanding, batas entropy juga paling sering jatuh setelah `r` (25%) dan `n`
+   (19%). Bedanya, `r` dijelaskan oleh morfologi karena `ber-`, `ter-`, dan `per-`
+   berakhir dengan `r`, dan `n` sebagian oleh bentuk `men-` dan `pen-`. Rinciannya di bagian 4
+   [`tabel-fase-c.md`](tabel-fase-c.md).
 
 3. **Predictor Unigram runtuh ke segmentasi spasi.** 88% batasnya di spasi, dan batas
    dalam katanya tidak lebih dekat ke imbuhan daripada acak (lift 1,1). Batas dalam
@@ -107,8 +111,6 @@ ada di batas **di dalam** kata.
   tidak menangani reduplikasi, kata majemuk, dan sisipan.
 - Satu potongan teks 300.000 karakter. Kategori `% akhir kata` (batas di huruf terakhir)
   dipisah dari `% spasi` karena keduanya sama-sama batas kata dengan cara berbeda.
-- Statistik huruf sebelum batas untuk Gumbel berasal dari sampel kecil. Angka penuh
-  menunggu analisis dijalankan ulang (CPU, sekitar 1,5 jam).
 - Zero-shot hanya memakai seed 1. Untuk Gumbel, perilakunya kemungkinan berbeda per seed
   (lihat temuan 2).
 - Hubungan morfologi dan BPC (temuan 4) hanya berdasarkan 3 seed Gumbel.

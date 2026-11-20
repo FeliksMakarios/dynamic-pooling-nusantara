@@ -58,3 +58,18 @@ Korelasi Spearman dengan premi tokenizer, atas 9 bahasa daerah:
 | Gumbel | ρ = 0,42, p = 0,265 | ρ = 0,22, p = 0,576 |
 | Entropy | ρ = 0,62, p = 0,077 | ρ = 0,82, p = 0,007 |
 | Jumlah kata | ρ = 0,47, p = 0,205 | ρ = 0,67, p = 0,050 |
+
+## 4. Huruf sebelum batas dalam kata
+
+| Segmentasi | 3 huruf teratas sebelum batas dalam kata (porsi, rasio thd. acak) |
+|---|---|
+| acuan: Unigram (tokenizer) | `a` 16% (0,8x), `i` 13% (1,9x), `e` 11% (1,2x) |
+| wiki40b-id-entropy-s1 | `r` 25% (4,7x), `n` 19% (2,4x), `i` 14% (2,0x) |
+| wiki40b-id-entropy-s2 | `r` 24% (4,7x), `n` 19% (2,4x), `i` 14% (1,9x) |
+| wiki40b-id-entropy-s3 | `r` 24% (4,6x), `n` 19% (2,4x), `i` 14% (2,1x) |
+| wiki40b-id-gumbel-s1 | `s` 65% (12,8x), `r` 24% (4,6x), `g` 6% (1,8x) |
+| wiki40b-id-gumbel-s2 | `r` 28% (5,3x), `t` 20% (3,7x), `s` 19% (3,7x) |
+| wiki40b-id-gumbel-s3 | `t` 77% (14,6x), `r` 9% (1,8x), `s` 3% (0,7x) |
+| wiki40b-id-unigram-s1 | `i` 17% (2,4x), `a` 12% (0,6x), `o` 11% (4,2x) |
+| wiki40b-id-unigram-s2 | `i` 17% (2,5x), `a` 13% (0,7x), `o` 11% (4,2x) |
+| wiki40b-id-unigram-s3 | `i` 17% (2,4x), `a` 12% (0,7x), `o` 11% (4,1x) |

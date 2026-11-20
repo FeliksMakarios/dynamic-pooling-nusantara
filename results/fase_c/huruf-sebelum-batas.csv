@@ -1,0 +1,234 @@
+model,huruf,n,porsi
+semua posisi dalam kata,a,39947,0.1870
+semua posisi dalam kata,e,19648,0.0920
+semua posisi dalam kata,n,16525,0.0774
+semua posisi dalam kata,i,14866,0.0696
+semua posisi dalam kata,u,11674,0.0546
+semua posisi dalam kata,t,11314,0.0530
+semua posisi dalam kata,d,11142,0.0522
+semua posisi dalam kata,r,11085,0.0519
+semua posisi dalam kata,s,10876,0.0509
+semua posisi dalam kata,m,10020,0.0469
+semua posisi dalam kata,k,8526,0.0399
+semua posisi dalam kata,l,8431,0.0395
+semua posisi dalam kata,p,7026,0.0329
+semua posisi dalam kata,b,6926,0.0324
+semua posisi dalam kata,g,6416,0.0300
+semua posisi dalam kata,o,5764,0.0270
+semua posisi dalam kata,y,3548,0.0166
+semua posisi dalam kata,h,3306,0.0155
+semua posisi dalam kata,j,2069,0.0097
+semua posisi dalam kata,c,1505,0.0070
+semua posisi dalam kata,f,1140,0.0053
+semua posisi dalam kata,w,1072,0.0050
+semua posisi dalam kata,v,569,0.0027
+semua posisi dalam kata,z,165,0.0008
+semua posisi dalam kata,q,48,0.0002
+semua posisi dalam kata,x,29,0.0001
+acuan: Unigram (tokenizer),a,2551,0.1563
+acuan: Unigram (tokenizer),i,2179,0.1335
+acuan: Unigram (tokenizer),e,1783,0.1092
+acuan: Unigram (tokenizer),n,1548,0.0948
+acuan: Unigram (tokenizer),r,1392,0.0853
+acuan: Unigram (tokenizer),o,1086,0.0665
+acuan: Unigram (tokenizer),u,955,0.0585
+acuan: Unigram (tokenizer),s,793,0.0486
+acuan: Unigram (tokenizer),l,551,0.0338
+acuan: Unigram (tokenizer),t,517,0.0317
+acuan: Unigram (tokenizer),g,516,0.0316
+acuan: Unigram (tokenizer),k,434,0.0266
+acuan: Unigram (tokenizer),m,395,0.0242
+acuan: Unigram (tokenizer),p,325,0.0199
+acuan: Unigram (tokenizer),h,289,0.0177
+acuan: Unigram (tokenizer),d,244,0.0149
+acuan: Unigram (tokenizer),f,172,0.0105
+acuan: Unigram (tokenizer),c,149,0.0091
+acuan: Unigram (tokenizer),y,149,0.0091
+acuan: Unigram (tokenizer),b,142,0.0087
+acuan: Unigram (tokenizer),v,43,0.0026
+acuan: Unigram (tokenizer),w,38,0.0023
+acuan: Unigram (tokenizer),j,29,0.0018
+acuan: Unigram (tokenizer),x,22,0.0013
+acuan: Unigram (tokenizer),z,16,0.0010
+acuan: Unigram (tokenizer),q,7,0.0004
+wiki40b-id-entropy-s1,r,3166,0.2464
+wiki40b-id-entropy-s1,n,2434,0.1894
+wiki40b-id-entropy-s1,i,1798,0.1399
+wiki40b-id-entropy-s1,a,1588,0.1236
+wiki40b-id-entropy-s1,m,717,0.0558
+wiki40b-id-entropy-s1,g,470,0.0366
+wiki40b-id-entropy-s1,e,444,0.0346
+wiki40b-id-entropy-s1,o,367,0.0286
+wiki40b-id-entropy-s1,t,353,0.0275
+wiki40b-id-entropy-s1,s,295,0.0230
+wiki40b-id-entropy-s1,k,286,0.0223
+wiki40b-id-entropy-s1,l,236,0.0184
+wiki40b-id-entropy-s1,h,231,0.0180
+wiki40b-id-entropy-s1,u,204,0.0159
+wiki40b-id-entropy-s1,p,123,0.0096
+wiki40b-id-entropy-s1,d,51,0.0040
+wiki40b-id-entropy-s1,b,42,0.0033
+wiki40b-id-entropy-s1,f,17,0.0013
+wiki40b-id-entropy-s1,w,12,0.0009
+wiki40b-id-entropy-s1,c,10,0.0008
+wiki40b-id-entropy-s1,y,4,0.0003
+wiki40b-id-entropy-s1,z,2,0.0002
+wiki40b-id-entropy-s2,r,3123,0.2430
+wiki40b-id-entropy-s2,n,2400,0.1867
+wiki40b-id-entropy-s2,i,1736,0.1351
+wiki40b-id-entropy-s2,a,1583,0.1232
+wiki40b-id-entropy-s2,m,696,0.0542
+wiki40b-id-entropy-s2,g,541,0.0421
+wiki40b-id-entropy-s2,e,444,0.0345
+wiki40b-id-entropy-s2,o,376,0.0293
+wiki40b-id-entropy-s2,t,372,0.0289
+wiki40b-id-entropy-s2,k,305,0.0237
+wiki40b-id-entropy-s2,s,295,0.0230
+wiki40b-id-entropy-s2,l,240,0.0187
+wiki40b-id-entropy-s2,h,209,0.0163
+wiki40b-id-entropy-s2,p,205,0.0159
+wiki40b-id-entropy-s2,u,195,0.0152
+wiki40b-id-entropy-s2,d,46,0.0036
+wiki40b-id-entropy-s2,b,39,0.0030
+wiki40b-id-entropy-s2,f,20,0.0016
+wiki40b-id-entropy-s2,w,12,0.0009
+wiki40b-id-entropy-s2,c,10,0.0008
+wiki40b-id-entropy-s2,y,4,0.0003
+wiki40b-id-entropy-s2,q,1,0.0001
+wiki40b-id-entropy-s2,z,1,0.0001
+wiki40b-id-entropy-s3,r,3083,0.2396
+wiki40b-id-entropy-s3,n,2405,0.1869
+wiki40b-id-entropy-s3,i,1839,0.1429
+wiki40b-id-entropy-s3,a,1559,0.1212
+wiki40b-id-entropy-s3,m,729,0.0567
+wiki40b-id-entropy-s3,g,453,0.0352
+wiki40b-id-entropy-s3,e,442,0.0344
+wiki40b-id-entropy-s3,o,410,0.0319
+wiki40b-id-entropy-s3,t,388,0.0302
+wiki40b-id-entropy-s3,k,299,0.0232
+wiki40b-id-entropy-s3,l,292,0.0227
+wiki40b-id-entropy-s3,s,266,0.0207
+wiki40b-id-entropy-s3,h,228,0.0177
+wiki40b-id-entropy-s3,u,208,0.0162
+wiki40b-id-entropy-s3,p,122,0.0095
+wiki40b-id-entropy-s3,b,49,0.0038
+wiki40b-id-entropy-s3,d,40,0.0031
+wiki40b-id-entropy-s3,f,25,0.0019
+wiki40b-id-entropy-s3,w,12,0.0009
+wiki40b-id-entropy-s3,c,10,0.0008
+wiki40b-id-entropy-s3,y,4,0.0003
+wiki40b-id-entropy-s3,z,2,0.0002
+wiki40b-id-gumbel-s1,s,10469,0.6517
+wiki40b-id-gumbel-s1,r,3849,0.2396
+wiki40b-id-gumbel-s1,g,886,0.0552
+wiki40b-id-gumbel-s1,y,276,0.0172
+wiki40b-id-gumbel-s1,k,249,0.0155
+wiki40b-id-gumbel-s1,b,146,0.0091
+wiki40b-id-gumbel-s1,e,131,0.0082
+wiki40b-id-gumbel-s1,o,20,0.0012
+wiki40b-id-gumbel-s1,t,19,0.0012
+wiki40b-id-gumbel-s1,f,19,0.0012
+wiki40b-id-gumbel-s2,r,4070,0.2763
+wiki40b-id-gumbel-s2,t,2896,0.1966
+wiki40b-id-gumbel-s2,s,2792,0.1896
+wiki40b-id-gumbel-s2,y,2012,0.1366
+wiki40b-id-gumbel-s2,u,1124,0.0763
+wiki40b-id-gumbel-s2,i,689,0.0468
+wiki40b-id-gumbel-s2,a,669,0.0454
+wiki40b-id-gumbel-s2,o,366,0.0248
+wiki40b-id-gumbel-s2,n,43,0.0029
+wiki40b-id-gumbel-s2,p,33,0.0022
+wiki40b-id-gumbel-s2,b,20,0.0014
+wiki40b-id-gumbel-s2,g,11,0.0007
+wiki40b-id-gumbel-s2,j,2,0.0001
+wiki40b-id-gumbel-s2,d,1,0.0001
+wiki40b-id-gumbel-s2,v,1,0.0001
+wiki40b-id-gumbel-s3,t,11285,0.7718
+wiki40b-id-gumbel-s3,r,1369,0.0936
+wiki40b-id-gumbel-s3,s,505,0.0345
+wiki40b-id-gumbel-s3,a,418,0.0286
+wiki40b-id-gumbel-s3,k,349,0.0239
+wiki40b-id-gumbel-s3,e,343,0.0235
+wiki40b-id-gumbel-s3,h,282,0.0193
+wiki40b-id-gumbel-s3,o,43,0.0029
+wiki40b-id-gumbel-s3,v,17,0.0012
+wiki40b-id-gumbel-s3,l,9,0.0006
+wiki40b-id-gumbel-s3,w,2,0.0001
+wiki40b-id-unigram-s1,i,909,0.1681
+wiki40b-id-unigram-s1,a,626,0.1158
+wiki40b-id-unigram-s1,o,610,0.1128
+wiki40b-id-unigram-s1,n,493,0.0912
+wiki40b-id-unigram-s1,r,440,0.0814
+wiki40b-id-unigram-s1,u,385,0.0712
+wiki40b-id-unigram-s1,e,370,0.0684
+wiki40b-id-unigram-s1,s,283,0.0523
+wiki40b-id-unigram-s1,l,196,0.0362
+wiki40b-id-unigram-s1,g,177,0.0327
+wiki40b-id-unigram-s1,t,149,0.0276
+wiki40b-id-unigram-s1,k,123,0.0227
+wiki40b-id-unigram-s1,p,113,0.0209
+wiki40b-id-unigram-s1,h,112,0.0207
+wiki40b-id-unigram-s1,d,81,0.0150
+wiki40b-id-unigram-s1,m,70,0.0129
+wiki40b-id-unigram-s1,y,70,0.0129
+wiki40b-id-unigram-s1,b,57,0.0105
+wiki40b-id-unigram-s1,f,53,0.0098
+wiki40b-id-unigram-s1,c,40,0.0074
+wiki40b-id-unigram-s1,v,20,0.0037
+wiki40b-id-unigram-s1,z,14,0.0026
+wiki40b-id-unigram-s1,w,6,0.0011
+wiki40b-id-unigram-s1,x,5,0.0009
+wiki40b-id-unigram-s1,q,4,0.0007
+wiki40b-id-unigram-s1,j,1,0.0002
+wiki40b-id-unigram-s2,i,941,0.1707
+wiki40b-id-unigram-s2,a,698,0.1266
+wiki40b-id-unigram-s2,o,622,0.1128
+wiki40b-id-unigram-s2,n,509,0.0923
+wiki40b-id-unigram-s2,r,430,0.0780
+wiki40b-id-unigram-s2,u,379,0.0687
+wiki40b-id-unigram-s2,e,358,0.0649
+wiki40b-id-unigram-s2,s,292,0.0530
+wiki40b-id-unigram-s2,l,181,0.0328
+wiki40b-id-unigram-s2,g,170,0.0308
+wiki40b-id-unigram-s2,t,167,0.0303
+wiki40b-id-unigram-s2,k,126,0.0229
+wiki40b-id-unigram-s2,h,121,0.0219
+wiki40b-id-unigram-s2,p,114,0.0207
+wiki40b-id-unigram-s2,y,75,0.0136
+wiki40b-id-unigram-s2,d,74,0.0134
+wiki40b-id-unigram-s2,m,70,0.0127
+wiki40b-id-unigram-s2,b,56,0.0102
+wiki40b-id-unigram-s2,f,47,0.0085
+wiki40b-id-unigram-s2,c,34,0.0062
+wiki40b-id-unigram-s2,v,20,0.0036
+wiki40b-id-unigram-s2,z,12,0.0022
+wiki40b-id-unigram-s2,w,7,0.0013
+wiki40b-id-unigram-s2,x,6,0.0011
+wiki40b-id-unigram-s2,j,3,0.0005
+wiki40b-id-unigram-s2,q,2,0.0004
+wiki40b-id-unigram-s3,i,934,0.1686
+wiki40b-id-unigram-s3,a,681,0.1229
+wiki40b-id-unigram-s3,o,608,0.1097
+wiki40b-id-unigram-s3,n,508,0.0917
+wiki40b-id-unigram-s3,r,465,0.0839
+wiki40b-id-unigram-s3,u,366,0.0661
+wiki40b-id-unigram-s3,e,357,0.0644
+wiki40b-id-unigram-s3,s,302,0.0545
+wiki40b-id-unigram-s3,l,196,0.0354
+wiki40b-id-unigram-s3,g,179,0.0323
+wiki40b-id-unigram-s3,t,148,0.0267
+wiki40b-id-unigram-s3,p,127,0.0229
+wiki40b-id-unigram-s3,k,117,0.0211
+wiki40b-id-unigram-s3,h,113,0.0204
+wiki40b-id-unigram-s3,m,79,0.0143
+wiki40b-id-unigram-s3,y,77,0.0139
+wiki40b-id-unigram-s3,d,66,0.0119
+wiki40b-id-unigram-s3,b,64,0.0116
+wiki40b-id-unigram-s3,f,61,0.0110
+wiki40b-id-unigram-s3,c,39,0.0070
+wiki40b-id-unigram-s3,v,17,0.0031
+wiki40b-id-unigram-s3,z,15,0.0027
+wiki40b-id-unigram-s3,w,9,0.0016
+wiki40b-id-unigram-s3,x,6,0.0011
+wiki40b-id-unigram-s3,q,3,0.0005
+wiki40b-id-unigram-s3,j,3,0.0005
