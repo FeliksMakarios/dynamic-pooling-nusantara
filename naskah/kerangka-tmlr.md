@@ -18,11 +18,16 @@ Naskahnya sendiri nanti ditulis dalam bahasa Inggris dengan templat LaTeX TMLR.
 
 | Aturan | Artinya untuk kita |
 |---|---|
-| Templat LaTeX TMLR wajib dan tidak boleh diubah | Pakai berkas gaya resmi dari Author Guide TMLR atau templat Overleaf "TMLR Journal Submission" |
-| Review double blind | Nama, afiliasi, ucapan terima kasih, dan tautan GitHub dihapus saat submit. Repo diberikan lewat layanan repo anonim (misalnya anonymous.4open.science). Tautan Colab dan Drive juga harus anonim |
-| Tidak ada batas halaman, tetapi naskah utama di atas 12 halaman mendapat jadwal review lebih panjang | Targetkan **naskah utama paling banyak 12 halaman**. Tabel lengkap dan rincian masuk lampiran |
-| LLM boleh dipakai sebagai alat bantu umum | Penggunaan asisten AI untuk kode dan penyuntingan tetap sebaiknya diungkapkan dengan jujur (lihat bagian 13) |
-| Kriteria penerimaan: klaim didukung bukti, dan menarik bagi sebagian pembaca TMLR | Setiap klaim di naskah harus menunjuk ke tabel, gambar, atau uji statistik |
+| Templat LaTeX TMLR wajib dan tidak boleh diubah | Pakai berkas gaya resmi dari Author Guide TMLR atau templat Overleaf "TMLR Journal Submission". Naskah yang mengubah format atau tidak anonim bisa langsung ditolak tanpa review |
+| Studi replikasi diterima secara resmi (FAQ: *Are replications of previous research welcome? Yes.*) | Tidak perlu membela jenis makalahnya. Fokus pada kebenaran klaim dan nilai tambah |
+| Kriteria penerimaan: kebenaran teknis klaim, bukan penilaian editorial yang subjektif, dan menarik bagi sebagian pembaca TMLR | Setiap klaim di naskah harus menunjuk ke tabel, gambar, atau uji statistik |
+| Review double blind. Hanya action editor dan editor-in-chief yang melihat nama penulis | Nama, afiliasi, ucapan terima kasih, dan tautan GitHub dihapus saat submit. Kode diberikan lewat berkas zip tambahan (supplementary) yang sudah dianonimkan, atau lewat repo anonim (misalnya anonymous.4open.science). Tautan Colab dan Drive juga harus anonim |
+| Tidak ada batas halaman. Reviewer diberi 2 minggu untuk naskah utama sampai 12 halaman (sebelum rujukan), dan 4 minggu bila lebih | Targetkan **naskah utama paling banyak 12 halaman** |
+| Lampiran boleh masuk PDF utama, sehingga tautan di dalam PDF tetap berfungsi. Reviewer tidak wajib membaca lampiran | Tabel lengkap dan rincian masuk lampiran di PDF yang sama. Semua yang dibutuhkan untuk menilai klaim utama harus ada di naskah utama |
+| LLM boleh dipakai, tetapi **wajib disebut dalam catatan kaki di halaman pertama**. Gagasan, klaim, dan hasil diharapkan berasal dari manusia, dan penulis menanggung semua akibatnya | Lihat bagian 13 |
+| Semua naskah yang dikirim, termasuk yang ditolak, tampil publik di OpenReview tanpa batas waktu (kecuali yang ditolak tanpa review). Pengguna OpenReview yang tidak anonim bisa berkomentar selama review | Kirim hanya bila naskah sudah benar-benar siap, karena penolakan juga terlihat publik. Ini alasan kuat menjalankan eksperimen tambahan (bagian 14) sebelum submit |
+| Preprint di arXiv boleh, asalkan belum terbit di prosiding venue lain. Templat TMLR boleh dipakai di arXiv dengan opsi `preprint` | arXiv bisa dipakai sebelum atau saat submit. FAQ TMLR juga menyarankannya agar Google Scholar mengindeks makalah dengan benar |
+| Versi camera-ready bersifat final dan pada umumnya tidak bisa diubah | Periksa ulang semua angka sebelum camera-ready. Kode bisa dilampirkan resmi pada versi camera-ready |
 
 ---
 
@@ -354,12 +359,36 @@ Yang perlu dijaga: **sederhana, tetapi tidak santai**.
 
 > Mudah dipahami: *Despite these limitations, the results support the idea that...*
 
-**Pengungkapan bantuan AI.** TMLR membolehkan LLM sebagai alat bantu umum. Saya belum
-bisa memastikan format pengungkapan yang diminta, jadi periksa FAQ TMLR sebelum submit.
-Usulan saya: satu paragraf singkat yang menyebut bahwa kode dan penyuntingan naskah
-dibantu asisten AI, dan bahwa semua hasil diperiksa lewat uji unit, log, serta
-validasi manual. Saat review, paragraf ini ditaruh tanpa informasi yang membuka
-identitas.
+**Pengungkapan bantuan AI.** Menurut FAQ TMLR:
+- LLM boleh dipakai untuk membantu menulis naskah.
+- Penggunaannya **wajib disebut dalam catatan kaki di halaman pertama**.
+- Gagasan, klaim, dan hasil diharapkan berasal dari manusia, bukan dihasilkan alat itu.
+- Penulis bertanggung jawab atas akibat yang tidak terduga, misalnya bila belakangan
+  ternyata ada bagian yang menjiplak. Dalam kasus itu naskah ditolak.
+
+Artinya untuk proyek ini:
+1. **Catatan kakinya harus jujur tentang cakupan bantuan.** Asisten AI tidak hanya
+   menyunting bahasa, tetapi juga menulis sebagian besar kode latih, skrip analisis, dan
+   laporan di repo. Catatan kaki yang hanya menyebut "penyuntingan" tidak akurat.
+2. **Klaim dan tafsiran harus menjadi milik Anda.** Sebelum menulis setiap klaim,
+   pastikan Anda memahaminya, setuju, dan sanggup membelanya di depan reviewer tanpa
+   bantuan. Klaim yang tidak Anda yakini sebaiknya dibuang atau dilunakkan.
+3. **Hasil berasal dari eksperimen yang Anda jalankan sendiri.** Setiap angka di naskah
+   dicocokkan ulang dengan berkas di `results/`, dan dari sana dengan `final.json` dan
+   `log.jsonl` di Drive.
+4. **Tulis naskah dengan kata-kata Anda sendiri.** Kerangka dan contoh kalimat di berkas
+   ini hanya titik awal. Asisten AI paling aman dipakai untuk merapikan bahasa dan
+   memeriksa konsistensi.
+
+Draf catatan kaki (sesuaikan dengan kenyataan, terutama kalimat ketiga):
+
+> We used an AI coding assistant (Claude Code) to help write the training and analysis
+> code and to edit the text of this paper. All experiments were run by the authors, the
+> code was checked with unit tests, and every reported number was checked against the
+> training logs. The research questions, claims, and interpretation of the results are
+> the authors' own, and the authors take full responsibility for the content.
+
+Catatan kaki ini tidak membuka identitas, jadi bisa dipakai sejak versi review.
 
 ---
 
@@ -371,7 +400,7 @@ Urutan yang disarankan:
    bahasa Indonesia dan memakai koma desimal. Skrip `analyze_*.py` perlu opsi bahasa
    Inggris.
 2. **Gambar 1 (diagram hourglass dengan contoh segmentasi)** dibuat baru.
-3. **Repo anonim** untuk review, termasuk notebook tanpa nama dan tanpa path Drive
+3. **Kode anonim** untuk review: berkas zip tambahan atau repo anonim, termasuk notebook tanpa nama dan tanpa path Drive
    pribadi.
 4. **Unduh templat LaTeX TMLR** dan siapkan berkas `.bib` (Nawrot dkk. 2023, Petrov dkk.
    2023, Winata dkk. 2023 untuk NusaX, Guo dkk. 2020 untuk wiki40b, Harris 1955, Sastrawi,
@@ -400,3 +429,23 @@ Urutan yang disarankan:
 | **Total** | **12** |
 
 Rujukan, broader impact statement, dan lampiran tidak dihitung dalam anggaran ini.
+
+---
+
+## 16. Setelah submit: alur dan perkiraan waktu
+
+Menurut FAQ TMLR:
+
+| Tahap | Waktu | Yang perlu dilakukan |
+|---|---|---|
+| Pemeriksaan awal oleh action editor | | Naskah tidak anonim atau templat diubah bisa langsung ditolak |
+| Review oleh 3 reviewer | 2 minggu untuk naskah utama sampai 12 halaman | Setiap review langsung terlihat oleh penulis saat dikirim, jadi tanggapannya bisa mulai disiapkan |
+| Diskusi dengan reviewer | 2 sampai 4 minggu | Boleh bolak-balik dan merevisi naskah berkali-kali. Kirim tanggapan paling lambat 2 minggu setelah review ketiga. Setiap kali revisi diunggah, tinggalkan komentar di OpenReview |
+| Rekomendasi reviewer dan keputusan | Keputusan akhir ditargetkan sekitar 9 minggu setelah submit | Kemungkinan keputusan termasuk "Accept with minor revision". Revisinya dilakukan di versi camera-ready |
+| Camera-ready | | Versi final, diperiksa action editor, lalu langsung terbit. Kode bisa dilampirkan resmi |
+
+Karena diskusinya hanya satu fase dan waktunya terbatas, eksperimen tambahan sebaiknya
+sudah selesai **sebelum** submit. Menjalankan eksperimen baru selama masa diskusi 2 sampai
+4 minggu itu mungkin, tetapi berisiko dengan anggaran compute unit yang terbatas.
+
+Sumber: [TMLR FAQ](https://jmlr.org/tmlr/faq.html).
