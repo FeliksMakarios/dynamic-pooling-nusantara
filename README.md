@@ -1,6 +1,6 @@
 # Dynamic Token Pooling for Indonesian and regional languages of Indonesia
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/alur-lengkap.ipynb)
 
 *Versi bahasa Indonesia: [README.id.md](README.id.md)*
 
@@ -152,10 +152,13 @@ PYTHONPATH=src python -m tokaudit.report
 PYTHONPATH=src python -m pytest tests -q
 ```
 
-Phase B runs in Colab with an A100 or L4 GPU: open
-[`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb) with the badge at the
-top, fill in the `RUNS` list (format `"dataset:variant:seed"`), and run all cells.
-Runs execute in order and resume after a disconnected session.
+The whole pipeline, Phases A to D exactly as they were run, is in
+[`notebooks/alur-lengkap.ipynb`](notebooks/alur-lengkap.ipynb) (badge at the top). Each section
+states the runtime it needs (CPU or A100), and every training cell can be re-run safely:
+finished runs are skipped and interrupted runs resume from their last checkpoint. Wall-clock
+time and GPU per phase are in [results/durasi/](results/durasi/ringkasan-durasi.md): 42 training
+runs, 33.6 hours of pure training time, 40 of them on an A100 40 GB. The notebooks used during
+the project are archived in [`notebooks/arsip/`](notebooks/arsip/).
 
 ## Repository layout
 

@@ -317,3 +317,12 @@ def test_open_log_tanpa_langkah_ganda(tmp_path):
     assert [_json.loads(l)["step"] for l in p.read_text().splitlines()] == [100, 200]
     open_log(p, 0).close()                        # mulai ulang tanpa checkpoint
     assert p.read_text() == ""
+
+
+def test_durasi_dari_log():
+    from dtp.train import durasi
+    recs = [{"step_ms": 200.0, "time": "2026-11-21T00:00:00Z"}, {"step_ms": 210.0, "time": "2026-11-21T00:00:21Z"}]
+    d = durasi(recs, eval_seconds=12.5, log_every=100)
+    assert abs(d["train_seconds"] - 41.0) < 1e-9 and d["final_eval_seconds"] == 12.5
+    assert d["first_log"] == "2026-11-21T00:00:00Z" and d["last_log"] == "2026-11-21T00:00:21Z"
+    assert "first_log" not in durasi([{"step_ms": 1.0}], 0.0, 100)   # log lama tanpa waktu

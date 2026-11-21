@@ -74,6 +74,26 @@ def load_config(path: str, overrides: list[str]) -> dict:
 
 # --------------------------------------------------------------------- util
 
+def now_iso() -> str:
+    """Waktu sekarang dalam UTC, format ISO 8601 (mis. 2026-11-21T07:39:29Z)."""
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def durasi(train_recs: list[dict], eval_seconds: float, log_every: int) -> dict:
+    """Ringkasan waktu untuk final.json.
+
+    train_seconds: waktu latih murni, jumlah step_ms setiap catatan dikali log_every.
+    Tidak termasuk evaluasi tengah latih, checkpoint, dan jeda saat sesi putus.
+    first_log/last_log: waktu dinding catatan latih pertama dan terakhir (bila tercatat).
+    """
+    out = {"train_seconds": sum(r["step_ms"] for r in train_recs) * log_every / 1000,
+           "final_eval_seconds": eval_seconds}
+    times = [r["time"] for r in train_recs if "time" in r]
+    if times:
+        out["first_log"], out["last_log"] = times[0], times[-1]
+    return out
+
+
 def open_log(path: Path, resume_step: int):
     """Buka log.jsonl tanpa mencatat langkah yang sama dua kali.
 
@@ -264,7 +284,7 @@ def main() -> None:
             if step % tc["log_every"] == 0:
                 n = window["n"]
                 rec = {"type": "train", "step": step, "epoch": epoch, "lr": lr_at(step, tc),
-                       "gpu": gpu,
+                       "gpu": gpu, "time": now_iso(),
                        **{k: v / n for k, v in window["stats"].items()},
                        "step_ms": 1000 * window["t"] / n,
                        "chars_per_s": n * x.numel() / window["t"]}
@@ -282,7 +302,7 @@ def main() -> None:
                               fixed_sf=tc["fixed_sf"], amp_dtype=amp_dtype, **ec)
                 best_val = min(best_val, ev["bpc"])
                 log.write(json.dumps({"type": "eval", "step": step, "val_bpc": ev["bpc"],
-                                      "val_sf": ev["sf"]}) + "\n")
+                                      "val_sf": ev["sf"], "time": now_iso()}) + "\n")
                 log.flush()
                 print(f"[{step}] VALID bpc {ev['bpc']:.4f} sf {ev['sf']:.2f}")
 
@@ -299,6 +319,7 @@ def main() -> None:
 
     # ---- evaluasi akhir lengkap
     final = {"params": n_params, "steps": step}
+    t_eval = time.time()
     for split in ("valid", "test"):
         data = load_split(cfg["data_dir"], split)
         ev = evaluate(model, data, fixed_sf=tc["fixed_sf"], amp_dtype=amp_dtype, **ec)
@@ -319,6 +340,7 @@ def main() -> None:
         final["gpus"] = sorted(by_gpu)
         final["step_ms_by_gpu"] = {g: float(np.median(v)) for g, v in by_gpu.items()}
         final["peak_mem_gb"] = max(r.get("peak_mem_gb", 0.0) for r in tr)
+        final.update(durasi(tr, eval_seconds=time.time() - t_eval, log_every=tc["log_every"]))
     (out / "final.json").write_text(json.dumps(final, indent=2))
     print(json.dumps(final, indent=2))
 

@@ -160,6 +160,9 @@ Bagian ini sengaja dicatat karena prosesnya sama pentingnya dengan hasilnya.
 | Seed 2 dan 3 entropy, whitespace, fixed (A100) | sekitar 6 jam | sekitar 41 |
 | Fixed SF 5, 3 seed (A100) | sekitar 2,7 jam | sekitar 18 |
 
+Angka per run dan per sub-fase dihitung dari log dan stempel waktu Drive di
+[`../durasi/ringkasan-durasi.md`](../durasi/ringkasan-durasi.md).
+
 Dengan tarif A100 6,73 unit per jam, satu langkah hourglass makan 0,40 unit per 1.000
 langkah. Di L4 angkanya 0,44, lebih lambat dan sedikit lebih mahal per langkah.
 

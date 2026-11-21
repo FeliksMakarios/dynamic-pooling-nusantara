@@ -2,7 +2,7 @@
 
 *English version: [README.md](README.md)*
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/alur-lengkap.ipynb)
 
 Reproduksi *Efficient Transformers with Dynamic Token Pooling*
 (Nawrot, Chorowski, Łańcucki, Ponti, ACL 2023) untuk bahasa Indonesia, lalu
@@ -87,17 +87,16 @@ PYTHONPATH=src python -m tokaudit.report
 PYTHONPATH=src python -m pytest tests -q
 ```
 
-## Menjalankan Fase B
+## Menjalankan ulang seluruh alur
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/alur-lengkap.ipynb)
 
-Klik badge di atas untuk membuka [`notebooks/colab_train.ipynb`](notebooks/colab_train.ipynb)
-versi terbaru di Colab dengan GPU A100 atau L4. Isi daftar `RUNS` (format
-`"dataset:varian:seed"`), lalu Run all. Run dijalankan berurutan dan bisa dilanjutkan
-setelah sesi terputus. Kode di `src/` diperbarui otomatis oleh sel Kode setiap kali
-notebook dijalankan, jadi notebook hanya perlu dibuka ulang bila file notebook itu
-sendiri berubah. Urutan run dan anggaran ada di
-[panduan Fase B](docs/fase-b-panduan-colab.md).
+Klik badge di atas untuk membuka [`notebooks/alur-lengkap.ipynb`](notebooks/alur-lengkap.ipynb)
+di Colab. Notebook ini memuat Fase A sampai D persis seperti yang dijalankan, termasuk
+tambahan di tengah jalan, beserta durasi dan GPU setiap bagian. Setiap bagian menulis jenis
+runtime yang dibutuhkan (CPU atau A100), dan semua sel pelatihan aman diulang. Notebook
+lama yang dipakai selama proyek ada di [`notebooks/arsip/`](notebooks/arsip/). Durasi dan
+GPU per fase: [results/durasi/ringkasan-durasi.md](results/durasi/ringkasan-durasi.md).
 
 ## Lisensi
 
