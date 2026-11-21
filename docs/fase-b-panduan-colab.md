@@ -1,9 +1,13 @@
 # Fase B: panduan menjalankan di Colab
 
+> Panduan ini ditulis untuk notebook lama (`notebooks/arsip/colab_train.ipynb`) yang dipakai
+> selama Fase B. Untuk menjalankan ulang, pakai `notebooks/alur-lengkap.ipynb`, bagian Fase B.
+> Prinsipnya sama: daftar run, mode antrean, dan checkpoint di Drive.
+
 ## Persiapan sekali saja
 
 1. Buka notebook lewat badge Open in Colab di README, atau langsung lewat tautan ini
-   (simpan sebagai bookmark): https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/colab_train.ipynb
+   (simpan sebagai bookmark): https://colab.research.google.com/github/FeliksMakarios/dynamic-pooling-nusantara/blob/main/notebooks/alur-lengkap.ipynb
    Tautan ini selalu membuka versi terbaru di `main`, tanpa perlu mengunduh lalu
    mengunggah ke Drive. Perubahan yang Anda buat di sel (misalnya `RUNS`) tidak
    tersimpan kecuali lewat File, Save a copy in Drive.

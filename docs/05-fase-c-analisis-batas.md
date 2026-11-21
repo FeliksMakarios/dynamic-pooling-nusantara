@@ -152,8 +152,8 @@ dipelajari dari bahasa itu. Untuk itu ada Fase D.
 
 ## 6. Menjalankan
 
-Buka `notebooks/colab_fase_c.ipynb` dengan **runtime CPU** (bisa bersamaan dengan
-sesi A100), lalu Run all. Notebook otomatis memilih semua run Gumbel, Unigram, dan
+Buka bagian Fase C di `notebooks/alur-lengkap.ipynb` (dulu `notebooks/arsip/colab_fase_c.ipynb`) dengan **runtime CPU** (bisa bersamaan dengan
+sesi A100), lalu jalankan bagian 0 dan bagian Fase C. Notebook otomatis memilih semua run Gumbel, Unigram, dan
 entropy wiki40b-id yang sudah selesai. Perkiraannya sekitar 10 menit per model di CPU,
 ditambah sekitar 35 menit zero-shot. Hasil ada di `MyDrive/dtp-nusantara/fase_c/`.
 

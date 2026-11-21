@@ -1,0 +1,45 @@
+run,mulai_utc,selesai_utc,catatan
+text8-whitespace-s1,2026-11-18T06:27:15Z,2026-11-18T07:51:01Z,
+text8-vanilla-s1,2026-11-18T08:01:06Z,2026-11-18T11:49:42Z,
+text8-gumbel-s1,2026-11-19T00:47:48Z,2026-11-19T01:11:53Z,diulang setelah perbaikan gradien upsample (PR #5)
+wiki40b-id-gumbel-s1,2026-11-19T01:14:01Z,2026-11-19T02:10:49Z,
+wiki40b-id-entropy-s1,2026-11-19T02:10:51Z,2026-11-19T03:07:18Z,
+wiki40b-id-vanilla-s1,2026-11-19T03:07:21Z,2026-11-19T05:05:47Z,
+wiki40b-id-whitespace-s1,2026-11-19T05:05:49Z,2026-11-19T05:57:51Z,
+wiki40b-id-unigram-s1,2026-11-19T05:59:22Z,2026-11-19T06:53:29Z,termasuk melatih tokenizer Unigram
+wiki40b-id-fixed-s1,2026-11-19T06:53:32Z,2026-11-19T08:04:07Z,
+wiki40b-id-unigram-s2,2026-11-19T08:04:11Z,2026-11-19T08:58:29Z,
+wiki40b-id-gumbel-s2,2026-11-19T08:58:32Z,2026-11-19T09:55:07Z,
+wiki40b-id-vanilla-s2,2026-11-19T09:55:09Z,2026-11-19T11:53:38Z,
+wiki40b-id-unigram-s3,2026-11-19T11:53:41Z,2026-11-19T12:47:59Z,
+wiki40b-id-gumbel-s3,2026-11-19T12:48:02Z,2026-11-20T01:22:15Z,sesi diputus semalam lalu dilanjutkan dari checkpoint
+wiki40b-id-vanilla-s3,2026-11-20T01:22:17Z,2026-11-20T03:20:56Z,
+wiki40b-id-entropy-s2,2026-11-20T03:21:22Z,2026-11-20T04:18:23Z,
+wiki40b-id-whitespace-s2,2026-11-20T04:18:25Z,2026-11-20T05:10:56Z,
+wiki40b-id-fixed-s2,2026-11-20T05:10:58Z,2026-11-20T06:21:45Z,
+wiki40b-id-entropy-s3,2026-11-20T06:21:48Z,2026-11-20T07:18:39Z,
+wiki40b-id-whitespace-s3,2026-11-20T07:18:42Z,2026-11-20T08:10:59Z,
+wiki40b-id-fixed-s3,2026-11-20T08:11:02Z,2026-11-20T09:21:44Z,
+wiki-jv-gumbel-s1,2026-11-20T09:22:21Z,2026-11-20T09:42:59Z,
+wiki-jv-unigram-s1,2026-11-20T09:43:53Z,2026-11-20T10:03:01Z,termasuk melatih tokenizer Unigram
+wiki-jv-whitespace-s1,2026-11-20T10:03:03Z,2026-11-20T10:21:25Z,
+wiki-jv-entropy-s1,2026-11-20T10:21:28Z,2026-11-20T10:41:11Z,
+wiki-jv-vanilla-s1,2026-11-20T10:41:14Z,2026-11-20T11:22:48Z,
+wiki-jv-fixed-s1,2026-11-20T11:22:50Z,2026-11-20T11:47:35Z,
+wiki-su-gumbel-s1,2026-11-21T00:28:00Z,2026-11-21T00:50:38Z,sesi pertama 2026-11-20T11:48 putus sebelum checkpoint; mulai ulang dari awal (waktu mulai perkiraan)
+wiki-su-unigram-s1,2026-11-21T00:51:23Z,2026-11-21T01:10:26Z,termasuk melatih tokenizer Unigram
+wiki-su-whitespace-s1,2026-11-21T01:10:28Z,2026-11-21T01:28:45Z,
+wiki-su-entropy-s1,2026-11-21T01:28:48Z,2026-11-21T01:48:28Z,
+wiki-su-vanilla-s1,2026-11-21T01:48:31Z,2026-11-21T02:30:08Z,
+wiki-su-fixed-s1,2026-11-21T02:30:10Z,2026-11-21T02:54:54Z,
+wiki40b-id-fixed5-s1,2026-11-21T02:55:25Z,2026-11-21T03:48:45Z,
+wiki40b-id-fixed5-s2,2026-11-21T03:48:48Z,2026-11-21T04:42:15Z,
+wiki40b-id-fixed5-s3,2026-11-21T04:42:18Z,2026-11-21T05:35:48Z,
+wiki40b-id-5k-vanilla-s1,2026-11-21T05:35:51Z,2026-11-21T06:17:26Z,
+wiki40b-id-5k-fixed-s1,2026-11-21T06:17:29Z,2026-11-21T06:42:13Z,
+wiki40b-id-5k-whitespace-s1,2026-11-21T06:42:16Z,2026-11-21T07:00:35Z,
+wiki40b-id-5k-unigram-s1,2026-11-21T07:00:38Z,2026-11-21T07:19:39Z,
+wiki40b-id-5k-entropy-s1,2026-11-21T07:19:42Z,2026-11-21T07:39:27Z,
+wiki40b-id-5k-gumbel-s1,2026-11-21T07:39:29Z,2026-11-21T08:00:05Z,
+fase_c,2026-11-20T12:30:54Z,2026-11-20T13:50:51Z,Colab CPU: 9 model + zero-shot
+fase_c_ulang,2026-11-20T14:19:27Z,2026-11-20T15:39:41Z,Colab CPU: uji ulang reproduktibilitas

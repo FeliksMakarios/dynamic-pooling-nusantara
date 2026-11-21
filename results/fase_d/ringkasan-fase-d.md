@@ -106,10 +106,27 @@ dalam satu bahasa.
 - Data Wikipedia bahasa daerah berbeda domain dengan wiki40b-id (wiki40b sudah disaring).
 - Batak Toba ditunda sesuai rencana.
 
-## 6. Biaya
+## 6. Pekerjaan lanjutan
+
+Belum dijalankan karena compute unit habis. Dicatat juga di notebook alur lengkap.
+
+1. **Potongan data bahasa Indonesia seukuran korpus Sunda** (38,7 juta karakter), 5.000
+   langkah, enam varian, seed 1. Ini uji pembeda untuk temuan 5: kalau kerugian varian dinamis
+   mendekati bahasa Sunda, penyebabnya ukuran korpus, bukan bahasa. Sekitar 2,5 jam A100,
+   17 unit. Implementasinya cukup satu opsi baru di `prepare_wiki40b_id.py` untuk memotong data
+   latih dan satu dataset baru di `antrean.py`, seperti `wiki40b-id-5k`.
+2. **Seed 2 dan 3 untuk Fase D**, agar selisih antarvarian dinamis di dalam satu bahasa bisa
+   diuji. Sekitar 9 jam A100 untuk ketiga dataset.
+3. **Pelatihan multibahasa** (bahasa Indonesia ditambah bahasa daerah), untuk menguji apakah
+   kerugian pooling dinamis hilang bila korpus bahasa daerah tidak perlu diulang.
+4. **Batak Toba**, ditunda sejak awal.
+
+## 7. Biaya
 
 | | Waktu A100 | Compute unit |
 |---|---:|---:|
 | Bahasa Jawa, 6 run | sekitar 2,3 jam | sekitar 15 |
 | Bahasa Sunda, 6 run | sekitar 2,3 jam | sekitar 15 |
 | Kontrol bahasa Indonesia, 6 run | sekitar 2,3 jam | sekitar 15 |
+
+Angka per run (waktu latih murni, waktu dinding, GPU): [`../durasi/tabel-durasi.md`](../durasi/tabel-durasi.md).

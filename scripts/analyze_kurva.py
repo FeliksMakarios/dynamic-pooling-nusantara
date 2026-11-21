@@ -60,7 +60,8 @@ def from_logs(folder: Path) -> None:
     cols = ["dataset", "varian", "seed", "step", "epoch", "lr", "gpu", "bpc", "lm_loss", "b_loss", "sf",
             "p_boundary", "ws_precision", "ws_recall", "ws_f1", "step_ms", "peak_mem_gb"]
     pd.DataFrame(rows).reindex(columns=cols).sort_values(cols[:4]).to_csv(
-        OUT / "latih.csv.gz", index=False, float_format="%.5g")
+        OUT / "latih.csv.gz", index=False, float_format="%.5g",
+        compression={"method": "gzip", "mtime": 0})          # isi sama, berkas sama persis
     pd.DataFrame(ev)[["dataset", "varian", "seed", "step", "val_bpc", "val_sf"]].sort_values(
         ["dataset", "varian", "seed", "step"]).to_csv(OUT / "evaluasi.csv", index=False, float_format="%.5g")
 

@@ -32,7 +32,8 @@ dynamic-pooling-nusantara/
 │       └── evaluate.py           BPC jendela geser, SF, waktu, memori
 ├── configs/                      satu YAML per varian x dataset
 ├── notebooks/
-│   └── colab_train.ipynb         clone repo, mount Drive, jalankan train.py
+│   ├── alur-lengkap.ipynb        seluruh alur Fase A sampai D (dibuat oleh scripts/buat_notebook.py)
+│   └── arsip/                    notebook yang dipakai selama proyek
 ├── analysis/                     Fase C: batas segmen vs kata dan imbuhan [menyusul]
 ├── results/                      angka dan grafik yang dirujuk di README
 └── tests/                        uji unit, termasuk uji kebocoran autoregresif
