@@ -1,6 +1,6 @@
 # Ringkasan Fase B: reproduksi Dynamic Token Pooling untuk bahasa Indonesia
 
-Status: **selesai**. Keenam varian wiki40b-id sudah dilatih dengan 3 seed. Tabel dan
+Status: **selesai**. Keenam varian wiki40b-id, ditambah fixed SF 5, sudah dilatih dengan 3 seed. Tabel dan
 grafik dibuat ulang dengan `python scripts/analyze_fase_b.py`.
 
 ## 1. Apa yang direproduksi
@@ -48,14 +48,15 @@ ketiganya praktis setara.
 Semua baris 3 seed. Kolom "vs" berisi selisih BPC uji rata-rata (negatif = lebih baik)
 dan p uji-t berpasangan per seed. ⋆ berarti lebih baik dengan p < 0,05.
 
-| Varian | BPC uji | SF | ms/langkah (A100) | Memori | vs vanilla | vs fixed |
-|---|---:|---:|---:|---:|---|---|
-| Unigram | **1,1672 ± 0,0007** | 5,99x | 211 | 8,3 GB | −0,0121, p = 0,023 ⋆ | −0,0018, p = 0,037 ⋆ |
-| Whitespace | 1,1676 ± 0,0028 | 6,85x | **203** | 8,0 GB | −0,0117, p = 0,033 ⋆ | −0,0015, p = 0,41 |
-| Gumbel | 1,1679 ± 0,0031 | 4,95x | 217 | 8,8 GB | −0,0114, p = 0,007 ⋆ | −0,0012, p = 0,59 |
-| Fixed (SF 2) | 1,1691 ± 0,0004 | 2,00x | 274 | 8,6 GB | −0,0102, p = 0,025 ⋆ | |
-| Entropy | 1,1705 ± 0,0010 | 3,98x | 221 | 8,3 GB | −0,0088, p = 0,010 ⋆ | +0,0014, p = 0,20 |
-| Vanilla | 1,1793 ± 0,0025 | 1,00x | 460 | 14,5 GB | | |
+| Varian | BPC uji | SF | ms/langkah (A100) | Memori | vs vanilla | vs fixed SF 2 | vs fixed SF 5 |
+|---|---:|---:|---:|---:|---|---|---|
+| Unigram | **1,1672 ± 0,0007** | 5,99x | 211 | 8,3 GB | −0,0121, p = 0,023 ⋆ | −0,0018, p = 0,037 ⋆ | −0,0279, p = 0,006 ⋆ |
+| Whitespace | 1,1676 ± 0,0028 | 6,85x | **203** | 8,0 GB | −0,0117, p = 0,033 ⋆ | −0,0015, p = 0,41 | −0,0276, p = 0,004 ⋆ |
+| Gumbel | 1,1679 ± 0,0031 | 4,95x | 217 | 8,8 GB | −0,0114, p = 0,007 ⋆ | −0,0012, p = 0,59 | −0,0272, p < 0,001 ⋆ |
+| Fixed (SF 2) | 1,1691 ± 0,0004 | 2,00x | 274 | 8,6 GB | −0,0102, p = 0,025 ⋆ | | −0,0261, p = 0,005 ⋆ |
+| Entropy | 1,1705 ± 0,0010 | 3,98x | 221 | 8,3 GB | −0,0088, p = 0,010 ⋆ | +0,0014, p = 0,20 | −0,0246, p = 0,002 ⋆ |
+| Vanilla | 1,1793 ± 0,0025 | 1,00x | 460 | 14,5 GB | | | −0,0158, p = 0,003 ⋆ |
+| Fixed (SF 5) | 1,1951 ± 0,0029 | 4,98x | 208 | 8,0 GB | +0,0158 | +0,0261 | |
 
 Tabel lengkap dengan BPC validasi dan perbandingan terhadap fixed:
 [`tabel-wiki40b-id.md`](tabel-wiki40b-id.md). Data per run:
@@ -68,22 +69,28 @@ Entropy paling lemah di antara keempatnya, tetapi juga tidak berbeda nyata
 
 ## 5. Temuan utama
 
-1. **Semua varian dengan pemendekan lebih baik dan lebih cepat dari vanilla.** Kelima
-   varian unggul 0,009 sampai 0,012 BPC di setiap pasangan seed (p < 0,05), sambil
+1. **Pooling dinamis dan fixed SF 2 lebih baik dan lebih cepat dari vanilla.** Kelima
+   varian ini unggul 0,009 sampai 0,012 BPC di setiap pasangan seed (p < 0,05), sambil
    1,7 sampai 2,3 kali lebih cepat dan memakai memori 39 sampai 45% lebih sedikit. Ini
-   klaim inti makalah, dan berlaku untuk bahasa Indonesia.
+   klaim inti makalah, dan berlaku untuk bahasa Indonesia. Pengecualiannya fixed SF 5,
+   yang lebih cepat tetapi lebih buruk dari vanilla (lihat temuan 2).
 
-2. **Hanya Unigram yang memenuhi kriteria bintang makalah**, yaitu unggul nyata atas
-   vanilla **dan** fixed. Whitespace dan Gumbel juga lebih baik dari fixed, tetapi
-   selisihnya kecil (0,0012 sampai 0,0015 BPC) dan tidak nyata dengan 3 seed.
+2. **Pada SF yang sama, pooling dinamis jauh lebih baik dari pooling tetap.** Fixed SF 5
+   (SF 4,98, sama dengan Gumbel 4,95) mendapat BPC 1,1951, sedangkan keempat varian
+   dinamis 1,1672 sampai 1,1705. Selisihnya 0,025 sampai 0,028 BPC, nyata di setiap
+   pasangan seed (p ≤ 0,006). Fixed SF 5 bahkan **lebih buruk dari vanilla** (+0,016),
+   padahal pooling dinamis pada SF yang sama lebih baik dari vanilla. Ini padanan
+   langsung Gambar 3 makalah: memendekkan urutan secara buta merusak kualitas, sedangkan
+   memendekkan di batas yang dipilih dengan baik justru memperbaikinya. Dengan
+   pembanding ini, keempat varian dinamis memenuhi kriteria bintang makalah (unggul
+   nyata atas vanilla dan fixed pada SF sebanding). Terhadap fixed SF 2, yang memendekkan
+   urutan jauh lebih sedikit, hanya Unigram yang unggul nyata.
 
 3. **Fixed SF 2 adalah pembanding yang kuat pada pelatihan sependek ini.** Kualitasnya
    hanya 0,0018 BPC di bawah varian terbaik. Keunggulan pooling dinamis ada di
    efisiensi: kualitas yang sama atau sedikit lebih baik dicapai dengan urutan 2,5
    sampai 3,4 kali lebih pendek (SF 4,95 sampai 6,85 vs 2), sehingga 1,3 kali lebih
-   cepat dari fixed. Makalah (Gambar 3) membandingkan pada SF yang sama. Kami belum
-   melatih fixed pada SF sekitar 5, jadi klaim "dinamis lebih baik dari fixed pada SF
-   yang sama" belum diuji langsung di sini. Kurva latih menunjukkan selisihnya **makin
+   cepat dari fixed SF 2. Perbandingan pada SF yang sama ada di temuan 2. Kurva latih menunjukkan selisihnya **makin
    lebar seiring pelatihan**: di langkah 5.000 semua varian dinamis masih sedikit di
    bawah fixed, di langkah 10.000 sudah menyusul, dan di langkah 15.000 unggul 0,003
    sampai 0,005 BPC (validasi tengah latih). Dengan pelatihan sepanjang makalah,
@@ -122,7 +129,7 @@ dan BPC bergantung pada bahasa. Yang bisa dibandingkan adalah **polanya**.
 | Pola | Makalah (Tabel 1, Gambar 3, Gambar 5) | Proyek ini |
 |---|---|---|
 | Dinamis mengungguli vanilla | Ya, di semua dataset untuk metode terbaik | Ya (Unigram, Gumbel, p < 0,05) |
-| Dinamis mengungguli fixed pada SF sebanding | Ya | Ya |
+| Dinamis mengungguli fixed pada SF sebanding | Ya | Ya, 0,025 sampai 0,028 BPC atas fixed SF 5 (p ≤ 0,006) |
 | Metode terbaik | Unigram dan whitespace di Inggris, bervariasi per bahasa | Unigram, whitespace, dan Gumbel setara |
 | Gumbel kurang stabil | Ya | Belum terlihat (simpangan baku setara whitespace dan vanilla) |
 | Fixed SF 2 vs vanilla | Lebih baik di wiki40b en dan vi, lebih buruk di text8, fi, he | Lebih baik (p = 0,025), seperti wiki40b en dan vi |
@@ -151,6 +158,7 @@ Bagian ini sengaja dicatat karena prosesnya sama pentingnya dengan hasilnya.
 | Tahap 1 (text8, sebagian di L4) | sekitar 6 jam | sekitar 12 |
 | Tahap 2 dan 3 (wiki40b-id, A100) | sekitar 14,5 jam | sekitar 98 |
 | Seed 2 dan 3 entropy, whitespace, fixed (A100) | sekitar 6 jam | sekitar 41 |
+| Fixed SF 5, 3 seed (A100) | sekitar 2,7 jam | sekitar 18 |
 
 Dengan tarif A100 6,73 unit per jam, satu langkah hourglass makan 0,40 unit per 1.000
 langkah. Di L4 angkanya 0,44, lebih lambat dan sedikit lebih mahal per langkah.
@@ -162,5 +170,4 @@ langkah. Di L4 angkanya 0,44, lebih lambat dan sedikit lebih mahal per langkah.
 - Uji-t dengan 3 seed hanya punya 2 derajat kebebasan, jadi kekuatan ujinya rendah.
   Makalah memakai desain yang sama.
 - Satu ukuran model, satu α, dan satu V. Makalah menyapu V dan α untuk Gambar 3.
-- Fixed hanya dilatih pada SF 2. Perbandingan dengan fixed pada SF yang sama dengan
-  varian dinamis (sekitar 5) belum dilakukan.
+- Fixed dilatih pada SF 2 dan 5, tidak pada SF lain. Makalah menyapu SF fixed lebih luas.

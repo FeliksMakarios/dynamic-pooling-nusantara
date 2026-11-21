@@ -6,8 +6,8 @@
 
 Reproduksi *Efficient Transformers with Dynamic Token Pooling*
 (Nawrot, Chorowski, Łańcucki, Ponti, ACL 2023) untuk bahasa Indonesia, lalu
-analisis di mana batas segmen yang dipelajari model jatuh pada bahasa Indonesia
-dan Batak Toba. Proyek belajar tentang *latent tokenization* dengan anggaran
+analisis di mana batas segmen yang dipelajari model jatuh pada bahasa Indonesia,
+lalu model per bahasa untuk bahasa Jawa dan Sunda. Proyek belajar tentang *latent tokenization* dengan anggaran
 satu GPU A100 di Google Colab.
 
 ## Status
@@ -15,9 +15,10 @@ satu GPU A100 di Google Colab.
 | Fase | Isi | Status |
 |---|---|---|
 | A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai |
-| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi | Tahap 1 sampai 3 selesai ([ringkasan](results/fase_b/ringkasan-fase-b.md)), seed tambahan berjalan |
-| C | Batas segmen Gumbel dan entropy spikes vs batas kata dan imbuhan bahasa Indonesia, ditambah uji zero-shot pada bahasa daerah NusaX | Kode siap ([penjelasan](docs/05-fase-c-analisis-batas.md)), menunggu run CPU |
-| D | Model terpisah per bahasa daerah seperti desain makalah (Jawa, Sunda), shortening factor dan BPC per bahasa | Kode dan data siap ([panduan](docs/fase-d-panduan.md)) |
+| B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi ditambah fixed SF 5, masing-masing 3 seed | Selesai ([ringkasan](results/fase_b/ringkasan-fase-b.md)) |
+| C | Batas segmen Gumbel, entropy, dan predictor Unigram vs batas kata dan imbuhan bahasa Indonesia, ditambah uji zero-shot pada bahasa daerah NusaX | Selesai ([ringkasan](results/fase_c/ringkasan-fase-c.md)) |
+| D | Model terpisah untuk bahasa Jawa dan Sunda, ditambah kontrol bahasa Indonesia dengan jadwal yang sama | Selesai ([ringkasan](results/fase_d/ringkasan-fase-d.md)) |
+| | Kurva latih seluruh 42 run | [Ringkasan](results/kurva-latih/ringkasan-kurva-latih.md) |
 
 ## Hasil Fase A dalam satu paragraf
 
@@ -32,13 +33,36 @@ Indonesia. Rincian: [docs/fase-a-audit-tokenisasi.md](docs/fase-a-audit-tokenisa
 
 ## Hasil Fase B dalam satu paragraf
 
-Di wiki40b bahasa Indonesia (15.000 langkah, 3 seed), pooling dinamis berbasis
-Unigram dan Gumbel mengungguli Transformer vanilla sekitar 0,012 BPC (uji-t
-berpasangan, p < 0,05), sambil 2,1 sampai 2,2 kali lebih cepat dan memakai memori
-sekitar 40% lebih sedikit. Gumbel, yang belajar segmentasi tanpa tokenizer, tidak
-berbeda nyata dari Unigram. Rincian: [results/fase_b/ringkasan-fase-b.md](results/fase_b/ringkasan-fase-b.md).
+Di wiki40b bahasa Indonesia (15.000 langkah, 3 seed), keempat varian pooling dinamis
+mengungguli Transformer vanilla sekitar 0,009 sampai 0,012 BPC (uji-t berpasangan,
+p < 0,05), sambil 2,1 sampai 2,3 kali lebih cepat dan memakai memori sekitar 40% lebih
+sedikit. Pada SF yang sama, pooling dinamis unggul 0,025 sampai 0,028 BPC atas pooling
+tetap (fixed SF 5), yang justru lebih buruk dari vanilla. Gumbel, yang belajar
+segmentasi tanpa tokenizer, tidak berbeda nyata dari Unigram. Rincian:
+[results/fase_b/ringkasan-fase-b.md](results/fase_b/ringkasan-fase-b.md).
 
 ![Kualitas vs efisiensi](results/fase_b/figures/kualitas-vs-efisiensi.png)
+
+## Hasil Fase C dalam satu paragraf
+
+Batas entropy paling mirip morfologi: batas di dalam kata jatuh di batas imbuhan 7 kali
+lebih sering dari acak, stabil di ketiga seed. Batas Gumbel mengikuti aturan huruf yang
+berbeda di setiap seed (memotong setelah `s` atau `t`), yang sudah ditetapkan di langkah
+500, sebelum model mengenal bahasanya. Predictor Unigram nyaris hanya memotong di spasi.
+Pada uji zero-shot, predictor Unigram mewarisi premi tokenizer untuk bahasa daerah
+(Spearman ρ = 0,78 setelah panjang teks dikendalikan), sedangkan Gumbel dan entropy
+tidak. Rincian: [results/fase_c/ringkasan-fase-c.md](results/fase_c/ringkasan-fase-c.md).
+
+## Hasil Fase D dalam satu paragraf
+
+Dengan jadwal 5.000 langkah, pooling dinamis tidak unggul atas vanilla, bahkan di bahasa
+Indonesia. Kerugiannya tumbuh seiring jumlah lintasan atas korpus: +0,001 BPC di bahasa
+Indonesia (0,28 epoch), +0,019 di bahasa Jawa (1,31 epoch), +0,038 di bahasa Sunda (2,12
+epoch). Keunggulan pooling dinamis tampaknya butuh data yang cukup dan pelatihan yang
+cukup panjang, sesuatu yang belum tentu tersedia untuk bahasa daerah. Bahasa dan ukuran
+korpus masih tercampur. Rincian: [results/fase_d/ringkasan-fase-d.md](results/fase_d/ringkasan-fase-d.md).
+
+![Selisih terhadap vanilla](results/fase_d/figures/selisih-vs-vanilla.png)
 
 ## Dokumen
 
