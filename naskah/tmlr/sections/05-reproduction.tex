@@ -1,0 +1,107 @@
+\section{Reproduction Results}
+\label{sec:repro}
+
+\panduan{\textbf{Tujuan bagian ini:} menjawab Claim 1 sampai Claim 4 satu per satu. Panjang
+sekitar 2 halaman. Setiap subbagian dibuka dengan jawabannya, lalu buktinya. Ingatkan sekali
+saja bahwa angka absolut tidak sebanding dengan makalah asli (bahasa berbeda, pelatihan 13
+kali lebih pendek), dan yang dibandingkan adalah polanya.}
+
+\tulis{Satu atau dua kalimat pembuka.}
+
+\subsection{Sanity check on text8}
+\label{sec:repro-text8}
+\panduan{Satu paragraf pendek saja. Jawab: Apa tujuan uji ini (memastikan implementasi benar
+di GPU, bukan mereproduksi angka)? Apakah kriteria kewarasan lulus? (Uji kebocoran lulus,
+SF whitespace 5,83 vs makalah 5,7, SF Gumbel 4,91 mengikuti prior.) Rincian di
+Lampiran~\ref{app:text8}. Sumber: \sumber{results/fase\_b/tahap1-text8.md}.}
+\tulis{Isi subbagian ini.}
+
+\subsection{Quality: dynamic pooling against vanilla and fixed pooling}
+\label{sec:repro-quality}
+\panduan{Menjawab Claim 1 dan Claim 2. Jawab:
+(a) Apakah keempat varian dinamis lebih baik dari vanilla? (Ya, unggul 0,009 sampai 0,012
+BPC, p kurang dari 0,05 untuk semuanya.)
+(b) Apakah lebih baik dari fixed pada SF yang sama? (Ya, unggul 0,025 sampai 0,028 BPC atas
+fixed SF 5, p paling besar 0,006. Fixed SF 5 bahkan lebih buruk dari vanilla.)
+(c) Bagaimana terhadap fixed SF 2, yang memendekkan jauh lebih sedikit? (Hanya Unigram yang
+unggul nyata, selisih 0,0018.)
+(d) Apa artinya? Hubungkan dengan Gambar 3 makalah asli: memendekkan secara buta merusak
+kualitas, memendekkan di batas yang baik memperbaikinya.
+Sumber: \sumber{results/fase\_b/tabel-wiki40b-id.md} dan
+\sumber{results/fase\_b/ringkasan-fase-b.md} bagian 4 dan 5.}
+\tulis{Isi subbagian ini.}
+
+\begin{table}[t]
+\caption{Results on wiki40b-id (mean $\pm$ standard deviation over three seeds)}
+\label{tab:main}
+\begin{center}
+\begin{tabular}{lrrrrlll}
+\toprule
+\textbf{Variant} & \textbf{BPC} & \textbf{SF} & \textbf{ms/step} & \textbf{Mem.} & \textbf{vs vanilla} & \textbf{vs fixed 2} & \textbf{vs fixed 5} \\
+\midrule
+Vanilla      & \tulis{} & & & & & & \\
+Fixed (SF 2) & \tulis{} & & & & & & \\
+Fixed (SF 5) & \tulis{} & & & & & & \\
+Whitespace   & \tulis{} & & & & & & \\
+Unigram      & \tulis{} & & & & & & \\
+Entropy      & \tulis{} & & & & & & \\
+Gumbel       & \tulis{} & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\panduan{Angka tabel ini sebaiknya dibuat otomatis dari \sumber{results/fase\_b/runs-wiki40b-id.csv}
+supaya tidak ada salah salin. Kolom ``vs'' berisi selisih BPC dan nilai p. Jelaskan arti
+tanda dan bintang di keterangan tabel.}
+\end{table}
+
+\begin{figure}[t]
+\begin{center}
+\gambarsementara{Gambar 2: kualitas vs efisiensi. Versi bahasa Inggris dari
+\sumber{results/fase\_b/figures/kualitas-vs-efisiensi.png}.}
+\end{center}
+\caption{\tulis{Keterangan gambar.}}
+\label{fig:quality-efficiency}
+\end{figure}
+
+\subsection{Efficiency: speed and memory}
+\label{sec:repro-efficiency}
+\panduan{Menjawab Claim 3. Jawab: Seberapa cepat varian dinamis dibanding vanilla? (2,1
+sampai 2,3 kali, makalah sekitar 2,5 kali.) Berapa penghematan memori? (39 sampai 45 persen,
+makalah 50 sampai 60 persen.) Apa penyebab yang mungkin dari selisih ini? Jangan menebak
+tanpa dasar. Kalau tidak tahu, katakan bahwa Anda tidak menyelidikinya. Apakah kecepatan
+ditentukan oleh SF dan bukan oleh jenis predictor? (Ya, lihat
+\sumber{results/kurva-latih/ringkasan-kurva-latih.md} temuan 6.)}
+\tulis{Isi subbagian ini.}
+
+\subsection{Ranking and stability of boundary predictors}
+\label{sec:repro-ranking}
+\panduan{Menjawab Claim 4. Jawab: Varian mana yang terbaik? (Unigram, whitespace, dan Gumbel
+setara, tidak ada beda nyata, p 0,79 sampai 0,87.) Apakah Gumbel kurang stabil? (Simpangan
+baku BPC Gumbel 0,0031, hampir sama dengan whitespace 0,0028 dan vanilla 0,0025, padahal
+batas keduanya tidak dipelajari.) Tambahkan satu kalimat yang mengarah ke
+Bagian~\ref{sec:boundaries}: BPC Gumbel stabil, tetapi segmentasinya berbeda di setiap seed.
+Sebutkan juga bahwa whitespace tidak dirugikan di bahasa Indonesia, berbeda dengan
+Finlandia di makalah asli.}
+\tulis{Isi subbagian ini.}
+
+\subsection{Summary of claims}
+\label{sec:repro-summary}
+\panduan{Satu kalimat pengantar, lalu Tabel~\ref{tab:verdict}. Pilih putusan dari tiga
+kategori dan pakai secara konsisten: Reproduced, Partially reproduced, Not reproduced.}
+
+\begin{table}[t]
+\caption{Summary of the reproduced claims}
+\label{tab:verdict}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Claim} & \textbf{Verdict} & \textbf{Evidence} \\
+\midrule
+Claim 1 & \tulis{} & \tulis{} \\
+Claim 2 & \tulis{} & \tulis{} \\
+Claim 3 & \tulis{} & \tulis{} \\
+Claim 4 & \tulis{} & \tulis{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

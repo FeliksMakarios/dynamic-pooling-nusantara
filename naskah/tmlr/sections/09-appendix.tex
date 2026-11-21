@@ -1,0 +1,76 @@
+\panduan{\textbf{Lampiran.} TMLR membolehkan lampiran setelah daftar pustaka di PDF yang sama.
+Reviewer tidak wajib membacanya, jadi semua yang dibutuhkan untuk menilai klaim utama harus
+ada di naskah utama. Lampiran berisi rincian, tabel lengkap, dan contoh. Lampiran tidak
+dihitung dalam batas 12 halaman. Setiap lampiran sebaiknya dibuka dengan satu atau dua
+kalimat yang menjelaskan isinya, lalu tabel atau gambar.}
+
+\section{Hyperparameters}
+\label{app:hparams}
+\panduan{Tabel lengkap hiperparameter untuk wiki40b-id (15.000 langkah), text8 dan Fase D
+(5.000 langkah). Ambil dari berkas YAML di \sumber{configs/}. Termasuk: ukuran model, jumlah
+lapisan, d, jumlah head, dropout, konteks, optimizer, laju belajar, warmup, jadwal, batch,
+grad\_accum, presisi, V Unigram, alpha Gumbel, jendela entropy.}
+\tulis{Tabel hiperparameter.}
+
+\section{Sanity check on text8}
+\label{app:text8}
+\panduan{Tabel hasil text8 (BPC, SF, ms per langkah, memori, GPU) dan tabel kriteria
+kewarasan. Sebutkan bahwa kecepatan text8 tidak sebanding antarvarian karena GPU berbeda.
+Sumber: \sumber{results/fase\_b/tahap1-text8.md}.}
+\tulis{Isi lampiran ini.}
+
+\section{Full results on wiki40b-id}
+\label{app:wiki40b}
+\panduan{Tabel lengkap termasuk BPC validasi dan semua uji berpasangan. Bisa juga tabel per
+seed. Sumber: \sumber{results/fase\_b/tabel-wiki40b-id.md} dan
+\sumber{results/fase\_b/runs-wiki40b-id.csv}.}
+\tulis{Isi lampiran ini.}
+
+\section{Tokenization audit}
+\label{app:tokenization}
+\panduan{Metode dan hasil Fase A: data NusaX-MT, normalisasi spasi, daftar tokenizer dengan
+revision yang dipatok, definisi parity dan excess premium, interval kepercayaan bootstrap.
+Tampilkan tabel parity terhadap bahasa Indonesia dan satu gambar. Batak Toba boleh tetap
+muncul di sini karena termasuk data audit, walaupun tidak dipakai di eksperimen latih.
+Sumber: \sumber{docs/fase-a-audit-tokenisasi.md} dan \sumber{results/fase\_a/tables.md}.}
+\tulis{Isi lampiran ini.}
+
+\section{Affix reference and manual validation}
+\label{app:affix}
+\panduan{Jelaskan cara kerja acuan imbuhan dengan tiga contoh (\textit{dikembalikan},
+\textit{keberhasilan}, \textit{mempermainkan}), aturan peluluhan, lalu ringkasan validasi
+manual: 120 kata, 115 benar, jenis kesalahan, 15 kasus peluluhan semuanya benar. Jangan
+menyalin seluruh daftar 120 kata kalau terlalu panjang, cukup ringkasan dan beberapa contoh.
+Sumber: \sumber{docs/05-fase-c-analisis-batas.md} bagian 2 dan
+\sumber{results/fase\_c/validasi-imbuhan.md}.}
+\tulis{Isi lampiran ini.}
+
+\section{Additional boundary analysis}
+\label{app:boundary}
+\panduan{Tabel recall per imbuhan, tabel huruf sebelum batas (huruf terbanyak per model dan
+rasionya terhadap sebaran huruf), dan beberapa contoh segmentasi per model. Contoh kalimat
+dari Wikipedia membawa lisensi CC BY-SA, jadi cantumkan atribusinya. Sumber:
+\sumber{results/fase\_c/per-imbuhan.csv}, \sumber{results/fase\_c/huruf-sebelum-batas.csv},
+\sumber{results/fase\_c/contoh.md}.}
+\tulis{Isi lampiran ini.}
+
+\section{Full results for Javanese and Sundanese}
+\label{app:regional}
+\panduan{Tabel penalti terhadap epoch, tabel BPC latih vs validasi, dan tabel segmentasi per
+bahasa. Sumber: \sumber{results/fase\_d/tabel-fase-d.md}.}
+\tulis{Isi lampiran ini.}
+
+\section{Compute and run durations}
+\label{app:compute}
+\panduan{Tabel per sub-fase: jumlah run, GPU, waktu latih murni, waktu dinding, perkiraan
+unit Colab. Sebutkan apa yang tidak termasuk. Sumber: \sumber{results/durasi/tabel-durasi.md}
+dan \sumber{results/durasi/ringkasan-durasi.md}.}
+\tulis{Isi lampiran ini.}
+
+\section{Licenses and code release}
+\label{app:licenses}
+\panduan{Tabel lisensi data dan tokenizer. Jelaskan bahwa repo resmi DTP tidak disalin.
+Jelaskan isi materi tambahan: kode, konfigurasi, log ringkas, dan notebook yang menjalankan
+ulang semua eksperimen. Selama review, materi tambahan harus anonim. Sumber:
+\sumber{docs/03-lisensi-data-dan-kode.md}.}
+\tulis{Isi lampiran ini.}

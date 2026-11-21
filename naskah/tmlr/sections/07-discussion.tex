@@ -1,0 +1,40 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\panduan{\textbf{Tujuan bagian ini:} menjelaskan arti hasil, bukan mengulang angka. Panjang
+sekitar 1 halaman. Hampir tidak perlu angka di sini, cukup rujuk bagian sebelumnya.}
+
+\subsection{What the results mean for Dynamic Token Pooling}
+\label{sec:discussion-meaning}
+\panduan{Tiga paragraf pendek, satu pesan per paragraf:
+(1) Klaim inti DTP berlaku untuk bahasa Indonesia, tetapi keunggulannya bergantung pada
+panjang latih dan jumlah data (Bagian~\ref{sec:dynamics} dan~\ref{sec:regional}). Apa
+artinya bagi orang yang ingin memakai DTP untuk bahasa berdaya rendah?
+(2) Kemiripan dengan morfologi dan kualitas model bahasa adalah dua hal yang berbeda
+(Bagian~\ref{sec:boundaries}). Apa artinya bagi penelitian latent tokenization yang berharap
+segmentasinya bisa ditafsirkan?
+(3) Pengawasan dari tokenizer membawa bias tokenizer (Bagian~\ref{sec:zeroshot}). Apa artinya
+bagi keadilan antarbahasa?
+Untuk setiap paragraf, tanyakan pada diri sendiri: apakah saya bisa membela kalimat ini di
+depan reviewer hanya dengan bukti di naskah? Kalau tidak, lunakkan atau buang.}
+\tulis{Isi subbagian ini.}
+
+\subsection{What was easy and what was difficult}
+\label{sec:discussion-easy-hard}
+\panduan{Bagian ini lazim di makalah reproduksi dan sangat berguna bagi pembaca yang ingin
+mengulang. Jawab: Apa yang mudah? (Makalah cukup rinci untuk menulis ulang arsitektur.) Apa
+yang sulit? Pilih yang paling bermanfaat bagi pembaca:
+(a) bug gradien upsampling: keluaran maju sama persis dengan kode resmi, tetapi gradien ke
+batas berbeda, sehingga SF Gumbel melonjak antara 1,3 dan 2048. Pelajarannya: uji kebocoran
+hanya memeriksa keluaran maju, bukan gradien.
+(b) teks wiki40b di HuggingFace berupa literal bytes Python yang harus didekode.
+(c) perbedaan BCE antara makalah dan kode resmi.
+Tulis dengan nada netral dan konstruktif, bukan menyalahkan penulis asli. Sumber:
+\sumber{results/fase\_b/ringkasan-fase-b.md} bagian 7.}
+\tulis{Isi subbagian ini.}
+
+% Opsional. Tulis HANYA bila Anda benar-benar menghubungi penulis asli.
+%\subsection{Communication with the original authors}
+%\panduan{Banyak makalah reproduksi punya bagian ini. Isinya: apakah penulis asli
+%dihubungi, apa yang ditanyakan, dan apa jawabannya. Kalau tidak ada komunikasi, hapus
+%bagian ini, jangan menulis bahwa Anda tidak menghubungi mereka.}

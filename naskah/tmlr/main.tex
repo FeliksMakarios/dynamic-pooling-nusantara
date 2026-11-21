@@ -1,0 +1,108 @@
+\documentclass[10pt]{article} % For LaTeX2e
+\usepackage{tmlr}
+% Versi review (anonim): \usepackage{tmlr}
+% Setelah diterima (camera-ready): \usepackage[accepted]{tmlr}
+% Untuk arXiv (nama penulis tampil, tanpa tulisan TMLR): \usepackage[preprint]{tmlr}
+
+% Notasi opsional dari templat resmi TMLR.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+
+% Paket tambahan untuk isi naskah. Paket ini tidak mengubah format, huruf, atau tata
+% letak yang ditetapkan tmlr.sty.
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+% ---------------------------------------------------------------------------
+% Penanda bantuan menulis. HAPUS ATAU MATIKAN SEBELUM SUBMIT.
+%
+% \panduan{...}  kotak panduan berbahasa Indonesia: apa yang harus ditulis.
+%                Ganti \panduantrue menjadi \panduanfalse untuk menyembunyikan
+%                semua panduan sekaligus.
+% \tulis{...}    penanda merah "[TULIS: ...]" di tempat yang harus Anda isi.
+%                Penanda ini SELALU tampil, supaya tidak ada yang terlewat.
+%                Sebelum submit, tidak boleh ada satu pun \tulis yang tersisa.
+% ---------------------------------------------------------------------------
+\newif\ifpanduan
+\panduantrue
+\definecolor{warnapanduan}{rgb}{0.10,0.30,0.60}
+\newcommand{\panduan}[1]{\ifpanduan{\par\small\color{warnapanduan}\textsf{\textbf{[Panduan]}} #1\par}\fi}
+\newcommand{\tulis}[1]{\textcolor{red!70!black}{\textsf{[TULIS: #1]}}}
+\newcommand{\sumber}[1]{\texttt{#1}}
+
+% Kotak pengganti gambar sampai gambar berbahasa Inggris siap.
+\newcommand{\gambarsementara}[1]{\fbox{\parbox[c][4cm][c]{0.8\linewidth}{\centering\small #1}}}
+
+\title{Dynamic Token Pooling Revisited: Reproducibility, Boundary Analysis, and Data Regimes in Indonesian, Javanese, and Sundanese%
+\thanks{\tulis{Pernyataan penggunaan AI, wajib menurut FAQ TMLR. Lihat panduan di bawah abstrak.}}}
+
+% Nama penulis TIDAK tampil selama tmlr dipakai tanpa opsi [accepted] atau [preprint].
+% Naskah yang tidak anonim ditolak tanpa review. Isi bagian ini dengan benar, tetapi
+% jangan mengganti opsi paket sebelum naskah diterima.
+\author{\name Nama Penulis \email alamat@email \\
+      \addr Departemen, Universitas, Negara}
+
+\def\month{MM}  % Isi bulan untuk camera-ready
+\def\year{YYYY} % Isi tahun untuk camera-ready
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}} % Isi tautan OpenReview untuk camera-ready
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\tulis{Abstrak, satu paragraf, sekitar 180 sampai 220 kata.}
+\end{abstract}
+
+\panduan{\textbf{Abstrak.} TMLR meminta abstrak berupa satu paragraf. Jawab lima pertanyaan
+ini secara berurutan, masing-masing satu atau dua kalimat:
+(1) Apa itu Dynamic Token Pooling (DTP) dan apa klaim makalah aslinya?
+(2) Apa yang Anda lakukan, untuk bahasa apa, dengan sumber daya berapa?
+(3) Apakah klaim utamanya terbukti? Sebut angka terpenting (selisih BPC terhadap vanilla
+dan terhadap fixed SF 5, serta percepatan).
+(4) Apa tiga temuan di luar reproduksi (letak batas, bias tokenizer, rezim data)?
+(5) Apa yang Anda rilis (kode, log, notebook)?
+Draf abstrak di \sumber{naskah/kerangka-tmlr.md} bagian 1 hanya contoh. Tulis ulang dengan
+kata-kata Anda sendiri. Tulis abstrak paling akhir, setelah semua bagian lain selesai.}
+
+\panduan{\textbf{Catatan kaki penggunaan AI (pada judul).} FAQ TMLR mewajibkan penulis
+menyebut penggunaan LLM dalam catatan kaki di halaman pertama. Catatan kaki ini ditaruh di
+judul lewat \texttt{\textbackslash thanks} supaya pasti muncul di halaman pertama. Isinya
+harus jujur tentang cakupan bantuan: penulisan kode latih dan analisis, laporan di repo,
+dan penyuntingan bahasa. Sebutkan juga bagaimana Anda memeriksanya (uji unit, pencocokan
+angka dengan log, validasi manual), dan bahwa pertanyaan, klaim, dan tafsiran adalah milik
+Anda. Contoh di \sumber{naskah/kerangka-tmlr.md} bagian 13. Jangan menulis nama atau
+informasi yang membuka identitas.}
+
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-scope}
+\input{sections/04-methodology}
+\input{sections/05-reproduction}
+\input{sections/06-beyond}
+\input{sections/07-discussion}
+\input{sections/08-limitations-conclusion}
+
+\subsubsection*{Broader Impact Statement}
+\panduan{TMLR mewajibkan bagian ini hanya bila karya berisiko besar menimbulkan kerugian.
+Penelitian kita berisiko rendah, jadi bagian ini opsional, tetapi pernyataan singkat tetap
+baik. Tulis 3 sampai 5 kalimat yang menjawab: Apa dampak positifnya (bahasa berdaya rendah,
+biaya tokenisasi yang tidak adil)? Data apa yang dipakai dan apakah ada data pribadi
+(Wikipedia dan NusaX yang terbuka, tidak ada data pribadi)? Adakah risiko penyalahgunaan
+(model kecil, tidak dirilis sebagai produk)? Baca Ethics Guidelines TMLR sebelum menulis.}
+\tulis{Broader impact statement, 3 sampai 5 kalimat.}
+
+% Isi dua bagian berikut HANYA setelah naskah diterima dan nama penulis dibuka.
+%\subsubsection*{Author Contributions}
+%\subsubsection*{Acknowledgments}
+
+\bibliography{main}
+\bibliographystyle{tmlr}
+
+\appendix
+\input{sections/09-appendix}
+
+\end{document}

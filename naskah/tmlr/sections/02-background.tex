@@ -1,0 +1,73 @@
+\section{Background}
+\label{sec:background}
+
+\panduan{\textbf{Tujuan bagian ini:} pembaca yang belum membaca makalah asli tetap bisa
+mengikuti seluruh naskah. Panjang sekitar 1 halaman. Jelaskan hanya yang dibutuhkan untuk
+memahami hasil. Rincian matematis boleh dirujuk ke makalah asli.}
+
+\subsection{Character-level language models and sequence length}
+\label{sec:bg-charlm}
+\panduan{Jawab dalam 3 sampai 4 kalimat: Apa itu model bahasa level karakter? Apa itu bits
+per character (BPC), dan apakah lebih kecil lebih baik? Mengapa biaya atensi naik tajam
+dengan panjang urutan? Definisikan BPC di sini karena dipakai di seluruh naskah.}
+\tulis{Isi subbagian ini.}
+
+\subsection{Hourglass Transformers and the shortening factor}
+\label{sec:bg-hourglass}
+\panduan{Jawab: Bagaimana Hourglass Transformer bekerja \citep{nawrot2022hierarchical}?
+Jelaskan susunan \texttt{[2, (8,), 2]}: 2 lapisan pada resolusi karakter, 8 lapisan pada
+urutan yang dipendekkan, lalu 2 lapisan setelah diperpanjang kembali. Definisikan shortening
+factor (SF): panjang urutan asli dibagi panjang urutan yang dipendekkan. Satu contoh angka
+membantu, misalnya SF 5 berarti rata-rata lima karakter digabung menjadi satu vektor.
+Gambar~\ref{fig:overview} bisa dirujuk di sini.}
+\tulis{Isi subbagian ini.}
+
+\begin{figure}[t]
+\begin{center}
+\gambarsementara{Gambar 1 (dibuat nanti): diagram hourglass dan contoh pemotongan satu kata
+bahasa Indonesia oleh tiap varian. Contoh nyata ada di \sumber{results/fase\_c/contoh.md}.}
+\end{center}
+\caption{\tulis{Keterangan gambar. Huruf kecil kecuali kata pertama dan nama diri, sesuai
+aturan templat. Keterangan harus bisa dipahami tanpa membaca teks utama.}}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Boundary predictors in Dynamic Token Pooling}
+\label{sec:bg-dtp}
+\panduan{Jawab: Bagaimana DTP menentukan di mana segmen berakhir? Jelaskan keenam varian dalam
+Tabel~\ref{tab:variants}, satu kalimat masing-masing. Untuk predictor yang dipelajari,
+jelaskan perbedaan pentingnya: Unigram dan entropy dilatih meniru sinyal dari luar
+(tokenizer \citep{kudo2018subword} atau lonjakan entropi), sedangkan Gumbel dipelajari dari
+loss bahasa saja dengan Gumbel-Sigmoid \citep{jang2017categorical,maddison2017concrete} dan
+prior Binomial yang mengatur jumlah batas. Sumber: \sumber{results/fase\_b/ringkasan-fase-b.md}
+bagian 1 dan \sumber{docs/04-komponen-inti.md}.}
+\tulis{Isi subbagian ini.}
+
+\begin{table}[t]
+\caption{Boundary variants compared in this study}
+\label{tab:variants}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Variant} & \textbf{How segment boundaries are chosen} \\
+\midrule
+Vanilla    & \tulis{tanpa pemendekan} \\
+Fixed      & \tulis{setiap $k$ karakter} \\
+Whitespace & \tulis{setelah spasi} \\
+Unigram    & \tulis{predictor meniru tokenizer Unigram} \\
+Entropy    & \tulis{predictor meniru lonjakan entropi} \\
+Gumbel     & \tulis{dipelajari ujung ke ujung dengan prior Binomial} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection{Tokenizer disparity across languages}
+\label{sec:bg-disparity}
+\panduan{Jawab dalam 3 sampai 5 kalimat: Apa itu tokenizer parity \citep{petrov2023tokenizer}?
+Mengapa penting untuk bahasa daerah? Apa yang ditunjukkan audit Fase A: bahasa Indonesia
+sudah hampir setara bahasa Inggris pada tokenizer modern, tetapi premi bahasa daerah terhadap
+bahasa Indonesia justru membesar. Sebutkan bahwa rincian audit ada di
+Lampiran~\ref{app:tokenization}. Subbagian ini menyiapkan pembaca untuk
+Bagian~\ref{sec:zeroshot}. Sumber: \sumber{docs/fase-a-audit-tokenisasi.md}.}
+\tulis{Isi subbagian ini.}

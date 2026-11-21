@@ -1,0 +1,58 @@
+\section{Introduction}
+\label{sec:intro}
+
+\panduan{\textbf{Tujuan bagian ini:} pembaca tahu masalahnya, apa yang Anda lakukan, dan
+apa yang mereka dapat dari makalah ini. Panjang sekitar 1 halaman, lima paragraf, lalu
+daftar kontribusi. Tulis bagian ini setelah bagian 4 sampai 6 selesai, supaya isinya
+sesuai dengan hasil.}
+
+\panduan{\textbf{Paragraf 1: masalah.} Jawab: Mengapa model bahasa level karakter atau byte
+menarik (tidak butuh tokenizer)? Apa kelemahannya (urutan panjang, mahal)? Lalu satu atau
+dua kalimat bahwa tokenizer tidak adil antarbahasa. Pakai angka dari Fase A: pada tokenizer
+modern berkosakata besar, bahasa daerah Indonesia butuh 1,2 sampai 1,7 kali lebih banyak
+token daripada bahasa Indonesia untuk kalimat yang sama (Gemma 3: Batak Toba 1,41, Madura
+1,39, Bugis 1,53). Sumber: \sumber{results/fase\_a/table\_parity\_ind.csv}. Kutip
+\citet{petrov2023tokenizer}.}
+\tulis{Paragraf 1.}
+
+\panduan{\textbf{Paragraf 2: DTP sebagai jalan tengah.} Jawab: Apa ide DTP dalam satu atau
+dua kalimat \citep{nawrot2023dynamic}? Apa yang diklaim makalah asli (lebih cepat dan lebih
+baik dari vanilla dan fixed pooling)? Bahasa apa saja yang mereka uji (Inggris, Finlandia,
+Ibrani, Vietnam)? Jangan jelaskan rinci di sini, itu tugas bagian 2.}
+\tulis{Paragraf 2.}
+
+\panduan{\textbf{Paragraf 3: celah.} Jawab: Apa yang belum diketahui? Tiga hal: (a) belum ada
+bukti untuk bahasa aglutinatif dengan imbuhan produktif seperti bahasa Indonesia, (b) belum
+jelas apakah batas yang dipelajari bermakna secara linguistik, (c) belum jelas bagaimana
+perilakunya pada bahasa berdaya rendah dengan korpus kecil.}
+\tulis{Paragraf 3.}
+
+\panduan{\textbf{Paragraf 4: yang Anda lakukan.} Jawab: Apa yang direproduksi, dengan
+anggaran apa (satu GPU A100 di Colab, sekitar 34 jam latih), lalu apa saja analisis
+tambahannya? Satu kalimat per analisis. Sebutkan bahwa kode ditulis ulang dari makalah.}
+\tulis{Paragraf 4.}
+
+\panduan{\textbf{Paragraf 5 (opsional): temuan utama dalam satu kalimat masing-masing.}
+Banyak makalah reproduksi menyebut hasil utamanya sejak awal. Ini membantu reviewer yang
+sibuk. Kalau paragraf 4 sudah cukup jelas, paragraf ini boleh digabung dengan daftar
+kontribusi.}
+\tulis{Paragraf 5, atau hapus.}
+
+\panduan{\textbf{Daftar kontribusi.} Empat butir, masing-masing satu atau dua kalimat. Setiap
+butir merujuk ke bagian tempat buktinya: reproduksi (Bagian~\ref{sec:repro}), letak batas
+(Bagian~\ref{sec:boundaries}), bias tokenizer (Bagian~\ref{sec:zeroshot}), rezim data
+(Bagian~\ref{sec:regional}). Mulai setiap butir dengan kata kerja, misalnya ``We reproduce'',
+``We analyse''. Hindari kata ``novel'' dan ``first'' kecuali Anda yakin dan bisa
+membuktikannya.}
+
+Our contributions are as follows:
+\begin{itemize}
+  \item \tulis{Kontribusi 1: reproduksi independen.}
+  \item \tulis{Kontribusi 2: analisis letak batas terhadap batas kata dan imbuhan.}
+  \item \tulis{Kontribusi 3: uji zero-shot dan bias tokenizer.}
+  \item \tulis{Kontribusi 4: model bahasa Jawa dan Sunda serta rezim data.}
+\end{itemize}
+
+\panduan{Tutup dengan satu kalimat tentang rilis kode dan log. Selama review, jangan tulis
+tautan GitHub. Tulis bahwa kode ada di materi tambahan (supplementary).}
+\tulis{Kalimat penutup tentang kode.}
