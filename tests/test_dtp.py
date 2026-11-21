@@ -306,3 +306,14 @@ def test_huruf_sebelum_hanya_batas_dalam_kata():
     b = np.zeros(len(text), dtype=np.uint8)
     b[[0, 2, 3, 4, 5]] = 1        # s|at|u| |t|iga: posisi 3 (akhir kata) dan 4 (spasi) tidak dihitung
     assert huruf_sebelum(text, b) == {"s": 1, "t": 2}
+
+
+def test_open_log_tanpa_langkah_ganda(tmp_path):
+    import json as _json
+    from dtp.train import open_log
+    p = tmp_path / "log.jsonl"
+    p.write_text("".join(_json.dumps({"type": "train", "step": s}) + "\n" for s in (100, 200, 300, 400)))
+    open_log(p, 200).close()                      # lanjut dari checkpoint langkah 200
+    assert [_json.loads(l)["step"] for l in p.read_text().splitlines()] == [100, 200]
+    open_log(p, 0).close()                        # mulai ulang tanpa checkpoint
+    assert p.read_text() == ""

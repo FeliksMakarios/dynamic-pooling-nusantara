@@ -74,6 +74,21 @@ def load_config(path: str, overrides: list[str]) -> dict:
 
 # --------------------------------------------------------------------- util
 
+def open_log(path: Path, resume_step: int):
+    """Buka log.jsonl tanpa mencatat langkah yang sama dua kali.
+
+    Mulai dari awal (tanpa checkpoint): log lama dari sesi yang terputus sebelum checkpoint
+    pertama dihapus. Lanjut dari checkpoint di langkah s: baris yang ditulis setelah s oleh
+    sesi yang terputus dibuang, karena langkah itu akan dilatih dan dicatat ulang.
+    """
+    keep = []
+    if resume_step and path.exists():
+        keep = [l for l in path.read_text().splitlines()
+                if l.strip() and json.loads(l).get("step", 0) <= resume_step]
+    path.write_text("".join(l + "\n" for l in keep))
+    return path.open("a")
+
+
 def lr_at(step: int, tc: dict) -> float:
     """Warmup linear lalu satu siklus cosine ke nol (Lampiran B)."""
     if step < tc["warmup_step"]:
@@ -202,7 +217,7 @@ def main() -> None:
                      "batch_idx": batch_idx, "best_val": best_val, "rng": rng_state(),
                      "config": cfg}, ckpt_path)
 
-    log = (out / "log.jsonl").open("a")
+    log = open_log(out / "log.jsonl", resume["step"] if resume else 0)
     model.train()
     last_ckpt = time.time()
     window = {"t": 0.0, "n": 0, "stats": {}}

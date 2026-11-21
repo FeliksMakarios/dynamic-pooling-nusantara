@@ -48,8 +48,13 @@ def from_logs(folder: Path) -> None:
     rows, ev = [], []
     for f in sorted(folder.glob("*.jsonl")):
         ds, var, seed = f.stem.rsplit("-", 2)
+        # Log lama bisa memuat langkah ganda bila sesi putus sebelum checkpoint pertama
+        # (sebelum open_log di train.py). Yang dipakai adalah catatan terakhir per langkah.
+        last = {}
         for line in f.read_text().splitlines():
             r = json.loads(line)
+            last[(r["type"], r["step"])] = r
+        for r in last.values():
             r.update(dataset=ds, varian=var, seed=int(seed[1:]))
             (rows if r["type"] == "train" else ev).append(r)
     cols = ["dataset", "varian", "seed", "step", "epoch", "lr", "gpu", "bpc", "lm_loss", "b_loss", "sf",
