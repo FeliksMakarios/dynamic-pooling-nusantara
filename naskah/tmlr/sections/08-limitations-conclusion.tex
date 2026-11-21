@@ -1,0 +1,36 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\panduan{\textbf{Tujuan bagian ini:} menyebut kelemahan sendiri sebelum reviewer menemukannya.
+Reviewer TMLR menilai apakah klaim didukung bukti, jadi batasan yang ditulis terus terang
+justru memperkuat naskah. Panjang sekitar setengah halaman. Untuk setiap batasan, tulis dalam
+satu atau dua kalimat: apa batasannya, dan bagaimana batasan itu bisa memengaruhi kesimpulan.
+Daftar yang perlu masuk:
+(1) pelatihan 15.000 langkah, sekitar 0,8 epoch, jauh lebih pendek dari 200.000 langkah, dan
+urutan metode bisa berubah dengan pelatihan lebih panjang,
+(2) 3 seed untuk wiki40b-id dan 1 seed untuk Fase D, sehingga kekuatan uji rendah,
+(3) satu ukuran model, satu alpha, satu V, dan hanya dua titik SF untuk fixed,
+(4) acuan imbuhan otomatis dengan kesalahan 4,2 persen, tidak menangani reduplikasi, kata
+majemuk, dan sisipan,
+(5) bahasa dan ukuran korpus tercampur di Fase D,
+(6) data Wikipedia bahasa daerah berbeda domain dengan wiki40b-id yang sudah disaring,
+(7) analisis letak batas hanya untuk bahasa Indonesia, dan uji zero-shot hanya seed 1.
+Sumber: bagian ``Batasan'' di setiap berkas ringkasan di \sumber{results/}.}
+
+\begin{itemize}
+  \item \tulis{Batasan 1.}
+  \item \tulis{Batasan 2.}
+  \item \tulis{Tambah butir sesuai daftar di panduan.}
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\panduan{Satu paragraf, sekitar 6 sampai 8 kalimat. Jangan ada informasi baru. Jawab:
+(1) Apa yang Anda reproduksi dan apa putusan umumnya?
+(2) Apa satu kalimat untuk setiap temuan di luar reproduksi?
+(3) Apa satu langkah lanjutan yang paling penting? (Misalnya pelatihan multibahasa supaya
+korpus bahasa daerah tidak perlu diulang, atau bahasa daerah lain seperti Batak Toba.)
+Hindari penutup yang terlalu umum seperti ``more research is needed''. Sebutkan penelitian
+lanjutan yang spesifik.}
+\tulis{Paragraf kesimpulan.}

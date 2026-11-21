@@ -10,7 +10,9 @@ Berkas ini adalah peta naskah. Setiap bagian berisi:
 - poin yang harus masuk, beserta angka dan sumbernya di repo,
 - contoh kalimat bahasa Inggris dalam gaya yang akan dipakai.
 
-Naskahnya sendiri nanti ditulis dalam bahasa Inggris dengan templat LaTeX TMLR.
+Naskahnya sendiri ditulis dalam bahasa Inggris dengan templat LaTeX TMLR di
+[`tmlr/`](tmlr/). Di sana sudah ada subbab, sub-subbab, dan panduan apa yang harus ditulis
+di setiap bagian (lihat [`tmlr/README.md`](tmlr/README.md)).
 
 ---
 

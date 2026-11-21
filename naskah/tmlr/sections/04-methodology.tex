@@ -1,0 +1,144 @@
+\section{Methodology}
+\label{sec:method}
+
+\panduan{\textbf{Tujuan bagian ini:} pembaca lain bisa mengulang eksperimen Anda hanya dari
+naskah dan lampiran. Panjang sekitar 2 halaman. Tulis dengan bentuk lampau atau kini secara
+konsisten (``We trained'' atau ``We train''), jangan dicampur.}
+
+\subsection{Implementation}
+\label{sec:method-impl}
+\panduan{Jawab: Bagaimana kode dibuat? Kode ditulis ulang dari deskripsi makalah. Repo resmi
+tidak punya berkas LICENSE, jadi hanya dibaca untuk memeriksa rincian, tidak disalin
+(\sumber{docs/03-lisensi-data-dan-kode.md}). Apa perbedaan sengaja dari kode resmi? (BCE
+predictor dihitung pada logit sesuai makalah, bukan sigmoid dua kali seperti kode resmi.)
+Bagaimana kebenarannya diperiksa? (43 uji unit, termasuk uji kebocoran autoregresif.)
+Kerangka apa yang dipakai (PyTorch) dan atensi relatif ala Transformer-XL
+\citep{dai2019transformerxl}.}
+\tulis{Isi subbagian ini.}
+
+\subsection{Datasets}
+\label{sec:method-data}
+\panduan{Jelaskan setiap dataset dalam satu atau dua kalimat, lalu rangkum di
+Tabel~\ref{tab:data}. Sebutkan cara praproses yang penting: alfabet karakter, dekode teks
+wiki40b dari literal bytes Python, dan pembagian latih, validasi, uji. Sumber:
+\sumber{docs/03-lisensi-data-dan-kode.md}, \sumber{scripts/prepare\_*.py},
+\sumber{results/fase\_d/ringkasan-fase-d.md} bagian 1. Kutip \citet{mahoney2011text8},
+\citet{guo2020wiki40b}, \citet{winata2023nusax}.}
+\tulis{Isi subbagian ini.}
+
+\begin{table}[t]
+\caption{Datasets used in this study}
+\label{tab:data}
+\begin{center}
+\begin{tabular}{llrll}
+\toprule
+\textbf{Dataset} & \textbf{Language} & \textbf{Train size} & \textbf{Used for} & \textbf{License} \\
+\midrule
+text8              & English    & \tulis{} & \tulis{} & \tulis{} \\
+wiki40b-id         & Indonesian & \tulis{} & \tulis{} & \tulis{} \\
+Wikipedia (jv)     & Javanese   & \tulis{} & \tulis{} & \tulis{} \\
+Wikipedia (su)     & Sundanese  & \tulis{} & \tulis{} & \tulis{} \\
+NusaX-MT           & 12 languages & \tulis{} & \tulis{} & \tulis{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection{Training setup and deviations from the original study}
+\label{sec:method-setup}
+\panduan{Jelaskan pengaturan model dan latih (ukuran model sekitar 41 juta parameter, d 512,
+konteks 2048, optimizer, jadwal laju belajar, bf16, batch). Lalu buat
+Tabel~\ref{tab:deviations} yang membandingkan makalah asli dengan pengaturan Anda, dengan
+alasan setiap perbedaan dalam beberapa kata. Perbedaan terpenting: 15.000 langkah, bukan
+200.000. Katakan terus terang bahwa ini karena anggaran. Daftar lengkap hiperparameter
+masuk Lampiran~\ref{app:hparams}. Sumber: \sumber{results/fase\_b/ringkasan-fase-b.md}
+bagian 2 dan \sumber{configs/}.}
+\tulis{Isi subbagian ini.}
+
+\begin{table}[t]
+\caption{Differences between the original study and ours}
+\label{tab:deviations}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Setting} & \textbf{Original} & \textbf{Ours} & \textbf{Reason} \\
+\midrule
+Training steps        & \tulis{} & \tulis{} & \tulis{} \\
+Languages             & \tulis{} & \tulis{} & \tulis{} \\
+Training characters   & \tulis{} & \tulis{} & \tulis{} \\
+Precision             & \tulis{} & \tulis{} & \tulis{} \\
+Boundary BCE          & \tulis{} & \tulis{} & \tulis{} \\
+Batch                 & \tulis{} & \tulis{} & \tulis{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection{Evaluation}
+\label{sec:method-eval}
+\panduan{Jawab: Bagaimana BPC uji dihitung (jendela geser 2048 dengan langkah 512, sehingga
+setiap karakter diprediksi dengan konteks minimal 512)? Berapa seed (3 untuk wiki40b-id,
+1 untuk text8 dan Fase D)? Uji statistik apa yang dipakai (uji-t berpasangan per seed)?
+Katakan terus terang bahwa 3 seed hanya memberi 2 derajat kebebasan, sama dengan desain
+makalah asli. Bagaimana kecepatan dan memori diukur (median ms per langkah, memori puncak
+GPU, di A100 yang sama)? Pakai kata ``significant'' hanya untuk hasil uji ini.}
+\tulis{Isi subbagian ini.}
+
+\subsection{Boundary analysis}
+\label{sec:method-boundary}
+\panduan{Subbagian ini menjelaskan metode untuk Bagian~\ref{sec:beyond}. Sumber utama:
+\sumber{docs/05-fase-c-analisis-batas.md}.}
+
+\subsubsection{Extracting boundaries from a trained model}
+\panduan{Jawab: Bagaimana batas diambil dari model? (Jendela geser yang sama dengan evaluasi,
+sehingga setiap posisi dicatat sekali dengan konteks minimal 512. Batas Gumbel diambil dengan
+ambang, bukan sampel, dan keduanya hampir identik.) Teks apa yang dianalisis? (300.000
+karakter pertama data validasi wiki40b-id, 43.182 kata.)}
+\tulis{Isi subbagian ini.}
+
+\subsubsection{Affix reference}
+\panduan{Jawab: Dari mana kunci jawaban batas imbuhan? (Stemmer Sastrawi \citep{sastrawi}
+untuk menemukan kata dasar, lalu awalan dan akhiran dipecah lagi.) Bagaimana peluluhan
+ditangani (kedua posisi diterima)? Seberapa akurat acuannya? (Validasi manual 120 kata oleh
+penutur asli, 115 benar, kesalahan 4,2 persen dengan interval Wilson 95 persen 1,8 sampai
+9,4 persen, semua kesalahan berupa imbuhan palsu pada nama diri, kata asing, atau salah
+ketik.) Contoh dan rincian masuk Lampiran~\ref{app:affix}. Hati-hati: validasi dilakukan
+oleh Anda sendiri sebagai penutur asli. Tulis ``a native speaker'' tanpa menyebut bahwa itu
+penulis selama review.}
+\tulis{Isi subbagian ini.}
+
+\subsubsection{Boundary categories and affix lift}
+\panduan{Jawab: Ke kategori apa setiap batas dimasukkan (spasi, akhir kata, imbuhan, dalam
+kata)? Apa itu lift imbuhan? Tulis rumusnya: lift sama dengan porsi batas dalam kata yang
+jatuh di imbuhan dibagi peluang acak (6,8 persen posisi dalam kata adalah batas imbuhan).
+Lift 1 berarti tidak lebih baik dari acak. Rumus ini sebaiknya ditulis sebagai persamaan
+bernomor.}
+\tulis{Isi subbagian ini.}
+
+\subsubsection{Zero-shot segmentation on parallel sentences}
+\panduan{Jawab: Model apa yang dipakai (model bahasa Indonesia seed 1)? Data apa (200 kalimat
+paralel NusaX-MT, bahasa Indonesia, Inggris, dan 9 bahasa daerah)? Apa yang diukur (jumlah
+segmen relatif terhadap bahasa Indonesia, dan segmen per karakter)? Bagaimana dibandingkan
+dengan premi tokenizer (korelasi Spearman, termasuk versi yang mengendalikan panjang teks
+lewat excess premium)?}
+\tulis{Isi subbagian ini.}
+
+\subsection{Per-language models for Javanese and Sundanese}
+\label{sec:method-regional}
+\panduan{Jawab: Apa desainnya? (Model terpisah per bahasa, enam varian, seed 1, 5.000 langkah
+dengan warmup 500.) Mengapa ada run kontrol bahasa Indonesia dengan jadwal yang sama
+persis? (Untuk memisahkan efek bahasa dari efek panjang latih.) Mengapa V Unigram dan alpha
+Gumbel dibuat sama untuk semua bahasa? Sebutkan berapa epoch yang dilalui tiap dataset dalam
+5.000 langkah (Indonesia 0,28, Jawa 1,31, Sunda 2,12). Sumber:
+\sumber{results/fase\_d/ringkasan-fase-d.md} bagian 1.}
+\tulis{Isi subbagian ini.}
+
+\subsection{Computational budget}
+\label{sec:method-compute}
+\panduan{Jawab dalam 3 sampai 4 kalimat: Berapa run, di GPU apa, berapa jam? (42 run, 40 di
+A100-SXM4-40GB dan 2 di L4, waktu latih murni 33 jam 38 menit, waktu dinding sekitar 38 jam
+40 menit.) Berapa biaya dalam unit Colab (sekitar 207)? Apa yang tidak termasuk (run yang
+dibuang, pekerjaan di CPU)? Rincian per run masuk Lampiran~\ref{app:compute}. Sumber:
+\sumber{results/durasi/ringkasan-durasi.md}. Informasi ini menunjukkan bahwa studi ini bisa
+diulang dengan anggaran kecil.}
+\tulis{Isi subbagian ini.}

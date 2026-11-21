@@ -1,0 +1,212 @@
+\section{Beyond Reproduction}
+\label{sec:beyond}
+
+\panduan{\textbf{Tujuan bagian ini:} nilai tambah naskah. Ini bagian yang paling menentukan
+apakah naskah layak mendapat sertifikasi Reproducibility. Panjang sekitar 4 halaman. Buka
+setiap subbagian dengan satu pertanyaan sederhana, jawab pertanyaan itu di kalimat pertama,
+lalu tunjukkan buktinya. Pisahkan dengan jelas antara yang Anda amati (hasil) dan dugaan
+Anda tentang penyebabnya (tafsiran). Tafsiran ditulis dengan kata seperti ``suggests'' atau
+``one possible explanation''.}
+
+\tulis{Satu atau dua kalimat pembuka yang menyebut empat pertanyaan di bagian ini.}
+
+% ---------------------------------------------------------------------------
+\subsection{When does dynamic pooling pull ahead?}
+\label{sec:dynamics}
+\panduan{Jawab: Kapan keunggulan pooling dinamis atas fixed SF 2 muncul selama pelatihan?
+(Di langkah 5.000 fixed masih terbaik, di langkah 10.000 varian dinamis menyusul, di langkah
+15.000 unggul 0,003 sampai 0,005 BPC validasi tengah latih, Unigram nyata dengan p kurang
+dari 0,05.) Apakah model sudah jenuh? (Belum. BPC masih turun sekitar 0,026 per 5.000 langkah
+terakhir, berhenti hanya karena laju belajar habis.) Apa artinya untuk perbandingan dengan
+makalah asli yang melatih 200.000 langkah? Jelaskan bahwa BPC validasi tengah latih dihitung
+pada 500 jendela pertama, jadi tidak sama dengan angka di Tabel~\ref{tab:main}.
+Sumber: \sumber{results/kurva-latih/ringkasan-kurva-latih.md} temuan 1, dan
+\sumber{results/kurva-latih/tabel-kurva.md}.}
+\tulis{Isi subbagian ini.}
+
+\begin{figure}[t]
+\begin{center}
+\gambarsementara{Gambar 3: kurva latih. Versi bahasa Inggris dari
+\sumber{results/kurva-latih/figures/kurva-latih.png}.}
+\end{center}
+\caption{\tulis{Keterangan gambar.}}
+\label{fig:curves}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Where do learned boundaries fall?}
+\label{sec:boundaries}
+\panduan{Buka dengan pertanyaan utamanya dan ringkasan jawabannya dalam dua kalimat. Lalu
+tampilkan Tabel~\ref{tab:boundaries}. Sumber utama:
+\sumber{results/fase\_c/ringkasan-fase-c.md} dan \sumber{results/fase\_c/tabel-fase-c.md}.}
+\tulis{Paragraf pembuka.}
+
+\begin{table}[t]
+\caption{Where boundaries fall on 300{,}000 characters of wiki40b-id validation text}
+\label{tab:boundaries}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Segmentation} & \textbf{SF} & \textbf{At space} & \textbf{At affix} & \textbf{Affix recall} & \textbf{Affix lift} \\
+\midrule
+Unigram tokenizer (reference) & \tulis{} & & & & \\
+Entropy (3 seeds)             & \tulis{} & & & & \\
+Gumbel seed 1                 & \tulis{} & & & & \\
+Gumbel seed 2                 & \tulis{} & & & & \\
+Gumbel seed 3                 & \tulis{} & & & & \\
+Unigram predictor (3 seeds)   & \tulis{} & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsubsection{Word boundaries}
+\panduan{Dua atau tiga kalimat saja. Semua model menandai ujung hampir setiap kata (recall
+kata 0,99 sampai 1,00). Jadi perbedaannya ada di batas di dalam kata. Kalimat ini
+menjelaskan mengapa sisa subbagian berfokus pada batas dalam kata.}
+\tulis{Isi subsubbagian ini.}
+
+\subsubsection{Entropy boundaries align with affixes}
+\panduan{Jawab: Seberapa sering batas entropy jatuh di imbuhan? (Lift 7,1, stabil di tiga
+seed.) Imbuhan mana yang tertangkap dan mana yang tidak? (\textit{ter-}, \textit{per-},
+\textit{ber-} 92 sampai 100 persen, \textit{di-} 70, \textit{meN-} 46, \textit{-nya} 63,
+\textit{ke-} 8, \textit{se-} 6.) Apa penjelasan yang masuk akal? (Successor variety
+\citep{harris1955phoneme}: setelah \textit{ter} atau \textit{di}, banyak kata dasar bisa
+menyusul, sehingga ketidakpastian naik di batas morfem.) Mengapa \textit{ke-} dan
+\textit{se-} jarang tertangkap? Tulis sebagai dugaan. Rujuk Gambar~\ref{fig:affix}.}
+\tulis{Isi subsubbagian ini.}
+
+\begin{figure}[t]
+\begin{center}
+\gambarsementara{Gambar 4: recall per imbuhan. Versi bahasa Inggris dari
+\sumber{results/fase\_c/figures/recall-per-imbuhan.png}.}
+\end{center}
+\caption{\tulis{Keterangan gambar.}}
+\label{fig:affix}
+\end{figure}
+
+\subsubsection{Gumbel boundaries follow seed-specific letter rules}
+\panduan{Jawab: Di mana batas dalam kata Gumbel jatuh? (Seed 1: 65 persen setelah huruf
+\textit{s}, 12,8 kali lebih sering dari sebaran huruf. Seed 3: 77 persen setelah \textit{t},
+14,6 kali. Seed 2 campuran.) Berikan dua atau tiga contoh segmentasi. Mengapa ini terjadi?
+(Prior meminta sekitar 20 persen posisi menjadi batas, spasi hanya menyumbang sekitar 14
+persen, sisanya diisi batas yang bisa diputuskan dari huruf saat ini.) Kapan aturan ini
+terbentuk? (Sudah tetap di langkah 500, ketika BPC model masih sekitar 2,6 dan loss prior
+sudah 0,002, di ketiga seed dan di ketiga bahasa Fase D.) Bandingkan dengan entropy yang SF-nya
+terus turun selama pelatihan. Sumber tambahan: \sumber{results/fase\_c/huruf-sebelum-batas.csv}
+dan \sumber{results/kurva-latih/ringkasan-kurva-latih.md} temuan 3 dan 4.}
+\tulis{Isi subsubbagian ini.}
+
+\subsubsection{The Unigram predictor collapses towards whitespace}
+\panduan{Jawab: Di mana batas predictor Unigram jatuh? (88 persen di spasi, lift 1,1.) Batas
+dalam katanya muncul di mana? (Hampir hanya di nama dan kata asing.) Mengapa predictor
+melewatkan sekitar 18 persen batas tokenizer? (Predictor autoregresif tidak bisa melihat sisa
+kata, padahal segmentasi Unigram ditentukan dari kata utuh. SF predictor juga masih turun di
+akhir pelatihan.) Catat bahwa tokenizer Unigram sendiri juga lemah secara morfologis
+(lift 2,1).}
+\tulis{Isi subsubbagian ini.}
+
+\subsubsection{Does morphological alignment help language modelling?}
+\panduan{Jawab dengan hati-hati: Entropy paling morfologis tetapi BPC-nya terburuk di antara
+varian dinamis. Di antara seed Gumbel, seed dengan lift 1,0 justru BPC-nya terbaik. Ini hanya
+tiga titik, jadi jangan menyebutnya korelasi. Kesimpulan yang aman: pada skala ini, kualitas
+model tidak bergantung pada letak batas dalam kata, selama batas kata terjaga dan SF sama.}
+\tulis{Isi subsubbagian ini.}
+
+% ---------------------------------------------------------------------------
+\subsection{Do learned boundaries inherit tokenizer bias?}
+\label{sec:zeroshot}
+\panduan{Jawab:
+(a) Bagaimana predictor Unigram memecah bahasa daerah? (8 sampai 30 persen lebih banyak segmen
+dari bahasa Indonesia, urutan bahasanya mengikuti premi tokenizer Gemma 3/4 dengan Spearman
+rho 0,97, p kurang dari 0,001, 9 bahasa daerah.)
+(b) Apakah hubungan ini hanya efek panjang teks? (Tidak. Setelah dikendalikan lewat excess
+premium, rho 0,78 dengan p 0,013 untuk Gemma 3/4, 0,72 untuk XLM-R, 0,73 untuk Llama 3.)
+(c) Bagaimana Gumbel dan entropy? (Tidak berkorelasi dengan premi, nilai mutlak rho paling
+besar 0,18. Gumbel memberi jumlah segmen hampir sama untuk semua bahasa karena aturan hurufnya
+berlaku untuk teks Latin apa pun. Entropy memberi 9 sampai 15 persen segmen lebih sedikit,
+karena pada bahasa asing ketidakpastian tinggi di mana-mana sehingga jarang ada lonjakan.)
+(d) Apa artinya? Pengawasan dari tokenizer membawa bias tokenizer ke model yang tidak lagi
+memakai tokenizer.
+Sebutkan bahwa korelasi entropy dengan XLM-R pada jumlah segmen mentah (rho 0,82) hilang
+setelah panjang dikendalikan. Ini menunjukkan kejujuran analisis.
+Sumber: \sumber{results/fase\_c/ringkasan-fase-c.md} temuan 5 dan
+\sumber{results/fase\_c/zero-shot.csv}.}
+\tulis{Isi subbagian ini.}
+
+\begin{figure}[t]
+\begin{center}
+\gambarsementara{Gambar 5: segmentasi zero-shot. Versi bahasa Inggris dari
+\sumber{results/fase\_c/figures/zero-shot-segmen.png}.}
+\end{center}
+\caption{\tulis{Keterangan gambar.}}
+\label{fig:zeroshot}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Javanese and Sundanese: the role of the data regime}
+\label{sec:regional}
+\panduan{Sumber utama: \sumber{results/fase\_d/ringkasan-fase-d.md} dan
+\sumber{results/fase\_d/tabel-fase-d.md}. \textbf{Penting:} bahasa dan ukuran korpus masih
+tercampur dalam desain ini. Kalau uji potongan data bahasa Indonesia belum dijalankan,
+tulis seluruh subbagian ini sebagai temuan awal, dan jangan menyebut ukuran korpus sebagai
+penyebab yang pasti.}
+
+\subsubsection{Results}
+\panduan{Jawab: Apa hasilnya pada jadwal 5.000 langkah? (Pooling dinamis tidak unggul atas
+vanilla di ketiga bahasa. Di run kontrol bahasa Indonesia selisihnya kecil, antara minus
+0,0018 dan plus 0,0046, dan fixed SF 2 terbaik.) Ingatkan bahwa BPC antarbahasa tidak bisa
+dibandingkan langsung, hanya selisih di dalam satu bahasa. Tampilkan
+Tabel~\ref{tab:regional}.}
+\tulis{Isi subsubbagian ini.}
+
+\begin{table}[t]
+\caption{Test BPC of per-language models trained for 5{,}000 steps (one seed)}
+\label{tab:regional}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Variant} & \textbf{Indonesian (control)} & \textbf{Javanese} & \textbf{Sundanese} \\
+\midrule
+Vanilla      & \tulis{} & & \\
+Fixed (SF 2) & \tulis{} & & \\
+Whitespace   & \tulis{} & & \\
+Unigram      & \tulis{} & & \\
+Entropy      & \tulis{} & & \\
+Gumbel       & \tulis{} & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsubsection{The deficit grows with the number of passes over the corpus}
+\panduan{Jawab: Bagaimana kerugian rata-rata varian dinamis berubah menurut jumlah epoch?
+(Indonesia 0,28 epoch plus 0,001, text8 0,91 plus 0,009, Jawa 1,31 plus 0,019, Sunda 2,12
+plus 0,038.) Bagaimana dengan fixed SF 2? (Pola sama tetapi jauh lebih landai.) Sebutkan
+bahwa titik text8 hanya pendukung karena GPU berbeda dan hanya tiga varian. Rujuk
+Gambar~\ref{fig:regional}.}
+\tulis{Isi subsubbagian ini.}
+
+\begin{figure}[t]
+\begin{center}
+\gambarsementara{Gambar 6: selisih terhadap vanilla menurut epoch. Versi bahasa Inggris dari
+\sumber{results/fase\_d/figures/selisih-vs-vanilla.png}.}
+\end{center}
+\caption{\tulis{Keterangan gambar.}}
+\label{fig:regional}
+\end{figure}
+
+\subsubsection{This is not overfitting of the dynamic models}
+\panduan{Jawab: Bagaimana Anda tahu ini bukan karena model dinamis overfitting? (Di bahasa
+Sunda, varian dinamis tertinggal dari vanilla di data latih juga, plus 0,050 sampai plus 0,062,
+lebih jauh daripada di data validasi.) Apa penjelasan yang mungkin? Tulis sebagai dugaan:
+vanilla menjalankan 12 lapisan pada resolusi karakter penuh, model hourglass hanya 4, jadi
+saat korpus kecil diulang, kapasitas menghafal pola tingkat karakter lebih menentukan.}
+\tulis{Isi subsubbagian ini.}
+
+\subsubsection{Segmentation is consistent across languages}
+\panduan{Dua atau tiga kalimat, dengan angka dari ringkasan Fase D temuan 6: predictor Unigram
+melewatkan sekitar seperempat batas tokenizer di ketiga bahasa, Gumbel menetapkan
+segmentasinya di langkah 500 dengan SF sekitar 5, entropy sedikit lebih jarang di bahasa Jawa
+dan Sunda. Tabel lengkap masuk Lampiran~\ref{app:regional}.}
+\tulis{Isi subsubbagian ini.}
