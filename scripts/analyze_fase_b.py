@@ -62,7 +62,8 @@ def table(df: pd.DataFrame) -> str:
                 continue
             r = paired(df, v, ref)
             cmp.append("butuh ≥ 2 seed" if r is None else
-                       f"{fmt(r[0], 4)}, p = {fmt(r[1], 3)}{' ⋆' if r[1] < 0.05 and r[0] < 0 else ''}")
+                       f"{fmt(r[0], 4)}, {'p < 0,001' if r[1] < 0.001 else 'p = ' + fmt(r[1], 3)}"
+                       f"{' ⋆' if r[1] < 0.05 and r[0] < 0 else ''}")
         rows.append(f"| {LABEL[v]} | {n} | {ms('test_bpc')} | {ms('valid_bpc')} | "
                     f"{fmt(g.test_sf.mean(), 2)}x | {g.step_ms.mean():.0f} | "
                     f"{fmt(g.peak_mem_gb.mean(), 1)} | " + " | ".join(cmp) + " |")
@@ -88,7 +89,7 @@ def plot(df: pd.DataFrame, path: Path) -> None:
     # Label di samping titik, bukan di atas atau bawah, karena batang galat 3 seed tinggi.
     offset = {"vanilla": (9, -10, "left"), "fixed": (0, -30, "center"),
               "fixed5": (10, -8, "left"), "entropy": (-10, -8, "right"),
-              "whitespace": (10, -8, "left"), "unigram": (0, -52, "center"), "gumbel": (-10, -8, "right")}
+              "whitespace": (10, -8, "left"), "unigram": (0, -34, "center"), "gumbel": (-10, -8, "right")}
     fig, ax = plt.subplots(figsize=(8.5, 4.8), dpi=200)
     for v, r in agg.iterrows():
         color = blue if v in DYNAMIC else orange
@@ -107,7 +108,8 @@ def plot(df: pd.DataFrame, path: Path) -> None:
     ax.set_ylabel("BPC uji (lebih kecil = lebih baik)")
     ax.set_xlim(0.5, 8.7)
     lo, hi = ax.get_ylim()
-    ax.set_ylim(lo - 0.0015, hi)
+    ax.set_ylim(lo - 0.08 * (hi - lo), hi)
+    ax.yaxis.set_major_formatter(lambda v, _: fmt(v, 3))
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([], [], marker="o", ls="", color=blue, label="pooling dinamis"),
                        Line2D([], [], marker="o", ls="", color=orange, label="pembanding")],

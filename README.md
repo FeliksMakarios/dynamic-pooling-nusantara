@@ -6,23 +6,34 @@
 
 A from-scratch reproduction of *Efficient Transformers with Dynamic Token Pooling*
 (Nawrot, Chorowski, Łańcucki, Ponti, ACL 2023) on Indonesian, followed by an
-analysis of where learned segment boundaries fall in Indonesian and Toba Batak.
+analysis of where learned segment boundaries fall in Indonesian, and separate models
+for Javanese and Sundanese.
 The goal is to learn latent tokenization hands-on on a budget of one A100 GPU in
 Google Colab.
 
 ## Summary
 
-- **The paper's core claim holds for Indonesian.** On wiki40b-id, dynamic pooling
-  with Unigram or Gumbel boundaries beats a vanilla Transformer by about 0.012 bits
-  per character in every seed pair (paired t-test, p < 0.05), while training 2.1 to
-  2.2 times faster and using about 40% less memory.
-- **Segmentation learned end-to-end matches tokenizer supervision.** Gumbel, which
-  uses no tokenizer at all, is not significantly different from the
-  Unigram-supervised predictor (difference 0.0007 BPC, p = 0.79).
-- **Causal boundary prediction has a measurable cost.** The autoregressive predictor
-  trained to imitate Unigram misses about 18% of Unigram boundaries (shortening factor
-  5.99 instead of 4.91), because a split such as `pen·ukar·an` is only decidable
-  after seeing later characters.
+- **The paper's core claim holds for Indonesian.** On wiki40b-id (15,000 steps, 3
+  seeds), all four dynamic pooling variants beat a vanilla Transformer by 0.009 to
+  0.012 bits per character in every seed pair (paired t-test, p < 0.05), while
+  training 2.1 to 2.3 times faster and using about 40% less memory.
+- **At equal shortening, dynamic boundaries beat fixed ones by a wide margin.** Fixed
+  pooling at SF 5 is 0.025 to 0.028 BPC worse than every dynamic variant at a similar
+  SF (p ≤ 0.006), and even worse than vanilla.
+- **Segmentation learned end-to-end matches tokenizer supervision in quality, but not in
+  meaning.** Gumbel matches the Unigram-supervised predictor in BPC (difference 0.0007,
+  p = 0.79), yet its boundaries follow seed-specific letter rules (65% of in-word
+  boundaries after `s` in one seed, 77% after `t` in another) fixed by step 500.
+  Entropy-based boundaries fall on Indonesian affix boundaries 7 times more often than
+  chance.
+- **Tokenizer supervision carries tokenizer bias.** Zero-shot on parallel NusaX
+  sentences, the Unigram-supervised model fragments regional languages in the same
+  order as tokenizer premiums from Phase A (Spearman ρ = 0.78 after controlling for
+  length); Gumbel and entropy do not.
+- **The advantage of dynamic pooling depends on the data regime.** With a 5,000-step
+  schedule, dynamic pooling does not beat vanilla even in Indonesian, and its deficit
+  grows with the number of passes over the corpus: +0.001 BPC for Indonesian, +0.019 for
+  Javanese, +0.038 for Sundanese. Language and corpus size are still confounded.
 - **Subword tokenizers are not neutral across Indonesian languages.** Parallel
   NusaX-MT sentences are almost equally long in UTF-8 bytes across 12 languages, yet
   recent tokenizers need 1.41 to 1.49 times as many tokens for Toba Batak as for
@@ -33,9 +44,10 @@ Google Colab.
 | Phase | Content | Status |
 |---|---|---|
 | A | Tokenization cost audit on NusaX-MT (12 languages, 8 tokenizers plus raw bytes) | Done |
-| B | DTP reproduction: text8 (sanity check), then wiki40b-id with 6 configurations | Stages 1 to 3 done ([summary, in Indonesian](results/fase_b/ringkasan-fase-b.md)); extra seeds running |
-| C | Learned Gumbel and entropy boundaries vs. Indonesian word and affix boundaries, plus zero-shot tests on NusaX regional languages | Code ready ([explanation, in Indonesian](docs/05-fase-c-analisis-batas.md)); waiting for the CPU run |
-| D | Separate models per regional language as in the paper's design (Javanese, Sundanese): shortening factor and BPC per language | Code and data ready ([guide, in Indonesian](docs/fase-d-panduan.md)) |
+| B | DTP reproduction: text8 (sanity check), then wiki40b-id with 6 configurations plus fixed SF 5, 3 seeds each | Done ([summary, in Indonesian](results/fase_b/ringkasan-fase-b.md)) |
+| C | Learned Gumbel, entropy and Unigram-predictor boundaries vs. Indonesian word and affix boundaries, plus zero-shot tests on NusaX regional languages | Done ([summary, in Indonesian](results/fase_c/ringkasan-fase-c.md)) |
+| D | Separate models for Javanese and Sundanese, plus an Indonesian control on the same schedule | Done ([summary, in Indonesian](results/fase_d/ringkasan-fase-d.md)) |
+| | Training curves across all 42 runs | [Summary, in Indonesian](results/kurva-latih/ringkasan-kurva-latih.md) |
 
 ## Phase A: tokenization cost across 12 languages
 

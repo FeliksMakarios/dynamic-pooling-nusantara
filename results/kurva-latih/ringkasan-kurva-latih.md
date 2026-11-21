@@ -1,7 +1,7 @@
 # Kurva latih: apa yang terlihat dari log pelatihan
 
-Sumber: `log.jsonl` dari 27 run yang sudah selesai di `MyDrive/dtp-nusantara/runs/`
-(text8 3 run, wiki40b-id 18 run, wiki-jv 6 run), dirangkum ke [`latih.csv.gz`](latih.csv.gz)
+Sumber: `log.jsonl` dari 42 run di `MyDrive/dtp-nusantara/runs/` (text8 3 run, wiki40b-id
+21 run termasuk fixed SF 5, kontrol wiki40b-id-5k 6 run, wiki-jv 6 run, wiki-su 6 run), dirangkum ke [`latih.csv.gz`](latih.csv.gz)
 (setiap 100 langkah) dan [`evaluasi.csv`](evaluasi.csv) (BPC validasi tengah latih). Tabel
 lengkap dibuat oleh `python scripts/analyze_kurva.py` di [`tabel-kurva.md`](tabel-kurva.md).
 
@@ -30,13 +30,14 @@ Angkanya sebanding antarrun dan antarlangkah, tetapi tidak sama dengan BPC di `f
 2. **Pada jadwal latih pendek yang sudah selesai (laju belajar habis di langkah 5.000),
    vanilla menang.** Di text8 (Tahap 1), vanilla 1,484, Gumbel 1,491, whitespace 1,497. Di
    bahasa Jawa (Fase D), vanilla 1,304, fixed 1,310, lalu keempat varian dinamis 1,321
-   sampai 1,328. Polanya sama dengan temuan 1. Ini penting untuk membaca Fase D (lihat
-   [`../fase_d/catatan-awal.md`](../fase_d/catatan-awal.md)).
+   sampai 1,328. Run kontrol bahasa Indonesia dengan jadwal yang sama menunjukkan pooling
+   dinamis juga tidak unggul di sana, tetapi kerugiannya jauh lebih kecil. Pembahasannya
+   di [`../fase_d/ringkasan-fase-d.md`](../fase_d/ringkasan-fase-d.md).
 
 3. **Gumbel menetapkan segmentasinya di langkah 500 dan tidak mengubahnya lagi.** Di
    langkah 500, SF Gumbel sudah 4,99, semua spasi sudah menjadi batas (recall spasi 1,0),
    dan presisi spasinya 0,70. Tiga angka ini nyaris tidak berubah sampai langkah 15.000,
-   di ketiga seed, dan juga di bahasa Jawa. Loss prior Binomial sudah 0,002 sejak langkah
+   di ketiga seed, dan juga di bahasa Jawa, Sunda, dan run kontrol. Loss prior Binomial sudah 0,002 sejak langkah
    500, jadi tidak ada tekanan untuk memindahkan batas. Saat itu BPC model masih sekitar
    2,6. Ini menjelaskan temuan Fase C: aturan huruf `s` atau `t` dipilih sangat awal,
    sebelum model punya pengetahuan morfologi apa pun, dan pilihan itu bergantung pada seed.
@@ -62,4 +63,5 @@ Angkanya sebanding antarrun dan antarlangkah, tetapi tidak sama dengan BPC di `f
 - `text8-whitespace-s1` tidak mencatat GPU (dijalankan sebelum pencatatan GPU
   ditambahkan). Dari waktunya (828 ms per langkah) hampir pasti L4.
 - `text8-vanilla-s1` dijalankan di L4, sehingga kecepatan text8 tidak sebanding antarvarian.
-- Run Fase D bahasa Sunda belum selesai saat data diambil, jadi tidak ikut dianalisis.
+- Log `wiki-su-gumbel-s1` memuat langkah 100 sampai 700 dua kali (sesi pertama putus
+  sebelum checkpoint). Yang dipakai adalah catatan terakhir per langkah.
