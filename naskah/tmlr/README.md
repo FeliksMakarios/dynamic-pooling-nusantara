@@ -114,14 +114,16 @@ python scripts/buat_gambar_naskah.py
 
 | Berkas | Gambar | Dipakai di | Sumber |
 |---|---|---|---|
+| `figures/overview.pdf` | Skema hourglass dan contoh segmentasi nyata | Bagian 2.2 | `results/fase_c/contoh.md` |
 | `figures/quality-efficiency.pdf` | Kualitas vs efisiensi | Bagian 5.2 | `results/fase_b/runs-wiki40b-id.csv` |
 | `figures/training-curves.pdf` | Selisih terhadap fixed dan SF selama pelatihan | Bagian 6.1 | `results/kurva-latih/` |
 | `figures/affix-recall.pdf` | Recall per imbuhan | Bagian 6.2 | `results/fase_c/per-imbuhan.csv` |
 | `figures/zero-shot.pdf` | Segmentasi zero-shot vs tokenizer | Bagian 6.3 | `results/fase_c/zero-shot.csv`, `results/fase_a/` |
 | `figures/penalty-epochs.pdf` | Kerugian varian dinamis menurut epoch | Bagian 6.4 | `results/fase_d/runs-fase-d.csv` |
 
-Gambar 1 (diagram hourglass dengan contoh segmentasi) masih kotak pengganti, karena gambar
-konseptual ini perlu dirancang tersendiri.
+Gambar 1 memakai keluaran model yang nyata. Batas segmen di panel (b) dibaca langsung dari
+`results/fase_c/contoh.md`, tidak disalin dengan tangan. Frasa contohnya diatur di
+`EXAMPLE_PHRASE` dan `EXAMPLE_ROWS` di dalam skrip.
 
 ## Daftar periksa sebelum submit
 
