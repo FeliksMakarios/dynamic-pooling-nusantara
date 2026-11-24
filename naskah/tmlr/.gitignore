@@ -3,7 +3,7 @@
 *.blg
 *.log
 *.out
-*.pdf
+main.pdf
 *.synctex.gz
 *.fdb_latexmk
 *.fls

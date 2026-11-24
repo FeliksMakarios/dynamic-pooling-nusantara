@@ -26,10 +26,10 @@ Sumber: \sumber{results/kurva-latih/ringkasan-kurva-latih.md} temuan 1, dan
 
 \begin{figure}[t]
 \begin{center}
-\gambarsementara{Gambar 3: kurva latih. Versi bahasa Inggris dari
-\sumber{results/kurva-latih/figures/kurva-latih.png}.}
+\includegraphics[width=\linewidth]{figures/training-curves.pdf}
 \end{center}
 \caption{\tulis{Keterangan gambar.}}
+\panduan{Gambar dibuat oleh \sumber{scripts/buat\_gambar\_naskah.py}. Untuk keterangan gambar: Jelaskan kedua panel. (a) Selisih BPC validasi tengah latih terhadap fixed SF 2, rata-rata 3 seed, di bawah nol berarti lebih baik. Sebutkan bahwa BPC ini dihitung pada 500 jendela pertama data validasi. (b) Shortening factor selama pelatihan, rata-rata 3 seed, garis putus-putus di langkah 500.}
 \label{fig:curves}
 \end{figure}
 
@@ -68,10 +68,10 @@ menyusul, sehingga ketidakpastian naik di batas morfem.) Mengapa \textit{ke-} da
 
 \begin{figure}[t]
 \begin{center}
-\gambarsementara{Gambar 4: recall per imbuhan. Versi bahasa Inggris dari
-\sumber{results/fase\_c/figures/recall-per-imbuhan.png}.}
+\includegraphics[width=\linewidth]{figures/affix-recall.pdf}
 \end{center}
 \caption{\tulis{Keterangan gambar.}}
+\panduan{Gambar dibuat oleh \sumber{scripts/buat\_gambar\_naskah.py}. Untuk keterangan gambar: Jelaskan: setiap sel adalah recall batas imbuhan (1 berarti setiap batas imbuhan jenis itu ditandai), n adalah jumlah batas imbuhan acuan, garis memisahkan awalan dan akhiran, entropy dan predictor Unigram rata-rata 3 seed, Gumbel per seed.}
 \label{fig:affix}
 \end{figure}
 
@@ -126,10 +126,10 @@ Sumber: \sumber{results/fase\_c/ringkasan-fase-c.md} temuan 5 dan
 
 \begin{figure}[t]
 \begin{center}
-\gambarsementara{Gambar 5: segmentasi zero-shot. Versi bahasa Inggris dari
-\sumber{results/fase\_c/figures/zero-shot-segmen.png}.}
+\includegraphics[width=\linewidth]{figures/zero-shot.pdf}
 \end{center}
 \caption{\tulis{Keterangan gambar.}}
+\panduan{Gambar dibuat oleh \sumber{scripts/buat\_gambar\_naskah.py}. Untuk keterangan gambar: Jelaskan: model bahasa Indonesia seed 1, 200 kalimat paralel NusaX-MT per bahasa, nilai 1 berarti jumlah segmen sama dengan bahasa Indonesia, lingkaran kosong adalah jumlah token tokenizer Gemma 3/4 dari Fase A, bahasa diurutkan menurut premi tokenizer.}
 \label{fig:zeroshot}
 \end{figure}
 
@@ -169,10 +169,10 @@ Gambar~\ref{fig:regional}.}
 
 \begin{figure}[t]
 \begin{center}
-\gambarsementara{Gambar 6: selisih terhadap vanilla menurut epoch. Versi bahasa Inggris dari
-\sumber{results/fase\_d/figures/selisih-vs-vanilla.png}.}
+\includegraphics[width=\linewidth]{figures/penalty-epochs.pdf}
 \end{center}
 \caption{\tulis{Keterangan gambar.}}
+\panduan{Gambar dibuat oleh \sumber{scripts/buat\_gambar\_naskah.py}. Untuk keterangan gambar: Jelaskan: semua run 5.000 langkah dengan jadwal sama, seed 1, sumbu x adalah jumlah lintasan atas korpus latih, titik pudar text8 hanya Gumbel dan whitespace dari Tahap 1, dan bahasa serta ukuran korpus masih tercampur.}
 \label{fig:regional}
 \end{figure}
 

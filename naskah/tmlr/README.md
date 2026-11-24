@@ -56,7 +56,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
 Kerangka ini sudah diuji dan terkompilasi tanpa galat, tanpa rujukan yang tidak terdefinisi,
-dan tanpa baris yang melebihi lebar halaman (18 halaman termasuk lampiran, ukuran Letter).
+dan tanpa baris yang melebihi lebar halaman (19 halaman termasuk lampiran, ukuran Letter).
 
 ## Tabel dan gambar
 
@@ -101,10 +101,27 @@ Aturan pakainya:
 - Tabel 1 (enam varian), tabel data, tabel perbedaan pengaturan, dan tabel putusan per klaim
   tetap diisi manual, karena isinya kata-kata, bukan angka dari CSV.
 
-### Gambar
+### Gambar dibuat otomatis dari `results/`
 
-Gambar masih berupa kotak pengganti. Versi bahasa Inggris (label bahasa Inggris, titik
-desimal) akan dibuat dari skrip analisis dan disimpan di `figures/`.
+[`scripts/buat_gambar_naskah.py`](../../scripts/buat_gambar_naskah.py) membuat gambar berbahasa
+Inggris untuk naskah di `figures/`, dengan gaya makalah: titik desimal, tanpa judul dan catatan
+di dalam gambar (penjelasannya masuk ke caption), PDF vektor selebar teks, dan latar putih.
+Gambar berbahasa Indonesia di `results/*/figures/` tetap dipakai untuk laporan repo.
+
+```bash
+python scripts/buat_gambar_naskah.py
+```
+
+| Berkas | Gambar | Dipakai di | Sumber |
+|---|---|---|---|
+| `figures/quality-efficiency.pdf` | Kualitas vs efisiensi | Bagian 5.2 | `results/fase_b/runs-wiki40b-id.csv` |
+| `figures/training-curves.pdf` | Selisih terhadap fixed dan SF selama pelatihan | Bagian 6.1 | `results/kurva-latih/` |
+| `figures/affix-recall.pdf` | Recall per imbuhan | Bagian 6.2 | `results/fase_c/per-imbuhan.csv` |
+| `figures/zero-shot.pdf` | Segmentasi zero-shot vs tokenizer | Bagian 6.3 | `results/fase_c/zero-shot.csv`, `results/fase_a/` |
+| `figures/penalty-epochs.pdf` | Kerugian varian dinamis menurut epoch | Bagian 6.4 | `results/fase_d/runs-fase-d.csv` |
+
+Gambar 1 (diagram hourglass dengan contoh segmentasi) masih kotak pengganti, karena gambar
+konseptual ini perlu dirancang tersendiri.
 
 ## Daftar periksa sebelum submit
 
