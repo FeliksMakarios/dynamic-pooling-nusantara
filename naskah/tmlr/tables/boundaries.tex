@@ -1,0 +1,16 @@
+% Dibuat otomatis oleh scripts/buat_tabel_latex.py dari results/fase_c/ringkasan.csv.
+% Jangan diedit dengan tangan. Jalankan ulang skrip bila hasil berubah.
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Segmentation} & \textbf{SF} & \textbf{\shortstack{At space \\ (\%)}} & \textbf{\shortstack{At affix \\ (\%)}} & \textbf{\shortstack{Word \\ recall}} & \textbf{\shortstack{Affix \\ recall}} & \textbf{\shortstack{Affix \\ lift}} \\
+\midrule
+Unigram tokenizer & 5.04 & 72.6 & 4.0 & 1.000 & 0.17 & 2.11 \\
+Entropy (3 seeds) & 3.99 $\pm$ 0.01 & 56.7 $\pm$ 0.1 & 8.3 $\pm$ 0.0 & 0.993 $\pm$ 0.000 & 0.45 $\pm$ 0.00 & 7.10 $\pm$ 0.05 \\
+Gumbel seed 1 & 4.94 & 71.1 & 5.2 & 1.000 & 0.23 & 2.87 \\
+Gumbel seed 2 & 5.04 & 72.6 & 4.1 & 1.000 & 0.18 & 2.40 \\
+Gumbel seed 3 & 5.01 & 72.2 & 1.7 & 1.000 & 0.07 & 0.99 \\
+Unigram pred. (3 seeds) & 6.10 $\pm$ 0.01 & 87.7 $\pm$ 0.2 & 0.8 $\pm$ 0.0 & 1.000 $\pm$ 0.000 & 0.03 $\pm$ 0.00 & 1.07 $\pm$ 0.02 \\
+\bottomrule
+\end{tabular}

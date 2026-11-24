@@ -1,0 +1,17 @@
+% Dibuat otomatis oleh scripts/buat_tabel_latex.py dari results/fase_b/runs-wiki40b-id.csv.
+% Jangan diedit dengan tangan. Jalankan ulang skrip bila hasil berubah.
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrlll}
+\toprule
+\textbf{Variant} & \textbf{Test BPC} & \textbf{SF} & \textbf{\shortstack{ms/ \\ step}} & \textbf{\shortstack{Mem. \\ (GB)}} & \textbf{\shortstack{vs \\ Vanilla}} & \textbf{\shortstack{vs Fixed \\ (SF 2)}} & \textbf{\shortstack{vs Fixed \\ (SF 5)}} \\
+\midrule
+Vanilla & 1.1793 $\pm$ 0.0025 & 1.00 & 460 & 14.5 &  & $+0.0102$ (0.025) & $-0.0158$ (0.003)$^\star$ \\
+Fixed (SF 2) & 1.1691 $\pm$ 0.0004 & 2.00 & 274 & 8.6 & $-0.0102$ (0.025)$^\star$ &  & $-0.0261$ (0.005)$^\star$ \\
+Fixed (SF 5) & 1.1951 $\pm$ 0.0029 & 4.98 & 208 & 8.0 & $+0.0158$ (0.003) & $+0.0261$ (0.005) &  \\
+Whitespace & 1.1676 $\pm$ 0.0028 & 6.85 & 203 & 8.0 & $-0.0117$ (0.033)$^\star$ & $-0.0015$ (0.410) & $-0.0276$ (0.004)$^\star$ \\
+Unigram & \textbf{1.1672} $\pm$ 0.0007 & 5.99 & 211 & 8.3 & $-0.0121$ (0.023)$^\star$ & $-0.0018$ (0.037)$^\star$ & $-0.0279$ (0.006)$^\star$ \\
+Entropy & 1.1705 $\pm$ 0.0010 & 3.98 & 221 & 8.3 & $-0.0088$ (0.010)$^\star$ & $+0.0014$ (0.203) & $-0.0246$ (0.002)$^\star$ \\
+Gumbel & 1.1679 $\pm$ 0.0031 & 4.95 & 217 & 8.8 & $-0.0114$ (0.007)$^\star$ & $-0.0012$ (0.594) & $-0.0272$ ($<$0.001)$^\star$ \\
+\bottomrule
+\end{tabular}

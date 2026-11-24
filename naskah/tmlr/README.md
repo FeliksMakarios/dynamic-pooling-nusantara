@@ -55,15 +55,56 @@ pdfLaTeX.
 pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
-Kerangka ini sudah diuji dan terkompilasi tanpa galat dan tanpa rujukan yang tidak
-terdefinisi (14 halaman, ukuran Letter).
+Kerangka ini sudah diuji dan terkompilasi tanpa galat, tanpa rujukan yang tidak terdefinisi,
+dan tanpa baris yang melebihi lebar halaman (18 halaman termasuk lampiran, ukuran Letter).
 
 ## Tabel dan gambar
 
-- Tabel berisi kolom dan baris, angkanya belum diisi. Sebaiknya angka dibuat otomatis dari
-  CSV di `results/` supaya tidak ada salah salin.
-- Gambar masih berupa kotak pengganti. Versi bahasa Inggris (label bahasa Inggris, titik
-  desimal) akan dibuat dari skrip analisis dan disimpan di `figures/`.
+### Tabel dibuat otomatis dari `results/`
+
+Angka di tabel tidak diketik dengan tangan. Skrip
+[`scripts/buat_tabel_latex.py`](../../scripts/buat_tabel_latex.py) membaca CSV di `results/`
+dan menulis `tables/<nama>.tex`, yang berisi isi tabel saja (lingkungan `tabular`). Keterangan
+tabel (`\caption`) dan label tetap Anda tulis sendiri di berkas bagian.
+
+```bash
+python scripts/buat_tabel_latex.py
+```
+
+Untuk memeriksa apakah tabel masih sesuai dengan `results/` tanpa menulis apa pun:
+
+```bash
+python scripts/buat_tabel_latex.py --check
+```
+
+| Berkas | Tabel | Dipakai di | Sumber |
+|---|---|---|---|
+| `tables/main.tex` | Hasil utama wiki40b-id, selisih dan nilai p | Bagian 5.2 | `results/fase_b/runs-wiki40b-id.csv` |
+| `tables/boundaries.tex` | Letak batas dan lift imbuhan | Bagian 6.2 | `results/fase_c/ringkasan.csv` |
+| `tables/regional.tex` | BPC uji bahasa Indonesia (kontrol), Jawa, Sunda | Bagian 6.4 | `results/fase_d/runs-fase-d.csv` |
+| `tables/hparams.tex` | Hiperparameter | Lampiran A | `configs/`, `src/dtp/train.py`, `src/dtp/model.py` |
+| `tables/text8.tex` | Uji kewarasan text8 | Lampiran B | `results/fase_b/tahap1-text8.md`, disalin di skrip karena belum ada CSV |
+| `tables/perseed.tex` | Hasil per seed | Lampiran C | `results/fase_b/runs-wiki40b-id.csv` |
+| `tables/parity.tex` | Parity tokenizer terhadap bahasa Indonesia | Lampiran D | `results/fase_a/table_parity_ind.csv` |
+| `tables/affix.tex` | Recall per imbuhan | Lampiran F | `results/fase_c/per-imbuhan.csv` |
+| `tables/penalty.tex` | Kerugian varian dinamis menurut epoch | Lampiran G | `results/fase_d/runs-fase-d.csv` |
+| `tables/fit.tex` | BPC latih vs validasi | Lampiran G | `results/kurva-latih/` |
+| `tables/segmentation.tex` | SF per bahasa | Lampiran G | `results/fase_d/runs-fase-d.csv` |
+| `tables/compute.tex` | Waktu latih, GPU, unit Colab | Lampiran H | `results/durasi/durasi-run.csv` |
+
+Aturan pakainya:
+- **Jangan mengedit berkas di `tables/` dengan tangan.** Kalau hasil di `results/` berubah
+  (misalnya setelah seed tambahan Fase D), jalankan ulang skripnya.
+- Kalau ingin mengubah tampilan tabel (judul kolom, jumlah desimal, urutan baris), ubah
+  skripnya, bukan berkas `.tex`-nya.
+- `tests/test_tabel_latex.py` gagal bila ada tabel yang belum diperbarui.
+- Tabel 1 (enam varian), tabel data, tabel perbedaan pengaturan, dan tabel putusan per klaim
+  tetap diisi manual, karena isinya kata-kata, bukan angka dari CSV.
+
+### Gambar
+
+Gambar masih berupa kotak pengganti. Versi bahasa Inggris (label bahasa Inggris, titik
+desimal) akan dibuat dari skrip analisis dan disimpan di `figures/`.
 
 ## Daftar periksa sebelum submit
 

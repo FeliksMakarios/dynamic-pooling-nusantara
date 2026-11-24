@@ -9,22 +9,53 @@ kalimat yang menjelaskan isinya, lalu tabel atau gambar.}
 \panduan{Tabel lengkap hiperparameter untuk wiki40b-id (15.000 langkah), text8 dan Fase D
 (5.000 langkah). Ambil dari berkas YAML di \sumber{configs/}. Termasuk: ukuran model, jumlah
 lapisan, d, jumlah head, dropout, konteks, optimizer, laju belajar, warmup, jadwal, batch,
-grad\_accum, presisi, V Unigram, alpha Gumbel, jendela entropy.}
-\tulis{Tabel hiperparameter.}
+grad\_accum, presisi, V Unigram, alpha Gumbel, jendela entropy.
+Tabel di bawah dibuat otomatis dari \sumber{configs/} dan nilai bawaan di \sumber{src/dtp/train.py}
+dan \sumber{src/dtp/model.py}. Tambahkan satu atau dua kalimat yang menyebut nilai mana yang berbeda
+dari makalah asli.}
+\tulis{Satu atau dua kalimat pengantar.}
+
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel hiperparameter.}}
+\label{tab:hparams}
+\begin{center}
+\input{tables/hparams}
+\end{center}
+\end{table}
+
 
 \section{Sanity check on text8}
 \label{app:text8}
 \panduan{Tabel hasil text8 (BPC, SF, ms per langkah, memori, GPU) dan tabel kriteria
 kewarasan. Sebutkan bahwa kecepatan text8 tidak sebanding antarvarian karena GPU berbeda.
-Sumber: \sumber{results/fase\_b/tahap1-text8.md}.}
+Sumber: \sumber{results/fase\_b/tahap1-text8.md}. Angka tabel text8 disalin di dalam skrip
+dari berkas itu, karena belum ada CSV untuk text8.}
 \tulis{Isi lampiran ini.}
+
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel text8. Sebutkan bahwa GPU berbeda antarvarian.}}
+\label{tab:text8}
+\begin{center}
+\input{tables/text8}
+\end{center}
+\end{table}
+
 
 \section{Full results on wiki40b-id}
 \label{app:wiki40b}
 \panduan{Tabel lengkap termasuk BPC validasi dan semua uji berpasangan. Bisa juga tabel per
 seed. Sumber: \sumber{results/fase\_b/tabel-wiki40b-id.md} dan
 \sumber{results/fase\_b/runs-wiki40b-id.csv}.}
-\tulis{Isi lampiran ini.}
+\tulis{Satu atau dua kalimat pengantar.}
+
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel hasil per seed.}}
+\label{tab:perseed}
+\begin{center}
+\input{tables/perseed}
+\end{center}
+\end{table}
+
 
 \section{Tokenization audit}
 \label{app:tokenization}
@@ -32,8 +63,18 @@ seed. Sumber: \sumber{results/fase\_b/tabel-wiki40b-id.md} dan
 revision yang dipatok, definisi parity dan excess premium, interval kepercayaan bootstrap.
 Tampilkan tabel parity terhadap bahasa Indonesia dan satu gambar. Batak Toba boleh tetap
 muncul di sini karena termasuk data audit, walaupun tidak dipakai di eksperimen latih.
-Sumber: \sumber{docs/fase-a-audit-tokenisasi.md} dan \sumber{results/fase\_a/tables.md}.}
+Sumber: \sumber{docs/fase-a-audit-tokenisasi.md} dan \sumber{results/fase\_a/tables.md}.
+Kode bahasa di tabel mengikuti ISO 639-3. Jelaskan setiap kode di keterangan.}
 \tulis{Isi lampiran ini.}
+
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel parity terhadap bahasa Indonesia. Jelaskan kode bahasa.}}
+\label{tab:parity}
+\begin{center}
+\input{tables/parity}
+\end{center}
+\end{table}
+
 
 \section{Affix reference and manual validation}
 \label{app:affix}
@@ -54,11 +95,45 @@ dari Wikipedia membawa lisensi CC BY-SA, jadi cantumkan atribusinya. Sumber:
 \sumber{results/fase\_c/contoh.md}.}
 \tulis{Isi lampiran ini.}
 
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel recall per imbuhan. Jelaskan arti n.}}
+\label{tab:affix}
+\begin{center}
+\input{tables/affix}
+\end{center}
+\end{table}
+
+
 \section{Full results for Javanese and Sundanese}
 \label{app:regional}
 \panduan{Tabel penalti terhadap epoch, tabel BPC latih vs validasi, dan tabel segmentasi per
-bahasa. Sumber: \sumber{results/fase\_d/tabel-fase-d.md}.}
+bahasa. Sumber: \sumber{results/fase\_d/tabel-fase-d.md}. Ketiga tabel dibuat otomatis.
+BPC latih adalah rata-rata langkah 4.600 sampai 5.000 (dengan dropout), BPC validasi dihitung
+pada 500 jendela pertama di langkah 5.000. Jelaskan ini di keterangan tabel.}
 \tulis{Isi lampiran ini.}
+
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel penalti. Jelaskan tanda belati untuk text8.}}
+\label{tab:penalty}
+\begin{center}
+\input{tables/penalty}
+\end{center}
+\end{table}
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel BPC latih vs validasi.}}
+\label{tab:fit}
+\begin{center}
+\input{tables/fit}
+\end{center}
+\end{table}
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel segmentasi per bahasa.}}
+\label{tab:segmentation}
+\begin{center}
+\input{tables/segmentation}
+\end{center}
+\end{table}
+
 
 \section{Compute and run durations}
 \label{app:compute}
@@ -66,6 +141,15 @@ bahasa. Sumber: \sumber{results/fase\_d/tabel-fase-d.md}.}
 unit Colab. Sebutkan apa yang tidak termasuk. Sumber: \sumber{results/durasi/tabel-durasi.md}
 dan \sumber{results/durasi/ringkasan-durasi.md}.}
 \tulis{Isi lampiran ini.}
+
+\begin{table}[h]
+\caption{\tulis{Keterangan tabel waktu dan GPU. Jelaskan tanda dobel belati untuk L4 yang tidak tercatat.}}
+\label{tab:compute}
+\begin{center}
+\input{tables/compute}
+\end{center}
+\end{table}
+
 
 \section{Licenses and code release}
 \label{app:licenses}
