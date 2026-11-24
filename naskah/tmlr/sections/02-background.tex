@@ -24,11 +24,23 @@ Gambar~\ref{fig:overview} bisa dirujuk di sini.}
 
 \begin{figure}[t]
 \begin{center}
-\gambarsementara{Gambar 1 (dibuat nanti): diagram hourglass dan contoh pemotongan satu kata
-bahasa Indonesia oleh tiap varian. Contoh nyata ada di \sumber{results/fase\_c/contoh.md}.}
+\includegraphics[width=\linewidth]{figures/overview.pdf}
 \end{center}
 \caption{\tulis{Keterangan gambar. Huruf kecil kecuali kata pertama dan nama diri, sesuai
 aturan templat. Keterangan harus bisa dipahami tanpa membaca teks utama.}}
+\panduan{Gambar dibuat oleh \sumber{scripts/buat\_gambar\_naskah.py} dari
+\sumber{results/fase\_c/contoh.md}. Untuk keterangan gambar, jelaskan:
+(a) skema hourglass: dua lapisan pada panjang penuh, predictor batas, pooling menjadi segmen,
+delapan lapisan pada urutan sepanjang $T/\mathrm{SF}$, upsampling, dua lapisan lagi.
+(b) frasa nyata dari data validasi wiki40b-id (CC BY-SA), dipotong oleh model seed yang
+disebut. Satu kotak adalah satu kata, garis tegak menandai batas segmen di dalam kata, dan
+baris ``Affix reference'' adalah acuan Sastrawi. Sebutkan juga satu hal yang jujur: contoh
+ini hanya menampilkan batas di dalam kata, dan batas kata digambar di spasi untuk semua
+varian karena semua model menandai ujung hampir setiap kata (recall kata 0,99 sampai 1,00).
+Tunjukkan pola yang dibahas di Bagian~\ref{sec:boundaries}: entropy dekat batas imbuhan,
+Gumbel memotong setelah huruf tertentu (pada frasa ini \textit{s} dan \textit{r} di seed 1,
+\textit{t} dan \textit{r} di seed 3), dan predictor Unigram tidak memotong di dalam kata.
+Jangan menyimpulkan pola umum dari satu frasa. Angka umumnya ada di Tabel~\ref{tab:boundaries}.}
 \label{fig:overview}
 \end{figure}
 

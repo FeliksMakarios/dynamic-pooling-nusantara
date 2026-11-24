@@ -12,6 +12,7 @@ Pemakaian:
     python scripts/buat_gambar_naskah.py
 
 Keluaran (naskah/tmlr/figures/):
+    overview.pdf             Gambar 1, Bagian 2.2   (results/fase_c/contoh.md)
     quality-efficiency.pdf   Gambar 2, Bagian 5.2   (results/fase_b/runs-wiki40b-id.csv)
     training-curves.pdf      Gambar 3, Bagian 6.1   (results/kurva-latih/)
     affix-recall.pdf         Gambar 4, Bagian 6.2   (results/fase_c/per-imbuhan.csv)
@@ -227,7 +228,124 @@ def penalty_epochs() -> Path:
     return save(fig, "penalty-epochs.pdf")
 
 
-FIGURES = [quality_efficiency, training_curves, affix_recall, zero_shot, penalty_epochs]
+EXAMPLE_PHRASE = "susunan pengurus terdiri dari dua orang perwakilan"
+EXAMPLE_BLOCK = "Potongan mulai karakter 120000"
+EXAMPLE_ROWS = [  # (nama baris di contoh.md, label di gambar, warna)
+    ("morfologi", "Affix reference", MUTED),
+    ("acuan: whitespace", "Whitespace", COLOR["whitespace"]),
+    ("wiki40b-id-unigram-s1", "Unigram predictor", COLOR["unigram"]),
+    ("wiki40b-id-entropy-s1", "Entropy", COLOR["entropy"]),
+    ("wiki40b-id-gumbel-s1", "Gumbel (seed 1)", COLOR["gumbel"]),
+    ("wiki40b-id-gumbel-s3", "Gumbel (seed 3)", COLOR["gumbel"]),
+]
+
+
+def example_segments() -> dict[str, list[str]]:
+    """Segmen frasa contoh per baris, diambil dari results/fase_c/contoh.md.
+
+    contoh.md hanya menandai batas DI DALAM kata dengan |. Batas kata ditaruh di spasi
+    (spasi ikut segmen sebelumnya), sesuai recall kata 0,99 sampai 1,00 di semua model.
+    """
+    text = (RES / "fase_c" / "contoh.md").read_text()
+    block = text.split(f"## {EXAMPLE_BLOCK}", 1)[1].split("```text", 1)[1].split("```", 1)[0]
+    rows = {}
+    for line in block.strip().splitlines():
+        name, seq = line[:30].strip(), line[30:].rstrip()
+        rows[name] = seq
+    out = {}
+    for name, _, _ in EXAMPLE_ROWS:
+        seq = rows[name]
+        plain = seq.replace("|", "")
+        start = plain.index(EXAMPLE_PHRASE)
+        # Posisi batas (setelah karakter ke-i di plain).
+        cuts, i = set(), 0
+        for ch in seq:
+            if ch == "|":
+                cuts.add(i - 1)
+            else:
+                i += 1
+        segs, cur = [], ""
+        for k, ch in enumerate(EXAMPLE_PHRASE):
+            cur += ch
+            if ch == " " or (start + k) in cuts:
+                segs.append(cur)
+                cur = ""
+        if cur:
+            segs.append(cur)
+        out[name] = segs
+    return out
+
+
+def overview() -> Path:
+    from matplotlib.patches import FancyBboxPatch, Polygon
+
+    fig = plt.figure(figsize=(WIDTH, 2.9))
+    # ---------------- (a) skema hourglass
+    a = fig.add_axes((0.0, 0.0, 0.30, 1.0))
+    a.set_xlim(0, 10)
+    a.set_ylim(0, 12)
+    a.axis("off")
+    a.text(0, 11.6, "(a) Hourglass with dynamic pooling", fontsize=8.5, color=INK, va="top")
+
+    def block(y, w, label, color, h=1.15):
+        a.add_patch(FancyBboxPatch((5 - w / 2, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.25",
+                                   facecolor=color, edgecolor="none"))
+        a.text(5, y + h / 2, label, ha="center", va="center", fontsize=7.5, color=INK)
+
+    light, mid = "#e8f0fb", "#cde2fb"
+    a.text(5, 0.35, r"characters  $x_1 \ldots x_T$", ha="center", fontsize=7.5, color=INK2)
+    block(1.0, 8.4, "2 layers (full length $T$)", light)
+    block(2.75, 8.4, "boundary predictor $b_t$", "#fdeee6")
+    a.add_patch(Polygon([(0.8, 4.15), (9.2, 4.15), (7.0, 5.05), (3.0, 5.05)], closed=True,
+                        facecolor="#eeeeea", edgecolor="none"))
+    a.text(5, 4.6, "pool segments", ha="center", va="center", fontsize=7.5, color=INK)
+    block(5.25, 4.0, "8 layers", mid, h=1.6)
+    a.text(9.6, 6.05, "length\n" + r"$T/\mathrm{SF}$", ha="right", va="center", fontsize=6.5, color=MUTED)
+    a.add_patch(Polygon([(3.0, 7.05), (7.0, 7.05), (9.2, 7.95), (0.8, 7.95)], closed=True,
+                        facecolor="#eeeeea", edgecolor="none"))
+    a.text(5, 7.5, "upsample", ha="center", va="center", fontsize=7.5, color=INK)
+    block(8.15, 8.4, "2 layers (full length $T$)", light)
+    a.text(5, 9.85, "next-character prediction", ha="center", fontsize=7.5, color=INK2)
+    for y0, y1 in ((0.75, 1.0), (2.15, 2.75), (3.9, 4.15), (5.05, 5.25), (6.85, 7.05), (7.95, 8.15),
+                   (9.3, 9.75)):
+        a.annotate("", (5, y1), (5, y0), arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.6,
+                                                          shrinkA=0, shrinkB=0, mutation_scale=6))
+
+    # ---------------- (b) contoh segmentasi
+    b = fig.add_axes((0.33, 0.0, 0.67, 1.0))
+    segs = example_segments()
+    n = len(EXAMPLE_PHRASE)
+    label_w = 15.5
+    b.set_xlim(-label_w, n + 0.5)
+    rows = len(EXAMPLE_ROWS)
+    b.set_ylim(-0.6, rows + 0.9)
+    b.axis("off")
+    b.text(-label_w, rows + 0.75, "(b) Segments of the same Wikipedia phrase", fontsize=8.5, color=INK, va="top")
+    for r, (name, label, color) in enumerate(EXAMPLE_ROWS):
+        y = rows - 1 - r
+        b.text(-label_w, y, label, ha="left", va="center", fontsize=7.5, color=INK2)
+        x = 0
+        word_start = 0
+        parts = segs[name]
+        for k, seg in enumerate(parts):
+            core = seg.rstrip(" ")
+            for j, ch in enumerate(core):
+                b.text(x + j, y, ch, ha="center", va="center", fontsize=7, family="DejaVu Sans Mono", color=INK)
+            end = x + len(core)
+            if seg.endswith(" ") or k == len(parts) - 1:
+                # Satu kotak per kata, batas di dalam kata digambar sebagai garis gelap.
+                b.add_patch(FancyBboxPatch((word_start - 0.45, y - 0.33), end - word_start - 0.1, 0.66,
+                                           boxstyle="round,pad=0.0,rounding_size=0.18",
+                                           facecolor=color, alpha=0.28, edgecolor="none"))
+                word_start = x + len(seg)
+            else:
+                for y0, y1 in ((y + 0.16, y + 0.46), (y - 0.46, y - 0.16)):
+                    b.plot([end - 0.5, end - 0.5], [y0, y1], color=color, linewidth=1.8, solid_capstyle="round")
+            x += len(seg)
+    return save(fig, "overview.pdf")
+
+
+FIGURES = [overview, quality_efficiency, training_curves, affix_recall, zero_shot, penalty_epochs]
 
 
 def main() -> None:
