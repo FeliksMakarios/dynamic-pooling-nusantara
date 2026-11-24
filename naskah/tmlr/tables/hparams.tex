@@ -1,0 +1,28 @@
+% Dibuat otomatis oleh scripts/buat_tabel_latex.py dari configs/, DEFAULTS di src/dtp/train.py, dan ModelConfig di src/dtp/model.py.
+% Jangan diedit dengan tangan. Jalankan ulang skrip bila hasil berubah.
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Setting} & \textbf{wiki40b-id (15k steps)} & \textbf{5k-step runs} \\
+\midrule
+Layers (pre, shortened, post) & 2, 8, 2 (vanilla: 12, 0, 0) & same \\
+Model dimension / FFN dimension & 512 / 2048 & same \\
+Heads $\times$ head dimension & 8 $\times$ 64 & same \\
+Dropout / attention dropout & 0.1 / 0.1 & same \\
+Attention & relative (Transformer-XL) & same \\
+Context length (characters) & 2,048 & same \\
+Batch size (sequences) & 8 (2 accumulation steps) & 8 (2 accumulation steps) \\
+Training steps & 15,000 & 5,000 \\
+Warm-up steps & 1,000 & 500 \\
+Learning rate schedule & linear warm-up, cosine to zero, peak $2.5\times 10^{-4}$ & same \\
+Optimizer & Adam ($\beta_1$=0.9, $\beta_2$=0.999, $\epsilon$=$1.0\times 10^{-8}$) & same \\
+Gradient clipping / weight decay & 0.25 / 0.0 & same \\
+Precision & bf16 & same \\
+Validation every (steps) & 5,000 & 2,500 \\
+Evaluation window / stride & 2,048 / 512 & same \\
+Fixed pooling SF & 2 and 5 & 2 \\
+Unigram vocabulary size & 5,000 & same \\
+Entropy window & 2 & same \\
+Gumbel prior $\alpha$ / temperature & 0.2 / 0.5 & same \\
+\bottomrule
+\end{tabular}

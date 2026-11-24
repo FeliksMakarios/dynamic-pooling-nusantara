@@ -45,19 +45,9 @@ tampilkan Tabel~\ref{tab:boundaries}. Sumber utama:
 \caption{Where boundaries fall on 300{,}000 characters of wiki40b-id validation text}
 \label{tab:boundaries}
 \begin{center}
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Segmentation} & \textbf{SF} & \textbf{At space} & \textbf{At affix} & \textbf{Affix recall} & \textbf{Affix lift} \\
-\midrule
-Unigram tokenizer (reference) & \tulis{} & & & & \\
-Entropy (3 seeds)             & \tulis{} & & & & \\
-Gumbel seed 1                 & \tulis{} & & & & \\
-Gumbel seed 2                 & \tulis{} & & & & \\
-Gumbel seed 3                 & \tulis{} & & & & \\
-Unigram predictor (3 seeds)   & \tulis{} & & & & \\
-\bottomrule
-\end{tabular}
+\input{tables/boundaries}
 \end{center}
+\panduan{Tabel dibuat otomatis dari \sumber{results/fase\_c/ringkasan.csv}. Di keterangan, jelaskan arti kolom: persentase batas yang jatuh di spasi dan di batas imbuhan, recall kata dan recall imbuhan, serta lift (peluang acak 6,8 persen, lift 1 berarti sama dengan acak). Baris entropy dan predictor Unigram adalah rata-rata dan simpangan baku 3 seed. Gumbel ditampilkan per seed karena setiap seed berperilaku berbeda.}
 \end{table}
 
 \subsubsection{Word boundaries}
@@ -164,19 +154,9 @@ Tabel~\ref{tab:regional}.}
 \caption{Test BPC of per-language models trained for 5{,}000 steps (one seed)}
 \label{tab:regional}
 \begin{center}
-\begin{tabular}{lrrr}
-\toprule
-\textbf{Variant} & \textbf{Indonesian (control)} & \textbf{Javanese} & \textbf{Sundanese} \\
-\midrule
-Vanilla      & \tulis{} & & \\
-Fixed (SF 2) & \tulis{} & & \\
-Whitespace   & \tulis{} & & \\
-Unigram      & \tulis{} & & \\
-Entropy      & \tulis{} & & \\
-Gumbel       & \tulis{} & & \\
-\bottomrule
-\end{tabular}
+\input{tables/regional}
 \end{center}
+\panduan{Tabel dibuat otomatis dari \sumber{results/fase\_d/runs-fase-d.csv}. Di keterangan, jelaskan: angka dalam kurung adalah selisih terhadap vanilla pada bahasa yang sama (positif berarti lebih buruk), angka tebal adalah yang terbaik per bahasa, dan BPC antarbahasa tidak bisa dibandingkan langsung.}
 \end{table}
 
 \subsubsection{The deficit grows with the number of passes over the corpus}

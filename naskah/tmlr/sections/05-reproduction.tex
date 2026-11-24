@@ -35,23 +35,9 @@ Sumber: \sumber{results/fase\_b/tabel-wiki40b-id.md} dan
 \caption{Results on wiki40b-id (mean $\pm$ standard deviation over three seeds)}
 \label{tab:main}
 \begin{center}
-\begin{tabular}{lrrrrlll}
-\toprule
-\textbf{Variant} & \textbf{BPC} & \textbf{SF} & \textbf{ms/step} & \textbf{Mem.} & \textbf{vs vanilla} & \textbf{vs fixed 2} & \textbf{vs fixed 5} \\
-\midrule
-Vanilla      & \tulis{} & & & & & & \\
-Fixed (SF 2) & \tulis{} & & & & & & \\
-Fixed (SF 5) & \tulis{} & & & & & & \\
-Whitespace   & \tulis{} & & & & & & \\
-Unigram      & \tulis{} & & & & & & \\
-Entropy      & \tulis{} & & & & & & \\
-Gumbel       & \tulis{} & & & & & & \\
-\bottomrule
-\end{tabular}
+\input{tables/main}
 \end{center}
-\panduan{Angka tabel ini sebaiknya dibuat otomatis dari \sumber{results/fase\_b/runs-wiki40b-id.csv}
-supaya tidak ada salah salin. Kolom ``vs'' berisi selisih BPC dan nilai p. Jelaskan arti
-tanda dan bintang di keterangan tabel.}
+\panduan{Isi tabel dibuat otomatis oleh \sumber{scripts/buat\_tabel\_latex.py} dari \sumber{results/fase\_b/runs-wiki40b-id.csv}. Jangan mengubah angkanya di sini. Di keterangan tabel, jelaskan: rata-rata dan simpangan baku dari 3 seed, kolom ``vs berisi selisih BPC uji (negatif berarti lebih baik) dengan nilai p uji-t berpasangan di dalam kurung, bintang berarti lebih baik dengan p kurang dari 0,05, dan angka tebal adalah BPC terbaik. Sebutkan juga bahwa kecepatan dan memori diukur di A100 40GB.}
 \end{table}
 
 \begin{figure}[t]

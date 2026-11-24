@@ -1,0 +1,20 @@
+% Dibuat otomatis oleh scripts/buat_tabel_latex.py dari results/durasi/durasi-run.csv.
+% Jangan diedit dengan tangan. Jalankan ulang skrip bila hasil berubah.
+\small
+\begin{tabular}{llrlrr}
+\toprule
+\textbf{Stage} & \textbf{Content} & \textbf{Runs} & \textbf{GPU} & \textbf{\shortstack{Training \\ time}} & \textbf{\shortstack{Colab \\ units}} \\
+\midrule
+B.1 & text8 sanity check (5k steps) & 3 & A100, L4, L4$^\ddagger$ & 4h 36m & 3 \\
+B.2 & wiki40b-id, 6 variants, seed 1 (15k steps) & 6 & A100 & 6h 35m & 46 \\
+B.3 & wiki40b-id, seeds 2--3 of 3 variants & 6 & A100 & 7h 24m & 52 \\
+B.4 & wiki40b-id, seeds 2--3 of 3 other variants & 6 & A100 & 5h 50m & 40 \\
+B.5 & wiki40b-id, fixed SF 5, 3 seeds & 3 & A100 & 2h 36m & 18 \\
+C & Boundary analysis (CPU, run twice) & 2 & CPU & -- & 0 \\
+D.1 & Javanese, 6 variants (5k steps) & 6 & A100 & 2h 13m & 16 \\
+D.2 & Sundanese, 6 variants (5k steps) & 6 & A100 & 2h 13m & 16 \\
+D.3 & Indonesian control, 6 variants (5k steps) & 6 & A100 & 2h 12m & 16 \\
+\midrule
+Total &  & 42 &  & 33h 38m & 207 \\
+\bottomrule
+\end{tabular}
