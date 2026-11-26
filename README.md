@@ -43,7 +43,7 @@ Google Colab.
 
 | Phase | Content | Status |
 |---|---|---|
-| A | Tokenization cost audit on NusaX-MT (12 languages, 8 tokenizers plus raw bytes) | Done |
+| A | Tokenization cost audit on NusaX-MT (12 languages, 8 tokenizers plus raw bytes) | Done ([summary, in Indonesian](results/fase_a/ringkasan-fase-a.md)) |
 | B | DTP reproduction: text8 (sanity check), then wiki40b-id with 6 configurations plus fixed SF 5, 3 seeds each | Done ([summary, in Indonesian](results/fase_b/ringkasan-fase-b.md)) |
 | C | Learned Gumbel, entropy and Unigram-predictor boundaries vs. Indonesian word and affix boundaries, plus zero-shot tests on NusaX regional languages | Done ([summary, in Indonesian](results/fase_c/ringkasan-fase-c.md)) |
 | D | Separate models for Javanese and Sundanese, plus an Indonesian control on the same schedule | Done ([summary, in Indonesian](results/fase_d/ringkasan-fase-d.md)) |
@@ -69,7 +69,7 @@ English token count for Qwen3.5, Gemma 3/4 and mmBERT), but the larger vocabular
 benefit Indonesian almost exclusively: the gap to the regional languages widens.
 In UTF-8 bytes the same sentences differ by at most 5% from Indonesian (Toba Batak:
 1.02), which is one argument for byte-level models with learned segmentation. Full tables:
-[`results/fase_a/tables.md`](results/fase_a/tables.md).
+[`results/fase_a/tables.md`](results/fase_a/tables.md). Full summary (in Indonesian): [`results/fase_a/ringkasan-fase-a.md`](results/fase_a/ringkasan-fase-a.md).
 
 ![Token parity relative to Indonesian](results/fase_a/figures/parity_vs_ind_en.png)
 

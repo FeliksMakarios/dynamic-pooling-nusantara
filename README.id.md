@@ -14,7 +14,7 @@ satu GPU A100 di Google Colab.
 
 | Fase | Isi | Status |
 |---|---|---|
-| A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai |
+| A | Audit biaya tokenisasi pada NusaX-MT (12 bahasa, 8 tokenizer + byte) | Selesai ([ringkasan](results/fase_a/ringkasan-fase-a.md)) |
 | B | Reproduksi DTP: text8 (uji kewarasan), lalu wiki40b-id, 6 konfigurasi ditambah fixed SF 5, masing-masing 3 seed | Selesai ([ringkasan](results/fase_b/ringkasan-fase-b.md)) |
 | C | Batas segmen Gumbel, entropy, dan predictor Unigram vs batas kata dan imbuhan bahasa Indonesia, ditambah uji zero-shot pada bahasa daerah NusaX | Selesai ([ringkasan](results/fase_c/ringkasan-fase-c.md)) |
 | D | Model terpisah untuk bahasa Jawa dan Sunda, ditambah kontrol bahasa Indonesia dengan jadwal yang sama | Selesai ([ringkasan](results/fase_d/ringkasan-fase-d.md)) |
