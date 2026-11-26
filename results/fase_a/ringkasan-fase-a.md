@@ -64,10 +64,9 @@ adalah parity bahasa Indonesia terhadap bahasa Inggris.
    diverifikasi dengan membandingkan isi kosakatanya.
 
 6. **Imbuhan tidak dipotong mengikuti struktur kata.** Contohnya `mamastihon` (Batak
-   Toba, kira-kira prefiks nasal `ma(N)-`, akar serapan `pasti`, dan sufiks `-hon`)
-   dipotong `mam·ast·ih·on` oleh Gemma 4 dan `mama·sti·hon` oleh XLM-R. Contoh lain di
-   [`examples.md`](examples.md). Analisis morfologis contoh Batak Toba ini masih perlu
-   divalidasi penutur asli.
+   Toba: prefiks nasal `ma(N)-`, akar serapan `pasti`, dan sufiks `-hon`, dikonfirmasi
+   penutur asli) dipotong `mam·ast·ih·on` oleh Gemma 4 dan `mama·sti·hon` oleh XLM-R.
+   Contoh lain di [`examples.md`](examples.md).
 
 ## 4. Kaitan dengan fase lain
 

@@ -89,13 +89,12 @@ Gemma 4 [ 36] ... _mam·ast·ih·on ...     (bbc: mamastihon)
 XLM-R   [ 34] ... _mama·sti·hon ...      (bbc: mamastihon)
 ```
 
-Analisis saya (mohon dikoreksi sebagai penutur asli): `mamastihon` kemungkinan
-tersusun dari prefiks nasal `ma(N)-`, akar serapan `pasti`, dan sufiks `-hon`.
+`mamastihon` tersusun dari prefiks nasal `ma(N)-`, akar serapan `pasti`, dan sufiks
+`-hon` (dikonfirmasi penutur asli).
 Tidak ada tokenizer yang memotong mengikuti struktur itu. XLM-R kebetulan
 memisahkan `hon` di akhir.
 **Ini titik masuk Fase C**: apakah batas yang dipelajari Dynamic Token Pooling
-lebih dekat ke batas imbuhan daripada tokenizer BPE? Analisis morfologis
-contoh Batak Toba menunggu validasi penutur asli.
+lebih dekat ke batas imbuhan daripada tokenizer BPE?
 
 ## Implikasi untuk Fase B dan C
 
