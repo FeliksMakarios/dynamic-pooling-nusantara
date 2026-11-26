@@ -88,3 +88,9 @@ LANG_NAMES: dict[str, str] = {
     "min": "Minang", "bjn": "Banjar", "mad": "Madura", "ban": "Bali",
     "ace": "Aceh", "bug": "Bugis", "nij": "Ngaju", "bbc": "Batak Toba",
 }
+# Nama bahasa dalam bahasa Inggris, untuk grafik di README.md.
+LANG_NAMES_EN: dict[str, str] = {
+    "eng": "English", "ind": "Indonesian", "jav": "Javanese", "sun": "Sundanese",
+    "min": "Minang", "bjn": "Banjarese", "mad": "Madurese", "ban": "Balinese",
+    "ace": "Acehnese", "bug": "Buginese", "nij": "Ngaju", "bbc": "Toba Batak",
+}
