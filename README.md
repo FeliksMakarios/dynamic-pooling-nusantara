@@ -71,7 +71,7 @@ In UTF-8 bytes the same sentences differ by at most 5% from Indonesian (Toba Bat
 1.02), which is one argument for byte-level models with learned segmentation. Full tables:
 [`results/fase_a/tables.md`](results/fase_a/tables.md).
 
-![Token parity relative to Indonesian](results/fase_a/figures/parity_vs_ind.png)
+![Token parity relative to Indonesian](results/fase_a/figures/parity_vs_ind_en.png)
 
 ## Phase B: reproducing DTP on wiki40b-id
 
@@ -95,7 +95,7 @@ four dynamic variants are not significantly different from one another (for exam
 Unigram vs. Gumbel −0.0007, p = 0.79). Full table:
 [`results/fase_b/tabel-wiki40b-id.md`](results/fase_b/tabel-wiki40b-id.md).
 
-![Quality vs. efficiency](results/fase_b/figures/kualitas-vs-efisiensi.png)
+![Quality vs. efficiency](results/fase_b/figures/kualitas-vs-efisiensi_en.png)
 
 What carries over from the paper is the **pattern**, not the absolute numbers: the
 language differs and training is 13 times shorter.

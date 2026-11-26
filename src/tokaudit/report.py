@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from tokaudit.registry import BY_KEY, LANG_NAMES, LANGS
+from tokaudit.registry import BY_KEY, LANG_NAMES, LANG_NAMES_EN, LANGS
 
 LANG_ORDER = list(LANGS.values())
 # Gemma 3 dan Gemma 4 menghasilkan hitungan identik pada seluruh 12.000 kalimat
@@ -165,11 +165,13 @@ def _style():
     })
 
 
-def heatmap(summary: pd.DataFrame, ref: str, path: Path) -> None:
+def heatmap(summary: pd.DataFrame, ref: str, path: Path, bahasa: str = "id") -> None:
+    """Heatmap parity; bahasa "id" untuk README.id.md, "en" untuk README.md."""
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap, Normalize
 
     _style()
+    nama = LANG_NAMES_EN if bahasa == "en" else LANG_NAMES
     p = pivot(summary, f"parity_{ref}")
     vals = p.to_numpy()
     # Skala log2 simetris: 0,5x dan 2x sama jauhnya dari 1x.
@@ -180,7 +182,7 @@ def heatmap(summary: pd.DataFrame, ref: str, path: Path) -> None:
     fig, ax = plt.subplots(figsize=(10.5, 4.6), dpi=200)
     im = ax.imshow(np.log2(vals), cmap=cmap, norm=norm, aspect="auto")
     ax.set_xticks(range(len(p.columns)),
-                  [f"{c}\n{LANG_NAMES[c]}" for c in p.columns], fontsize=8.5)
+                  [f"{c}\n{nama[c]}" for c in p.columns], fontsize=8.5)
     ax.set_yticks(range(len(p.index)), p.index)
     ax.tick_params(length=0)
     for s in ax.spines.values():
@@ -196,17 +198,20 @@ def heatmap(summary: pd.DataFrame, ref: str, path: Path) -> None:
             dark = abs(np.log2(v)) > 0.55
             ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8.5,
                     color="#ffffff" if dark else INK)
-    ref_name = LANG_NAMES[ref]
-    ax.set_title(f"Parity jumlah token terhadap bahasa {ref_name} (NusaX-MT, 1000 kalimat paralel)",
-                 loc="left", fontsize=11.5, color=INK, pad=12)
+    ref_name = nama[ref]
+    judul = (f"Token count parity relative to {ref_name} (NusaX-MT, 1,000 parallel sentences)"
+             if bahasa == "en" else
+             f"Parity jumlah token terhadap bahasa {ref_name} (NusaX-MT, 1000 kalimat paralel)")
+    ax.set_title(judul, loc="left", fontsize=11.5, color=INK, pad=12)
     ticks = [0.5, 0.67, 0.8, 1.0, 1.25, 1.5, 2.0]
     cb = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.015, ticks=np.log2(ticks))
     cb.ax.set_yticklabels([f"{t:g}x" for t in ticks], fontsize=8, color=MUTED)
     cb.outline.set_visible(False)
-    fig.text(0.01, 0.01,
-             f"Merah = butuh lebih banyak token daripada bahasa {ref_name}. "
-             "Baris UTF-8 bytes menunjukkan panjang teks asli.",
-             fontsize=8, color=MUTED)
+    catatan = (f"Red = more tokens than {ref_name}. The UTF-8 bytes row shows the length of the raw text."
+               if bahasa == "en" else
+               f"Merah = butuh lebih banyak token daripada bahasa {ref_name}. "
+               "Baris UTF-8 bytes menunjukkan panjang teks asli.")
+    fig.text(0.01, 0.01, catatan, fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path)
     plt.close(fig)
@@ -255,6 +260,8 @@ def main() -> None:
     fig_dir.mkdir(exist_ok=True)
     heatmap(summary, "eng", fig_dir / "parity_vs_eng.png")
     heatmap(summary, "ind", fig_dir / "parity_vs_ind.png")
+    heatmap(summary, "eng", fig_dir / "parity_vs_eng_en.png", bahasa="en")
+    heatmap(summary, "ind", fig_dir / "parity_vs_ind_en.png", bahasa="en")
     dotplot(summary, fig_dir / "tokens_per_sentence.png")
     print(f"[report] tabel -> {out / 'tables.md'}, grafik -> {fig_dir}")
 

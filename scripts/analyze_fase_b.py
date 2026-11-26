@@ -26,8 +26,29 @@ LABEL = {"vanilla": "Vanilla", "fixed": "Fixed (SF 2)", "fixed5": "Fixed (SF 5)"
 DYNAMIC = {"whitespace", "unigram", "entropy", "gumbel"}
 
 
-def fmt(x: float, d: int = 3) -> str:
-    return f"{x:.{d}f}".replace(".", ",")
+def fmt(x: float, d: int = 3, bahasa: str = "id") -> str:
+    """Angka dengan koma desimal (id) atau titik desimal (en)."""
+    teks = f"{x:.{d}f}"
+    return teks if bahasa == "en" else teks.replace(".", ",")
+
+
+# Teks grafik dalam dua bahasa: "id" untuk README.id.md, "en" untuk README.md.
+TEKS_PLOT = {
+    "id": {"cepat": "{x}x lebih cepat", "seed": "seed",
+           "xlabel": "Shortening factor (lebih besar = urutan di blok tengah lebih pendek)",
+           "ylabel": "BPC uji (lebih kecil = lebih baik)",
+           "dinamis": "pooling dinamis", "pembanding": "pembanding",
+           "judul": "wiki40b-id, 15.000 langkah: kanan bawah = lebih efisien dan lebih baik",
+           "catatan": "Batang galat: simpangan baku antar seed. Kecepatan: ms per langkah di A100 "
+                      "dibanding vanilla."},
+    "en": {"cepat": "{x}x faster", "seed": "seeds",
+           "xlabel": "Shortening factor (higher = shorter sequence in the middle block)",
+           "ylabel": "Test BPC (lower = better)",
+           "dinamis": "dynamic pooling", "pembanding": "baseline",
+           "judul": "wiki40b-id, 15,000 steps: bottom right = more efficient and better",
+           "catatan": "Error bars: standard deviation across seeds. Speed: ms per step on an A100 "
+                      "relative to vanilla."},
+}
 
 
 def paired(df: pd.DataFrame, a: str, b: str, col: str = "test_bpc"):
@@ -70,10 +91,11 @@ def table(df: pd.DataFrame) -> str:
     return "\n".join(rows)
 
 
-def plot(df: pd.DataFrame, path: Path) -> None:
+def plot(df: pd.DataFrame, path: Path, bahasa: str = "id") -> None:
     import matplotlib as mpl
     import matplotlib.pyplot as plt
 
+    T = TEKS_PLOT[bahasa]
     surface, ink, ink2, muted, grid = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
     blue, orange = "#2a78d6", "#eb6834"      # slot 1 dan 2 palet dataviz
     mpl.rcParams.update({"figure.facecolor": surface, "axes.facecolor": surface,
@@ -96,28 +118,25 @@ def plot(df: pd.DataFrame, path: Path) -> None:
         ax.errorbar(r.sf, r.bpc, yerr=0 if np.isnan(r.sd) else r.sd, fmt="o", ms=8,
                     color=color, ecolor=color, elinewidth=1.5, capsize=3,
                     markeredgecolor=surface, markeredgewidth=1.5, zorder=3)
-        speed = "" if v == "vanilla" else f", {fmt(vanilla_ms / r.ms, 1)}x lebih cepat"
-        speed = speed.lstrip(", ")
-        seeds = "1 seed" if r.n == 1 else f"{int(r.n)} seed"
+        speed = "" if v == "vanilla" else T["cepat"].format(x=fmt(vanilla_ms / r.ms, 1, bahasa))
+        seeds = "1 seed" if r.n == 1 else f"{int(r.n)} {T['seed']}"
         dx, dy, ha = offset.get(v, (8, 4, "left"))
         detail = seeds + (f", {speed}" if speed else "")
         ax.annotate(f"{LABEL[v]}\n{detail}", (r.sf, r.bpc), xytext=(dx, dy), ha=ha,
                     textcoords="offset points", fontsize=8.5, color=ink2)
     ax.grid(axis="y", color=grid, linewidth=0.8)
-    ax.set_xlabel("Shortening factor (lebih besar = urutan di blok tengah lebih pendek)", fontsize=9)
-    ax.set_ylabel("BPC uji (lebih kecil = lebih baik)")
+    ax.set_xlabel(T["xlabel"], fontsize=9)
+    ax.set_ylabel(T["ylabel"])
     ax.set_xlim(0.5, 8.7)
     lo, hi = ax.get_ylim()
     ax.set_ylim(lo - 0.08 * (hi - lo), hi)
-    ax.yaxis.set_major_formatter(lambda v, _: fmt(v, 3))
+    ax.yaxis.set_major_formatter(lambda v, _: fmt(v, 3, bahasa))
     from matplotlib.lines import Line2D
-    ax.legend(handles=[Line2D([], [], marker="o", ls="", color=blue, label="pooling dinamis"),
-                       Line2D([], [], marker="o", ls="", color=orange, label="pembanding")],
+    ax.legend(handles=[Line2D([], [], marker="o", ls="", color=blue, label=T["dinamis"]),
+                       Line2D([], [], marker="o", ls="", color=orange, label=T["pembanding"])],
               frameon=False, fontsize=8.5, loc="upper right")
-    ax.set_title("wiki40b-id, 15.000 langkah: kanan bawah = lebih efisien dan lebih baik",
-                 loc="left", fontsize=11.5, color=ink, pad=10)
-    fig.text(0.01, 0.01, "Batang galat: simpangan baku antar seed. Kecepatan: ms per langkah di A100 "
-             "dibanding vanilla.", fontsize=8, color=muted)
+    ax.set_title(T["judul"], loc="left", fontsize=11.5, color=ink, pad=10)
+    fig.text(0.01, 0.01, T["catatan"], fontsize=8, color=muted)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path)
@@ -132,6 +151,7 @@ def main() -> None:
           "dengan p < 0,05.", "", table(df), ""]
     (ROOT / "tabel-wiki40b-id.md").write_text("\n".join(md))
     plot(df, ROOT / "figures" / "kualitas-vs-efisiensi.png")
+    plot(df, ROOT / "figures" / "kualitas-vs-efisiensi_en.png", bahasa="en")
     print("\n".join(md))
 
 
