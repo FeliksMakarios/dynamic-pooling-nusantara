@@ -34,13 +34,15 @@ Angkanya sebanding antarrun dan antarlangkah, tetapi tidak sama dengan BPC di `f
    dinamis juga tidak unggul di sana, tetapi kerugiannya jauh lebih kecil. Pembahasannya
    di [`../fase_d/ringkasan-fase-d.md`](../fase_d/ringkasan-fase-d.md).
 
-3. **Gumbel menetapkan segmentasinya di langkah 500 dan tidak mengubahnya lagi.** Di
+3. **Statistik batas Gumbel sudah stabil di langkah 500 dan nyaris tidak berubah lagi.** Di
    langkah 500, SF Gumbel sudah 4,99, semua spasi sudah menjadi batas (recall spasi 1,0),
    dan presisi spasinya 0,70. Tiga angka ini nyaris tidak berubah sampai langkah 15.000,
    di ketiga seed, dan juga di bahasa Jawa, Sunda, dan run kontrol. Loss prior Binomial sudah 0,002 sejak langkah
    500, jadi tidak ada tekanan untuk memindahkan batas. Saat itu BPC model masih sekitar
-   2,6. Ini menjelaskan temuan Fase C: aturan huruf `s` atau `t` dipilih sangat awal,
-   sebelum model punya pengetahuan morfologi apa pun, dan pilihan itu bergantung pada seed.
+   2,6. Ini penjelasan yang masuk akal untuk temuan Fase C: aturan huruf `s` atau `t`
+   kemungkinan dipilih sangat awal, sebelum model punya pengetahuan morfologi apa pun, dan
+   pilihan itu bergantung pada seed. Aturan hurufnya sendiri hanya diukur pada model akhir,
+   jadi bagian ini adalah kesimpulan dari statistik di atas, bukan pengukuran langsung.
 
 4. **Batas entropy dan Unigram terus berkembang.** SF entropy turun dari sekitar 5,0 ke
    4,1, dan presisi spasinya turun dari 0,71 ke 0,58. Model menambah batas di dalam kata

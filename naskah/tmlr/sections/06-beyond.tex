@@ -81,8 +81,10 @@ menyusul, sehingga ketidakpastian naik di batas morfem.) Mengapa \textit{ke-} da
 14,6 kali. Seed 2 campuran.) Berikan dua atau tiga contoh segmentasi. Mengapa ini terjadi?
 (Prior meminta sekitar 20 persen posisi menjadi batas, spasi hanya menyumbang sekitar 14
 persen, sisanya diisi batas yang bisa diputuskan dari huruf saat ini.) Kapan aturan ini
-terbentuk? (Sudah tetap di langkah 500, ketika BPC model masih sekitar 2,6 dan loss prior
-sudah 0,002, di ketiga seed dan di ketiga bahasa Fase D.) Bandingkan dengan entropy yang SF-nya
+terbentuk? (Statistik batasnya, yaitu SF dan presisi spasi, sudah stabil di langkah 500, ketika
+BPC model masih sekitar 2,6 dan loss prior sudah 0,002, di ketiga seed dan di ketiga bahasa
+Fase D. Aturan hurufnya sendiri hanya diukur pada model akhir, jadi tulis bahwa aturan itu
+kemungkinan sudah terbentuk sejak awal, bukan bahwa sudah terukur di langkah 500.) Bandingkan dengan entropy yang SF-nya
 terus turun selama pelatihan. Sumber tambahan: \sumber{results/fase\_c/huruf-sebelum-batas.csv}
 dan \sumber{results/kurva-latih/ringkasan-kurva-latih.md} temuan 3 dan 4.}
 \tulis{Isi subsubbagian ini.}
@@ -186,7 +188,7 @@ saat korpus kecil diulang, kapasitas menghafal pola tingkat karakter lebih menen
 
 \subsubsection{Segmentation is consistent across languages}
 \panduan{Dua atau tiga kalimat, dengan angka dari ringkasan Fase D temuan 6: predictor Unigram
-melewatkan sekitar seperempat batas tokenizer di ketiga bahasa, Gumbel menetapkan
-segmentasinya di langkah 500 dengan SF sekitar 5, entropy sedikit lebih jarang di bahasa Jawa
+melewatkan sekitar seperempat batas tokenizer di ketiga bahasa, statistik batas Gumbel stabil
+sejak langkah 500 dengan SF sekitar 5, entropy sedikit lebih jarang di bahasa Jawa
 dan Sunda. Tabel lengkap masuk Lampiran~\ref{app:regional}.}
 \tulis{Isi subsubbagian ini.}
