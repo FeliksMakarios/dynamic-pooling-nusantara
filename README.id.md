@@ -47,8 +47,10 @@ segmentasi tanpa tokenizer, tidak berbeda nyata dari Unigram. Rincian:
 
 Batas entropy paling mirip morfologi: batas di dalam kata jatuh di batas imbuhan 7 kali
 lebih sering dari acak, stabil di ketiga seed. Batas Gumbel mengikuti aturan huruf yang
-berbeda di setiap seed (memotong setelah `s` atau `t`), yang sudah ditetapkan di langkah
-500, sebelum model mengenal bahasanya. Predictor Unigram nyaris hanya memotong di spasi.
+berbeda di setiap seed (memotong setelah `s` atau `t`). Statistik batasnya (SF dan
+porsi batas di spasi) sudah stabil di langkah 500, sebelum model mengenal bahasanya.
+Aturan hurufnya sendiri hanya diukur pada model akhir. Predictor Unigram nyaris hanya
+memotong di spasi.
 Pada uji zero-shot, predictor Unigram mewarisi premi tokenizer untuk bahasa daerah
 (Spearman ρ = 0,78 setelah panjang teks dikendalikan), sedangkan Gumbel dan entropy
 tidak. Rincian: [results/fase_c/ringkasan-fase-c.md](results/fase_c/ringkasan-fase-c.md).
