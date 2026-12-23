@@ -224,7 +224,8 @@ Ini bagian nilai tambah. Setiap subbagian dibuka dengan satu pertanyaan sederhan
 - Entropy: lift 7,1, stabil di 3 seed. `ber-`, `ter-`, `per-` tertangkap 92 sampai 100%.
   Kaitkan dengan *successor variety* (Harris, 1955).
 - Gumbel: aturan huruf yang berbeda per seed (65% setelah `s` di seed 1, 77% setelah `t`
-  di seed 3). Lift 1,0 sampai 2,9. Segmentasi ini sudah tetap sejak langkah 500.
+  di seed 3). Lift 1,0 sampai 2,9. Statistik batasnya (SF dan presisi spasi) sudah stabil
+  sejak langkah 500. Aturan hurufnya hanya diukur pada model akhir.
 - Predictor Unigram: 88% batas di spasi, lift 1,1.
 - Morfologi tidak memprediksi BPC (seed Gumbel dengan lift 1,0 justru BPC terbaik).
 - **Tabel 3:** tabel hasil utama Fase C. **Gambar 4:** recall per imbuhan.
@@ -257,8 +258,8 @@ Ini bagian nilai tambah. Setiap subbagian dibuka dengan satu pertanyaan sederhan
 > Entropy boundaries look the most like morphology. Inside words, they land on an affix
 > boundary 7.1 times more often than random placement would.
 
-> Gumbel boundaries do not. Each seed settles on its own letter rule within the first 500
-> steps and keeps it until the end of training.
+> Gumbel boundaries do not. Different seeds end up with different letter rules, and their
+> boundary statistics are already stable within the first 500 steps.
 
 ---
 

@@ -63,8 +63,10 @@ ada di batas **di dalam** kata.
    **Kapan aturan ini terbentuk?** Log pelatihan menunjukkan SF Gumbel sudah 4,99 dan
    presisi spasinya 0,70 di langkah 500, lalu nyaris tidak berubah sampai langkah 15.000.
    Saat itu laju belajar masih dalam pemanasan dan BPC model masih sekitar 2,6. Jadi
-   segmentasi Gumbel ditetapkan sebelum model mengenal bahasanya, dan setelah itu loss
-   prior sudah nol (0,002) sehingga tidak ada tekanan untuk mengubahnya. Sebaliknya, SF
+   statistik batas Gumbel sudah stabil sebelum model mengenal bahasanya, dan setelah itu
+   loss prior sudah nol (0,002) sehingga tidak ada tekanan untuk mengubah batas. Aturan
+   huruf di atas hanya diukur pada model akhir. Bahwa aturan itu sudah ada di langkah 500
+   adalah kesimpulan dari statistik tersebut, bukan hasil pengukuran langsung. Sebaliknya, SF
    entropy terus turun dari 5,0 ke 4,1 seiring model belajar, sehingga batasnya ikut
    berkembang bersama pengetahuan model. Ini penjelasan yang masuk akal mengapa batas
    entropy morfologis dan batas Gumbel tidak. Rincian di

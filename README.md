@@ -23,7 +23,8 @@ Google Colab.
 - **Segmentation learned end-to-end matches tokenizer supervision in quality, but not in
   meaning.** Gumbel matches the Unigram-supervised predictor in BPC (difference 0.0007,
   p = 0.79), yet its boundaries follow seed-specific letter rules (65% of in-word
-  boundaries after `s` in one seed, 77% after `t` in another) fixed by step 500.
+  boundaries after `s` in one seed, 77% after `t` in another), and its boundary
+  statistics are already stable by step 500.
   Entropy-based boundaries fall on Indonesian affix boundaries 7 times more often than
   chance.
 - **Tokenizer supervision carries tokenizer bias.** Zero-shot on parallel NusaX
@@ -168,9 +169,13 @@ All models mark the end of almost every word; they differ inside words.
    1's word-internal boundaries fall after `s` (`s|eribu`, `mas|ing`), and 77% of seed
    3's fall after `t` (`sat|u`, `mat|ahari`). The Binomial prior asks for about 20%
    boundaries, spaces supply about 14%, and the rest is filled with boundaries that can
-   be decided from the current letter alone. The training logs show the segmentation is
-   fixed by step 500, while the learning rate is still warming up and BPC is about 2.6,
-   and the prior loss is near zero from then on, so nothing pushes it to change.
+   be decided from the current letter alone. The training logs show that Gumbel's
+   boundary statistics are already stable by step 500 (shortening factor 4.99, 70% of
+   boundaries at spaces) and barely change until step 15,000, while at step 500 the
+   learning rate is still warming up and BPC is about 2.6. The prior loss is near zero
+   from then on, so nothing pushes the boundaries to change. The letter rules themselves
+   were measured only on the final models; that they were already in place by step 500
+   is an inference from these statistics.
 3. **The Unigram predictor collapses to whitespace.** 88% of its boundaries are at
    spaces, and its word-internal boundaries are no closer to affixes than chance; they
    appear almost only in names and foreign words (`gulfstre|am`).
@@ -215,9 +220,9 @@ BPC is comparable within a language, not across languages.
    than the efficiency of shortening.
 4. **Language and corpus size are still confounded.** The discriminating test, an
    Indonesian subset the size of the Sundanese corpus, is listed under future work.
-5. **Learned segmentations behave the same in all three languages.** Gumbel again fixes
-   its segmentation by step 500, and the Unigram predictor misses about a quarter of
-   tokenizer boundaries.
+5. **Learned segmentations behave the same in all three languages.** Gumbel's boundary
+   statistics are again stable by step 500, and the Unigram predictor misses about a
+   quarter of tokenizer boundaries.
 
 Full summary (in Indonesian): [`results/fase_d/ringkasan-fase-d.md`](results/fase_d/ringkasan-fase-d.md).
 
@@ -226,7 +231,8 @@ Full summary (in Indonesian): [`results/fase_d/ringkasan-fase-d.md`](results/fas
 - **Supervision from a tokenizer carries the tokenizer's bias**, including its premium
   on regional languages, into a model that no longer uses a tokenizer.
 - **End-to-end segmentation (Gumbel) matches tokenizer supervision in BPC, but its
-  boundaries are set by the seed, early in training, and carry no linguistic meaning.**
+  boundaries depend on the seed, their statistics settle early in training, and they
+  carry no linguistic meaning.**
   If latent units are meant to be interpretable or to transfer across languages, they
   need an inductive bias beyond a prior on how many boundaries there are.
 - **The model's own uncertainty (entropy) yields the most morpheme-like units without

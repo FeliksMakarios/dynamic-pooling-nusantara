@@ -82,7 +82,7 @@ dalam satu bahasa.
    - Predictor Unigram melewatkan sekitar seperempat batas tokenizer di ketiga bahasa.
      Jadi ini bukan masalah khusus bahasa daerah, melainkan keterbatasan predictor pada
      jadwal pendek (18% pada 15.000 langkah di Fase B).
-   - Gumbel kembali menetapkan segmentasinya di langkah 500 di ketiga bahasa, dengan SF
+   - Statistik batas Gumbel kembali stabil sejak langkah 500 di ketiga bahasa, dengan SF
      sekitar 5 sesuai prior.
    - Entropy memberi batas sedikit lebih jarang di bahasa Jawa dan Sunda (SF 4,45 dan
      4,47 vs 4,14).
